@@ -5,7 +5,7 @@ export const nav = [
   { label: 'Growth consulting', href: '/usecases/' },
   { label: 'Articles', href: '/blog/' },
   { label: 'Ressources', href: '/ressources/' },
-  { label: 'Outils et automatisations IA', href: '/ai-systems/' },
+  { label: 'Systèmes IA', href: '/ai-systems/' },
   { label: 'Vigo', href: '/ventures/' },
   { label: 'Coaching', href: '/coaching/' },
   { label: 'À propos', href: '/about/' },
@@ -35,7 +35,7 @@ export const universe = [
   { num: '01', label: 'Growth consulting', href: '/usecases/', desc: 'Mon approche, mes convictions et mes études de cas.' },
   { num: '02', label: 'Articles', href: '/blog/', desc: 'Articles et retours terrain.' },
   { num: '03', label: 'Ressources', href: '/ressources/', desc: 'Skills, templates et outils à réutiliser.' },
-  { num: '04', label: 'Outils et automatisations IA', href: '/ai-systems/', desc: 'Les outils et automatisations que je construis.' },
+  { num: '04', label: 'Systèmes IA', href: '/ai-systems/', desc: 'Les systèmes IA que je construis et que j’utilise.' },
 ];
 
 // Parcours affiché sur About. Vide = section masquée. Format : { dates: '2019 à 2022', role: 'Head of Growth', company: 'Entreprise' }

@@ -1,5 +1,5 @@
 ---
-// Cadre des fiches Resources. Le contenu de chaque fiche passe dans le slot, avec les classes r-*.
+// Cadre des fiches Ressources. Le contenu de chaque fiche passe dans le slot, avec les classes r-*.
 import Site from '../../layouts/Site.astro';
 import { resourceGroups } from '../../data/resources';
 
@@ -8,9 +8,9 @@ const { title, description } = Astro.props;
 const family = Astro.url.pathname.split('/').filter(Boolean)[1] ?? '';
 const group = resourceGroups.find((g) => g.id === family);
 ---
-<Site title={title} description={description} active="Resources">
+<Site title={title} description={description} active="Ressources">
   <div class="wrap crumbs">
-    <a class="back" href="/ressources/"><span aria-hidden="true">←</span> Resources</a>
+    <a class="back" href="/ressources/"><span aria-hidden="true">←</span> Ressources</a>
     {group && <a class="muted fam" href={`/ressources/#${group.id}`}>/ {group.title}</a>}
   </div>
   <article class="wrap r-page">

@@ -8,10 +8,10 @@ const { slug, dek } = Astro.props;
 const post = posts.find((p) => p.slug === slug)!;
 const others = posts.filter((p) => p.slug !== slug).sort((a, b) => b.iso.localeCompare(a.iso));
 ---
-<Site title={`${post.title} · Julien Klein`} description={dek} active="Writing">
+<Site title={`${post.title} · Julien Klein`} description={dek} active="Articles">
   <article>
     <div class="wrap crumbs">
-      <a class="back" href="/blog/"><span aria-hidden="true">←</span> Writing</a>
+      <a class="back" href="/blog/"><span aria-hidden="true">←</span> Articles</a>
       <span class="muted">/ {post.category}</span>
     </div>
 

@@ -7,14 +7,14 @@ const total = resourceGroups.reduce((n, g) => n + g.items.length, 0);
 const options = resourceGroups.map((g) => ({ value: g.id, label: g.title, count: g.items.length }));
 ---
 <Site
-  title="Resources · Julien Klein"
+  title="Ressources · Julien Klein"
   description="Skills Claude Code, serveurs MCP et outils que Julien Klein utilise au quotidien, avec leur usage et une fiche pour chacun."
-  active="Resources"
+  active="Ressources"
 >
   <section class="wrap page-head">
-    <p class="mono crumb">Resources /</p>
+    <p class="mono crumb">Ressources /</p>
     <div class="grid">
-      <h1 class="display"><span class="u">Resources.</span></h1>
+      <h1 class="display"><span class="u">Ressources.</span></h1>
       <p class="intro">Ma boîte à outils, prête à être reprise. Chaque ressource a survécu à six mois d'usage quotidien. Ouvre la fiche pour l'usage, les prérequis et l'installation.</p>
     </div>
   </section>

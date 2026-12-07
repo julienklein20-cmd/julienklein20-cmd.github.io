@@ -1,6 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import { coaching } from '../data/site';
+import { testimonials } from '../data/testimonials';
 
 const topics = [
   { title: 'Growth & acquisition', text: "Paid media, tracking, funnel, priorisation des canaux. Un CAC qui dérive, un scale qui bloque, une mesure à laquelle tu ne fais plus confiance." },
@@ -79,6 +80,44 @@ const questions = [
     </div>
   </section>
 
+  <section class="wrap block" aria-labelledby="t-title">
+    <div class="grid">
+      <div class="b-title">
+        <h2 id="t-title"><span class="num">04 /</span>Ils ont travaillé avec moi</h2>
+        <p class="muted t-intro">Des retours de clients et de collègues sur des collaborations professionnelles, publiés sur Malt et LinkedIn.</p>
+      </div>
+      <ul class="b-body t-list">
+        {testimonials.map((t) => (
+          <li class="t-item">
+            <p class="t-who">
+              <strong>{t.name}</strong>
+              <span class="mono muted t-meta">{t.context} · {t.source}{t.rating && ` · ${t.rating}`}</span>
+            </p>
+            {t.translated && <p class="mono muted t-tr">Traduit de l’anglais</p>}
+            <blockquote class="t-quote">
+              <p class="t-excerpt">«&nbsp;{t.excerpt}&nbsp;»</p>
+              {t.full && (
+                <details class="t-more">
+                  <summary><span class="t-open">Lire la recommandation complète</span><span class="t-close">Réduire</span></summary>
+                  <div class="t-full">
+                    {t.full.map((para) => <p>{para}</p>)}
+                    {t.original && (
+                      <div class="t-orig" lang="en">
+                        <p class="mono muted">Texte original</p>
+                        {t.original.map((para) => <p>{para}</p>)}
+                      </div>
+                    )}
+                  </div>
+                </details>
+              )}
+            </blockquote>
+            {t.truncatedNote && <p class="mono muted t-note">{t.truncatedNote}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="wrap section">
     <div class="book">
       <div>
@@ -91,6 +130,34 @@ const questions = [
 </Site>
 
 <style>
+  .t-intro { font-size: 15px; margin-top: 14px; max-width: 22em; }
+  .t-list { list-style: none; margin: 0; padding: 0; }
+  .t-item:first-child { padding-top: 0; }
+  .t-item { padding: 22px 0 24px; border-bottom: 1px solid var(--grey); }
+  .t-item:last-child { border-bottom: 1px solid var(--ink); }
+  .t-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 10px; }
+  .t-who strong { font-family: var(--f-title); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+  .t-meta { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .t-tr { font-size: 12px; margin-bottom: 8px; }
+  .t-quote { margin: 0; }
+  .t-excerpt { font-size: 17px; line-height: 1.6; max-width: 40em; }
+  .t-item:has(details[open]) .t-excerpt { display: none; }
+  .t-more summary { list-style: none; cursor: pointer; display: inline-block; margin-top: 12px; font-size: 15px; font-weight: 500; border-bottom: 1px solid var(--ink); transition: background var(--ease); }
+  .t-more summary::-webkit-details-marker { display: none; }
+  .t-more summary:hover { background: var(--acid); }
+  .t-more summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .t-close { display: none; }
+  .t-more[open] .t-open { display: none; }
+  .t-more[open] .t-close { display: inline; }
+  .t-more[open] summary { margin-top: 14px; }
+  .t-more[open] { display: flex; flex-direction: column-reverse; align-items: flex-start; }
+  .t-full p { font-size: 17px; line-height: 1.6; max-width: 40em; margin: 0 0 0.8em; }
+  .t-orig { border-left: 2px solid var(--acid); padding-left: 16px; margin-top: 14px; }
+  .t-orig .mono { font-size: 12px; margin-bottom: 6px; }
+  .t-note { font-size: 12px; margin-top: 10px; }
+  @media (max-width: 640px) {
+    .t-excerpt, .t-full p { font-size: 16px; }
+  }
   .page-head { padding-top: clamp(40px, 6vw, 80px); }
   .crumb { margin-bottom: 20px; }
   .head-text { grid-column: 1 / span 8; }

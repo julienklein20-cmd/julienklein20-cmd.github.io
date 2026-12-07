@@ -21,15 +21,15 @@ let n = 0;
 const num = () => `${String(++n).padStart(2, '0')} /`;
 ---
 <Site
-  title={`${m.client} · Case study · Julien Klein`}
+  title={`${m.client} · Étude de cas · Julien Klein`}
   description={`${m.client} : ${m.problem} ${m.result} ${m.resultLabel}.`}
-  active="Work"
+  active="Missions"
 >
   <article>
     <div class="wrap crumbs">
-      <a class="back" href="/usecases/"><span aria-hidden="true">←</span> Work</a>
+      <a class="back" href="/usecases/"><span aria-hidden="true">←</span> Missions</a>
       <span class="muted">/ {m.client}</span>
-      <span class="mono kind">Case study / {m.sector.join(' / ')}</span>
+      <span class="mono kind">Étude de cas / {m.sector.join(' / ')}</span>
     </div>
 
     <!-- HERO -->

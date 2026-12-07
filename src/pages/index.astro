@@ -11,16 +11,12 @@ import { missions as selectedWork } from '../data/work';
     <div class="grid">
       <div class="hero-text">
         <p class="mono eyebrow">Growth marketing × IA × Entrepreneuriat</p>
-        <h1>
-          Growth.<br />
-          AI Systems.<br />
-          <span class="hl">Ventures.</span>
-        </h1>
+        <h1>J’aide les entreprises à trouver <span class="hl">plus de clients.</span></h1>
         <p class="lead">
-          J'aide les entreprises à accélérer leur croissance, je conçois des systèmes IA et je construis mes propres projets.
+          Je travaille sur l’acquisition et la mesure des résultats. Je crée aussi des outils et des automatisations avec l’IA, pour mes clients et pour mes propres projets.
         </p>
         <div class="ctas">
-          <a class="btn" href="/usecases/">Découvrir mon travail <span class="arrow">↗</span></a>
+          <a class="btn" href="/usecases/">Voir mes missions <span class="arrow">↗</span></a>
           <a class="link" href="/about/">À propos <span class="arrow">↗</span></a>
         </div>
       </div>
@@ -41,7 +37,7 @@ import { missions as selectedWork } from '../data/work';
   <!-- 01 SELECTED WORK -->
   <section class="wrap section" aria-labelledby="work-title">
     <div class="section-head">
-      <h2 id="work-title"><span class="num">01 /</span>Selected work</h2>
+      <h2 id="work-title"><span class="num">01 /</span>Missions choisies</h2>
       <a class="link" href="/usecases/">Toutes les missions <span class="arrow">↗</span></a>
     </div>
     <div class="work">
@@ -62,7 +58,7 @@ import { missions as selectedWork } from '../data/work';
             <p class="figure-label">{w.resultLabel}</p>
             <p class="mono muted">{w.secondary}</p>
           </div>
-          <span class="link more">Voir le case study <span class="arrow">↗</span></span>
+          <span class="link more">Voir l’étude de cas <span class="arrow">↗</span></span>
         </a>
       ))}
     </div>
@@ -77,11 +73,8 @@ import { missions as selectedWork } from '../data/work';
     </a>
   </aside>
 
-  <!-- 02 EXPLORE -->
-  <section class="wrap section" aria-labelledby="explore-title">
-    <div class="section-head">
-      <h2 id="explore-title"><span class="num">02 /</span>Explore my universe</h2>
-    </div>
+  <!-- RUBRIQUES -->
+  <section class="wrap section" aria-label="Rubriques du site">
     <ul class="universe">
       {universe.map((u) => (
         <li>
@@ -99,7 +92,7 @@ import { missions as selectedWork } from '../data/work';
   <!-- CURRENTLY BUILDING -->
   <section class="wrap section" aria-labelledby="vigo-title">
     <a class="vigo" href="/ventures/">
-      <p class="mono">Currently building /</p>
+      <p class="mono">Mon projet autour du chien /</p>
       <div class="vigo-body">
         <h2 id="vigo-title">Vigo.</h2>
         <div class="vigo-text">
@@ -115,10 +108,10 @@ import { missions as selectedWork } from '../data/work';
     </a>
   </section>
 
-  <!-- 03 LATEST WRITING -->
+  <!-- 02 DERNIERS ARTICLES -->
   <section class="wrap section" aria-labelledby="writing-title">
     <div class="section-head">
-      <h2 id="writing-title"><span class="num">03 /</span>Latest writing</h2>
+      <h2 id="writing-title"><span class="num">02 /</span>Derniers articles</h2>
       <a class="link" href="/blog/">Tous les articles <span class="arrow">↗</span></a>
     </div>
     <ul class="posts">
@@ -143,8 +136,8 @@ import { missions as selectedWork } from '../data/work';
   .hero { padding-top: clamp(40px, 6vw, 88px); }
   .hero-text { grid-column: 1 / span 7; align-self: center; }
   .eyebrow { margin-bottom: 28px; }
-  h1 { font-size: clamp(56px, 8.4vw, 132px); font-weight: 900; letter-spacing: -0.05em; line-height: 0.94; }
-  h1 .hl { display: inline-block; line-height: 0.86; padding: 0.04em 0.08em 0.02em; margin: 0.06em 0 0 -0.08em; }
+  h1 { font-size: clamp(44px, 5.6vw, 88px); font-weight: 900; letter-spacing: -0.045em; line-height: 1; max-width: 11em; }
+  h1 .hl { padding: 0 0.06em; margin-left: -0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .lead { font-size: clamp(17px, 1.4vw, 20px); max-width: 30em; margin-top: 32px; }
   .ctas { display: flex; align-items: center; gap: 28px; margin-top: 36px; flex-wrap: wrap; }
 

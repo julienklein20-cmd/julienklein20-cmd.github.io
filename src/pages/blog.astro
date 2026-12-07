@@ -9,14 +9,14 @@ const cats = [...new Set(sorted.map((p) => p.category))];
 const options = cats.map((c) => ({ value: c, label: c, count: sorted.filter((p) => p.category === c).length }));
 ---
 <Site
-  title="Writing · Julien Klein"
+  title="Articles · Julien Klein"
   description="Articles et retours terrain de Julien Klein sur le growth, l'IA et la façon de travailler."
-  active="Writing"
+  active="Articles"
 >
   <section class="wrap page-head">
-    <p class="mono crumb">Writing /</p>
+    <p class="mono crumb">Articles /</p>
     <div class="grid">
-      <h1 class="display"><span class="u">Writing.</span></h1>
+      <h1 class="display"><span class="u">Articles.</span></h1>
       <p class="intro">Articles et retours terrain sur le growth, l'IA et la façon de travailler. Toujours à partir d'une expérience réelle.</p>
     </div>
   </section>

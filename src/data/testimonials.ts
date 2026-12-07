@@ -30,7 +30,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Marie (M 79)',
-    context: 'My Loyal K9',
+    context: 'Karnidog',
     source: 'Malt',
     excerpt: `[…] La marque s’est restructurée petit à petit grâce à l’expertise de Julien : CRM, site, fiches produits, gestion des avis clients, utilisation de l’IA pour optimiser, organic & paid, positionnement et branding sont des thématiques qui ont été abordées et qui ont été suivies d’un plan d’action clair. […] Julien […] a été capable d’ajuster ses séances de consulting en fonction des problématiques du moment. […]`,
     full: [

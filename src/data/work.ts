@@ -205,8 +205,8 @@ export const missions: Mission[] = [
     caseStudy: {
       lead: "J'accompagne la fondatrice de Karnidog en coaching hebdomadaire. Mon rôle : l'aider à prioriser et à décider, chiffres à l'appui. Les décisions restent les siennes.",
       context:
-        "Karnidog est une marque de friandises naturelles pour chiens, vendue en ligne, avec une offre saisonnière en fin d'année. Une marque jeune, portée par sa fondatrice, avec une communauté fidèle.",
-      objective: 'Structurer la marque et la croissance, et réussir le lancement saisonnier, en gardant une rentabilité saine.',
+        "Karnidog est une marque de friandises naturelles pour chiens, vendue en ligne, avec un calendrier de l'Avent pour chiens en fin d'année. Une marque jeune, portée par sa fondatrice, avec une communauté fidèle.",
+      objective: 'Structurer la marque et la croissance, et réussir le lancement du calendrier de l’Avent, en gardant une rentabilité saine.',
       flow: {
         title: 'Le parcours client travaillé',
         intro: 'Le travail a porté sur l’ensemble du parcours, de la découverte de la marque à la recommandation.',
@@ -222,6 +222,7 @@ export const missions: Mission[] = [
       ],
       decisions: [
         { phase: 0, title: 'Partir des données', text: 'Lire les chiffres de la boutique pour comprendre d’où viennent les ventes, et fixer les priorités en conséquence.' },
+        { phase: 0, title: 'Des dashboards de pilotage', text: 'Création de dashboards de suivi des performances, côté business comme côté marketing, pour décider sur des chiffres partagés.' },
         { phase: 0, title: 'Simplifier les outils', text: 'Rationaliser l’infrastructure e-commerce pour mieux suivre les ventes et l’acquisition.' },
         { phase: 1, title: 'La refonte du site Shopify', text: 'Refonte du site pour mieux présenter la marque et ses produits, et faciliter le passage à l’achat.' },
         { phase: 1, title: 'Des campagnes qui font commander', text: 'Retravailler les mails de lancement pour transformer l’envie en commande : appels à l’action, urgence, cohérence du ton.' },
@@ -237,7 +238,7 @@ export const missions: Mission[] = [
       ],
       outcomes: [
         'Plus d’un doublement du CA mensuel en deux mois de collaboration, selon le témoignage de la fondatrice.',
-        'Trafic en hausse, réseaux sociaux et communauté réactivés, ventes de l’offre saisonnière à la hauteur des attentes (même source).',
+        'Trafic en hausse, réseaux sociaux et communauté réactivés, ventes du calendrier de l’Avent à la hauteur des objectifs.',
       ],
       stack: [
         { name: 'Shopify', role: 'Boutique' },

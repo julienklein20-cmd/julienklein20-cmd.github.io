@@ -16,6 +16,12 @@ const activities = [
   { label: 'Entrepreneuriat', desc: 'Développer mes propres business.', href: '/ventures/' },
 ];
 const playgrounds = ['Brand Strategy', 'Creative Strategy', 'Paid Media', 'Growth & CRO', 'Lifecycle & CRM', 'Data & Analytics', 'AI & Automation'];
+// Recommandations mises en avant. Citations reprises mot pour mot (voir data/testimonials.ts).
+const quotes = [
+  { name: 'Marie', context: 'My Loyal K9', source: 'Malt', quote: 'Résultats en deux mois de collaboration : j’ai plus que doublé mon CA mensuel, trafic à la hausse, réseaux sociaux et communauté réactivés, ventes du produit évènementiel à la hauteur nos attentes.' },
+  { name: 'Johanne Bidet', context: 'Collaboration chez Chance', source: 'Malt', quote: 'C’est un véritable expert growth, qui gère avec une main de maître l’opérationnel mais fait aussi preuve d’une excellente vision business. […]' },
+  { name: 'Juliette', context: 'Hungry and Foolish', source: 'Malt', quote: 'Super formateur, plein de conseils et d’outils, c’est génial de pouvoir compter sur lui pour permettre à nos équipes de grandir sur ces sujets média et performance qu’il maîtrise à la perfection !' },
+];
 const formats = [
   { title: 'Débloquer.', kind: 'Coaching ponctuel', text: 'Une problématique précise, un regard extérieur.', rhythm: 'Une session individuelle' },
   { title: 'Construire.', kind: 'Accompagnement régulier', text: 'Structurer ton marketing et développer ton entreprise, pas à pas.', rhythm: 'Plusieurs sessions par mois' },
@@ -228,6 +234,25 @@ const formats = [
       <p class="c-li"><a class="link" href={contact.linkedin} target="_blank" rel="noopener">Me suivre sur LinkedIn <span class="arrow">↗</span></a></p>
     </div>
   </section>
+
+  <!-- 06 RECOMMANDATIONS -->
+  <section class="wrap section" aria-labelledby="reco-title">
+    <div class="section-head">
+      <h2 id="reco-title"><span class="num">06 /</span>Ils ont travaillé avec moi</h2>
+      <a class="link" href="/coaching/#t-title">Toutes les recommandations <span class="arrow">↗</span></a>
+    </div>
+    <ul class="quotes">
+      {quotes.map((q) => (
+        <li>
+          <figure>
+            <span class="q-mark" aria-hidden="true">“</span>
+            <blockquote>{q.quote}</blockquote>
+            <figcaption><strong>{q.name}</strong><span class="mono muted">{q.context} · {q.source}</span></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Site>
 
 <style>
@@ -277,6 +302,15 @@ const formats = [
   .system:hover .s-human { border-color: var(--ink); }
   .s-tools { margin-top: auto; padding-top: 24px; color: inherit; opacity: 0.7; }
   .system .more { margin-top: 16px; align-self: flex-start; border-color: currentColor; }
+
+  /* RECOMMANDATIONS */
+  .quotes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .quotes li { border-top: 1px solid var(--ink); padding-top: 18px; }
+  .quotes figure { margin: 0; display: flex; flex-direction: column; height: 100%; }
+  .q-mark { font-family: var(--f-title); font-weight: 900; font-size: 72px; line-height: 0.6; height: 0.45em; color: var(--ink); background: var(--acid); align-self: flex-start; padding: 0.18em 0.12em 0; margin-bottom: 22px; }
+  .quotes blockquote { margin: 0; font-family: var(--f-title); font-weight: 700; font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -0.015em; line-height: 1.35; }
+  .quotes figcaption { margin-top: auto; padding-top: 22px; display: grid; gap: 4px; }
+  .quotes figcaption strong { font-weight: 600; }
 
   /* CONTACT */
   .contact { background: var(--ink); color: var(--bg); padding: clamp(32px, 5vw, 72px); }
@@ -370,6 +404,7 @@ const formats = [
     .universe li:nth-child(3) { border-left: 0; }
     .universe li:nth-child(n+3) { border-top: 1px solid var(--ink); }
     .coach-text, .formats { grid-column: 1 / -1; }
+    .quotes { grid-template-columns: 1fr 1fr; }
     .formats { margin-top: 32px; }
     .vigo { grid-template-columns: 1fr 1fr; }
   }
@@ -381,6 +416,7 @@ const formats = [
     .stats dt { font-size: 64px; }
     .systems { grid-template-columns: 1fr; }
     .playgrounds { grid-template-columns: 1fr; }
+    .quotes { grid-template-columns: 1fr; gap: 36px; }
     .s-flow li { grid-template-columns: 1fr; gap: 2px; }
     .work { grid-template-columns: 1fr; gap: 40px; }
     .work-visual { aspect-ratio: auto; height: 104px; padding: 22px 15%; margin-bottom: 14px; }

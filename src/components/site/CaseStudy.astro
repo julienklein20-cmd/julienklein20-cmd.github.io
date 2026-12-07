@@ -23,11 +23,11 @@ const num = () => `${String(++n).padStart(2, '0')} /`;
 <Site
   title={`${m.client} · Étude de cas · Julien Klein`}
   description={`${m.client} : ${m.problem} ${m.result} ${m.resultLabel}.`}
-  active="Missions"
+  active="Growth consulting"
 >
   <article>
     <div class="wrap crumbs">
-      <a class="back" href="/usecases/"><span aria-hidden="true">←</span> Missions</a>
+      <a class="back" href="/usecases/"><span aria-hidden="true">←</span> Growth consulting</a>
       <span class="muted">/ {m.client}</span>
       <span class="mono kind">Étude de cas / {m.sector.join(' / ')}</span>
     </div>
@@ -199,11 +199,11 @@ const num = () => `${String(++n).padStart(2, '0')} /`;
       </div>
     </section>
 
-    <!-- AUTRES MISSIONS -->
+    <!-- AUTRES ÉTUDES DE CAS -->
     <nav class="wrap section" aria-labelledby="others-title">
       <div class="section-head">
-        <h2 id="others-title">Autres missions</h2>
-        <a class="link" href="/usecases/">Toutes les missions <span class="arrow">↗</span></a>
+        <h2 id="others-title">Autres études de cas</h2>
+        <a class="link" href="/usecases/">Toutes les études de cas <span class="arrow">↗</span></a>
       </div>
       <ul class="others">
         {others.map((o) => (

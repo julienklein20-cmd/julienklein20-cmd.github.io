@@ -2,7 +2,7 @@
 // ou fournies par Julien. Tout ce qui manque est marqué « à fournir ».
 
 export const nav = [
-  { label: 'Missions', href: '/usecases/' },
+  { label: 'Growth consulting', href: '/usecases/' },
   { label: 'Articles', href: '/blog/' },
   { label: 'Ressources', href: '/ressources/' },
   { label: 'Outils et automatisations IA', href: '/ai-systems/' },
@@ -23,7 +23,7 @@ export const portrait = {
 export const coaching = {
   bookingUrl: 'https://calendly.com/julienklein/appel-de-decouverte-coaching',
   discovery: '30 min offertes, en visio individuelle.',
-  after: "Si une séance de coaching peut t'aider, on convient ensemble du format, de la durée et du tarif. Tu décides ensuite, sans engagement.",
+  after: "On choisit ensemble le format : une session ponctuelle ou un accompagnement régulier, avec sa durée et son tarif. Tu décides ensuite, sans engagement.",
 };
 
 export const contact = {
@@ -32,7 +32,7 @@ export const contact = {
 };
 
 export const universe = [
-  { num: '01', label: 'Missions', href: '/usecases/', desc: 'Missions, contextes et résultats.' },
+  { num: '01', label: 'Growth consulting', href: '/usecases/', desc: 'Mon approche, mes convictions et mes études de cas.' },
   { num: '02', label: 'Articles', href: '/blog/', desc: 'Articles et retours terrain.' },
   { num: '03', label: 'Ressources', href: '/ressources/', desc: 'Skills, templates et outils à réutiliser.' },
   { num: '04', label: 'Outils et automatisations IA', href: '/ai-systems/', desc: 'Les outils et automatisations que je construis.' },

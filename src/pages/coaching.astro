@@ -2,34 +2,59 @@
 import Site from '../layouts/Site.astro';
 import { coaching } from '../data/site';
 import { testimonials } from '../data/testimonials';
+import { missions } from '../data/work';
 
-const topics = [
-  { title: 'Growth & acquisition', text: "Paid media, tracking, funnel, priorisation des canaux. Un CAC qui dérive, un scale qui bloque, une mesure à laquelle tu ne fais plus confiance." },
-  { title: 'Systèmes IA', text: 'Agents, automatisations, workflows de veille ou de production de contenu. Savoir quoi construire, avec quels outils, et où garder la main.' },
-  { title: 'Autre', text: "Un sujet proche qui ne rentre pas dans ces cases. Décris-le à la réservation, je te dis si la séance est le bon format." },
+const formats = [
+  {
+    num: 'Format 01', title: 'Débloquer.', kind: 'Coaching ponctuel',
+    text: 'Tu rencontres une problématique précise et tu as besoin d’un regard extérieur.',
+    items: ['Audit d’acquisition', 'Arbitrage stratégique', 'Tracking et performance', 'Automatisation IA', 'Plan d’action concret'],
+    rhythm: 'Une session individuelle',
+  },
+  {
+    num: 'Format 02', title: 'Construire.', kind: 'Accompagnement régulier',
+    text: 'Tu veux structurer progressivement ton marketing et développer ton entreprise.',
+    items: ['Positionnement et stratégie', 'Acquisition et conversion', 'Priorisation des actions', 'Montée en compétences', 'Suivi des résultats'],
+    rhythm: 'Plusieurs sessions par mois',
+  },
 ];
-const questions = [
-  { q: 'Quel sujet veux-tu débloquer ?', hint: 'Growth ou acquisition, systèmes IA, autre.' },
-  { q: "Quel est ton contexte et qu'as-tu déjà essayé ?", hint: "Ton activité, tes chiffres si tu veux, ce qui n'a pas marché." },
-  { q: "Qu'aimerais-tu avoir clarifié à la fin de l'appel ?", hint: 'Facultatif. Ce que tu viens chercher.' },
+// Trois recommandations mises en avant. Citations reprises mot pour mot (voir data/testimonials.ts).
+const highlights = [
+  { role: 'Accompagner', stat: 'CA mensuel ×2+', statNote: 'en deux mois, selon son témoignage', name: 'Marie', context: 'My Loyal K9', quote: 'La marque s’est restructurée petit à petit grâce à l’expertise de Julien […] suivies d’un plan d’action clair.' },
+  { role: 'Transmettre', name: 'Juliette', context: 'Hungry and Foolish', quote: 'Super formateur, plein de conseils et d’outils, c’est génial de pouvoir compter sur lui pour permettre à nos équipes de grandir sur ces sujets média et performance […]' },
+  { role: 'Exécuter', name: 'Johanne', context: 'Chance', quote: 'Il a largement contribué au succès de la stratégie d’acquisition de Chance et nous a permis de faire d’immenses progrès sur les sujets Paid, CRO et optimisation de funnel.' },
 ];
+const audience = [
+  { title: 'Entrepreneurs', text: 'Tu développes ton entreprise et tu veux structurer ton marketing pour trouver plus de clients.' },
+  { title: 'Freelances', text: 'Tu veux mieux comprendre ton acquisition et prendre de meilleures décisions sur ton activité.' },
+  { title: 'Responsables marketing', text: 'Tu pilotes l’acquisition et tu cherches un regard extérieur pour arbitrer, prioriser et monter en compétences.' },
+];
+const subjects = [
+  { title: 'Growth', text: 'Trouver les leviers de croissance, les tester et garder ceux qui marchent.' },
+  { title: 'Stratégie', text: 'Positionnement, priorisation des canaux, arbitrages entre les actions.' },
+  { title: 'Acquisition', text: 'Paid media, funnel, conversion. Un CAC qui dérive, un scale qui bloque.' },
+  { title: 'Data', text: 'Tracking, mesure, CRM. Une mesure à laquelle tu peux faire confiance.' },
+  { title: 'IA', text: 'Agents, automatisations, workflows. Savoir quoi construire, avec quels outils, et où garder la main.' },
+];
+const cases = missions;
 ---
 <Site
   title="Coaching · Julien Klein"
-  description="Coaching individuel avec Julien Klein en growth, acquisition ou systèmes IA. Premier échange gratuit de 30 minutes."
+  description="Coaching growth et IA avec Julien Klein : faire grandir ton business et tes compétences, en session ponctuelle ou en accompagnement régulier. Premier échange de 30 minutes offert."
   active="Coaching"
 >
   <section class="wrap page-head">
-    <p class="mono crumb">Coaching /</p>
+    <p class="mono crumb">Coaching / Growth &amp; IA</p>
     <div class="grid">
       <div class="head-text">
         <h1>Coaching.</h1>
-        <p class="tagline"><span class="hl">Une session individuelle pour débloquer un sujet concret.</span></p>
+        <p class="tagline"><span class="hl">Faire grandir ton business. Et tes compétences.</span></p>
         <p class="lead">
-          Tu as une question précise en growth, en acquisition ou sur un système IA. On travaille sur ton cas réel, pas sur un cours générique. Tout commence par un premier échange gratuit de 30 minutes pour faire le point et voir si une séance peut t'aider.
+          Je t’accompagne pour structurer ton marketing, résoudre tes problématiques de croissance et prendre de meilleures décisions. Avec des méthodes concrètes, appliquées à ton entreprise.
         </p>
         <div class="ctas">
-          <a class="btn" href={coaching.bookingUrl} target="_blank" rel="noopener">Réserver un premier échange <span class="arrow">↗</span></a>
+          <a class="btn" href={coaching.bookingUrl} target="_blank" rel="noopener">Échangeons sur ton projet <span class="arrow">↗</span></a>
+          <p class="mono muted offer">Premier échange de 30 minutes offert.</p>
         </div>
       </div>
       <dl class="facts">
@@ -41,10 +66,23 @@ const questions = [
 
   <section class="wrap block">
     <div class="grid">
-      <h2 class="b-title"><span class="num">01 /</span>Pour quels sujets</h2>
-      <ul class="topics b-body">
-        {topics.map((t) => (
-          <li><h3>{t.title}</h3><p>{t.text}</p></li>
+      <h2 class="b-title"><span class="num">01 /</span>Pourquoi j’aime transmettre</h2>
+      <div class="b-body why">
+        <p class="why-lead">Depuis plus de 12 ans, je travaille sur des problématiques de croissance, d’acquisition et de développement d’entreprise.</p>
+        <p>Ce qui me plaît dans ce métier, c’est sa diversité. Chaque entreprise est différente, chaque problème demande une nouvelle réflexion et il y a toujours quelque chose à apprendre.</p>
+        <p>Au fil de mes missions, j’ai découvert que je prenais autant de plaisir à transmettre mes connaissances qu’à les mettre en pratique.</p>
+        <p>J’aime aider les entrepreneurs à prendre du recul, à comprendre ce qui bloque et à transformer leurs idées en actions concrètes.</p>
+        <p class="why-end">Mon ambition n’est pas de devenir indispensable à ton entreprise, mais de te permettre de gagner en autonomie, en compétences et en confiance dans tes décisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="grid">
+      <h2 class="b-title"><span class="num">02 /</span>À qui je m’adresse</h2>
+      <ul class="who b-body">
+        {audience.map((a) => (
+          <li><h3>{a.title}</h3><p>{a.text}</p></li>
         ))}
       </ul>
     </div>
@@ -52,41 +90,61 @@ const questions = [
 
   <section class="wrap block">
     <div class="grid">
-      <h2 class="b-title"><span class="num">02 /</span>Comment ça se passe</h2>
-      <ol class="steps b-body">
-        <li><span class="mono muted">01</span><p><strong>Tu réserves un premier échange</strong> gratuit de 30 minutes et tu réponds à trois questions dans le formulaire. La troisième est facultative.</p></li>
-        <li><span class="mono muted">02</span><p><strong>Je lis tes réponses</strong> avant l'appel pour arriver avec ton contexte en tête.</p></li>
-        <li><span class="mono muted">03</span><p><strong>Pendant l'appel</strong>, on clarifie ce qui bloque. Je te donne une première lecture et les pistes que je vois.</p></li>
-        <li><span class="mono muted">04</span><p><strong>Si une séance de coaching a du sens</strong>, on en définit le format ensemble. Tu décides ensuite, sans engagement.</p></li>
-      </ol>
+      <h2 class="b-title"><span class="num">03 /</span>Deux formats de coaching</h2>
+      <ul class="formats b-body">
+        {formats.map((f, i) => (
+          <li class:list={['format', { main: i === 1 }]}>
+            <p class="mono f-num">{f.num}</p>
+            <h3>{f.title}</h3>
+            <p class="f-kind">{f.kind}</p>
+            <p class="f-text">{f.text}</p>
+            <ul class="f-items">{f.items.map((x) => <li>{x}</li>)}</ul>
+            <p class="mono f-rhythm">{f.rhythm}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
   <section class="wrap block">
     <div class="grid">
-      <h2 class="b-title"><span class="num">03 /</span>Les trois questions</h2>
-      <div class="b-body">
-        <ol class="questions">
-          {questions.map((x, i) => (
-            <li>
-              <span class="q-num">{i + 1}</span>
-              <span class="q-text">{x.q}</span>
-              <span class="muted q-hint">{x.hint}</span>
-            </li>
-          ))}
-        </ol>
-        <p class="muted note">Elles te sont posées au moment de réserver le premier échange, sur Calendly. Tu ne saisis ton nom et ton e-mail qu'une fois, et tes réponses sont rattachées au rendez-vous.</p>
-      </div>
+      <h2 class="b-title"><span class="num">04 /</span>Les sujets sur lesquels je peux t’aider</h2>
+      <ul class="subjects b-body">
+        {subjects.map((t) => (
+          <li><h3>{t.title}</h3><p>{t.text}</p></li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section class="wrap block" aria-labelledby="t-title">
+  <section class="wrap block" aria-labelledby="r-title">
     <div class="grid">
       <div class="b-title">
-        <h2 id="t-title"><span class="num">04 /</span>Ils ont travaillé avec moi</h2>
-        <p class="muted t-intro">Des retours de clients et de collègues sur des collaborations professionnelles, publiés sur Malt et LinkedIn.</p>
+        <h2 id="r-title"><span class="num">05 /</span>Des résultats concrets</h2>
+        <p class="muted t-intro">Des études de cas documentées, et des retours de clients et de collègues publiés sur Malt et LinkedIn.</p>
       </div>
-      <ul class="b-body t-list">
+      <div class="b-body">
+        <p class="mono sub-label">Études de cas /</p>
+        <ul class="cases">
+          {cases.map((m) => (
+            <li><a href={m.href}><span class="c-name">{m.client}</span><span class="c-problem">{m.problem}</span><span class="c-result"><strong>{m.result}</strong> <span class="muted">{m.resultLabel}</span></span><span class="link c-more">Voir l’étude de cas <span class="arrow">↗</span></span></a></li>
+          ))}
+        </ul>
+        <p class="mono sub-label">Ils en parlent /</p>
+      <ul class="highlights">
+        {highlights.map((h) => (
+          <li>
+            <p class="mono h-role">{h.role}</p>
+            {h.stat && <p class="h-stat">{h.stat}</p>}
+            {h.statNote && <p class="mono muted h-note">{h.statNote}</p>}
+            <blockquote><p>«&nbsp;{h.quote}&nbsp;»</p></blockquote>
+            <p class="h-who"><strong>{h.name}</strong> <span class="muted">· {h.context}</span></p>
+          </li>
+        ))}
+      </ul>
+        <details class="all-t" id="t-title">
+          <summary><span class="t-open">Lire les {testimonials.length} recommandations</span><span class="t-close">Masquer les recommandations</span></summary>
+      <ul class="t-list">
         {testimonials.map((t) => (
           <li class="t-item">
             <p class="t-who">
@@ -115,16 +173,30 @@ const questions = [
           </li>
         ))}
       </ul>
+        </details>
+      </div>
     </div>
   </section>
+
+  <section class="wrap block">
+    <div class="grid">
+      <h2 class="b-title"><span class="num">06 /</span>Comment ça se passe</h2>
+      <ol class="steps3 b-body">
+        <li><span class="mono muted">01</span><p><strong>Tu réserves un premier échange</strong> gratuit de 30 minutes et tu présentes ton projet en quelques lignes.</p></li>
+        <li><span class="mono muted">02</span><p><strong>On fait le point ensemble.</strong> On clarifie ce qui bloque, je te donne une première lecture et les pistes que je vois.</p></li>
+        <li><span class="mono muted">03</span><p><strong>On choisit le format</strong> : une session ponctuelle ou un accompagnement régulier. Tu décides ensuite, sans engagement.</p></li>
+      </ol>
+    </div>
+  </section>
+
 
   <section class="wrap section">
     <div class="book">
       <div>
-        <p class="mono">Prêt à réserver /</p>
-        <p class="book-title">Commence par un premier échange gratuit.</p>
+        <p class="mono">Premier échange de 30 minutes offert /</p>
+        <p class="book-title">Échangeons sur ton projet.</p>
       </div>
-      <a class="btn" href={coaching.bookingUrl} target="_blank" rel="noopener">Réserver un premier échange <span class="arrow">↗</span></a>
+      <a class="btn" href={coaching.bookingUrl} target="_blank" rel="noopener">Échangeons sur ton projet <span class="arrow">↗</span></a>
     </div>
   </section>
 </Site>
@@ -165,7 +237,69 @@ const questions = [
   .tagline { font-family: var(--f-title); font-weight: 700; font-size: clamp(20px, 1.9vw, 28px); letter-spacing: -0.02em; line-height: 1.3; margin-top: 28px; max-width: 24em; }
   .tagline .hl { padding: 0.05em 0.2em; }
   .lead { font-size: 17px; max-width: 34em; margin-top: 20px; }
-  .ctas { margin-top: 32px; }
+  .ctas { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .offer { font-size: 13px; }
+
+  .why p { font-size: 17px; max-width: 36em; margin: 0 0 0.9em; }
+  .why .why-lead { font-family: var(--f-title); font-weight: 700; font-size: clamp(20px, 1.9vw, 26px); letter-spacing: -0.02em; line-height: 1.3; }
+  .why .why-end { font-family: var(--f-title); font-weight: 800; font-size: clamp(20px, 1.9vw, 26px); letter-spacing: -0.025em; line-height: 1.3; border-top: 1px solid var(--ink); padding-top: 18px; margin-top: 26px; }
+
+  .formats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+  .format { display: flex; flex-direction: column; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 22px 24px 20px; }
+  .format.main { background: var(--acid); }
+  .format h3 { font-size: clamp(34px, 3.4vw, 52px); font-weight: 900; letter-spacing: -0.045em; line-height: 1; margin-top: 10px; }
+  .f-kind { font-family: var(--f-title); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; margin-top: 6px; }
+  .f-text { font-size: 16px; margin-top: 14px; }
+  .f-items { list-style: none; margin: 18px 0 22px; padding: 0; border-top: 1px solid var(--ink); flex: 1; }
+  .f-items li { padding: 9px 0; border-bottom: 1px solid var(--ink); font-size: 15px; }
+  .f-items li::before { content: '→'; margin-right: 10px; }
+  .f-rhythm { font-size: 13px; }
+
+  .who, .subjects { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--ink); }
+  .who { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .who li { padding: 16px 20px 6px 0; }
+  .who li + li { border-left: 1px solid var(--ink); padding-left: 20px; }
+  .who h3, .subjects h3 { font-size: 22px; letter-spacing: -0.03em; margin-bottom: 8px; }
+  .who p, .subjects p { font-size: 15px; }
+  .subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); border-top: 0; }
+  .subjects li { border-top: 1px solid var(--ink); padding: 14px 0 16px; }
+  .subjects li:last-child { grid-column: 1 / -1; }
+
+  .sub-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+  .sub-label + .highlights, .cases + .sub-label { margin-top: 0; }
+  .cases { list-style: none; margin: 0 0 clamp(36px, 4vw, 56px); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+  .cases li { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .cases a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 16px 18px 18px; transition: background var(--ease); }
+  .cases a:hover { background: var(--acid); }
+  .c-name { font-family: var(--f-title); font-weight: 900; font-size: 24px; letter-spacing: -0.035em; }
+  .c-problem { font-size: 14px; flex: 1; }
+  .c-result strong { font-family: var(--f-title); font-weight: 900; font-size: 22px; letter-spacing: -0.03em; white-space: nowrap; }
+  .c-result .muted { font-size: 13px; }
+  .c-more { align-self: flex-start; font-size: 14px; }
+
+  .all-t { margin-top: clamp(32px, 4vw, 48px); border-top: 2px solid var(--ink); padding-top: 16px; }
+  .all-t > summary { list-style: none; cursor: pointer; display: inline-block; font-family: var(--f-title); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; border-bottom: 2px solid var(--ink); transition: background var(--ease); }
+  .all-t > summary::-webkit-details-marker { display: none; }
+  .all-t > summary:hover { background: var(--acid); }
+  .all-t[open] > summary { margin-bottom: 24px; }
+  .all-t > summary .t-close { display: none; }
+  .all-t[open] > summary .t-open { display: none; }
+  .all-t[open] > summary .t-close { display: inline; }
+
+  .steps3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gap); }
+  .steps3 li { display: grid; grid-template-columns: 32px 1fr; gap: 8px; border-top: 1px solid var(--ink); padding: 16px 0 6px; font-size: 16px; }
+  .steps3 strong { font-weight: 600; }
+
+  .b-title .all { display: inline-block; margin-top: 18px; font-family: var(--f-body); font-weight: 500; font-size: 15px; letter-spacing: 0; }
+  .highlights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .highlights li { display: flex; flex-direction: column; border-top: 1px solid var(--ink); padding-top: 14px; }
+  .h-role { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .h-stat { font-family: var(--f-title); font-weight: 900; font-size: clamp(22px, 2vw, 30px); letter-spacing: -0.04em; line-height: 1.05; margin-top: 14px; background: var(--acid); align-self: flex-start; padding: 2px 6px; white-space: nowrap; }
+  .h-note { font-size: 12px; margin-top: 8px; }
+  .highlights blockquote { margin: 16px 0 0; flex: 1; }
+  .highlights blockquote p { font-size: 16px; line-height: 1.55; }
+  .h-who { margin-top: 14px; font-size: 15px; }
+  .h-who strong { font-family: var(--f-title); font-weight: 800; }
 
   .facts { grid-column: 10 / span 3; align-self: end; margin: 0; border-top: 2px solid var(--ink); }
   .facts div { border-bottom: 1px solid var(--ink); padding: 12px 0; display: grid; gap: 2px; }
@@ -178,23 +312,12 @@ const questions = [
   .b-title .num { font-family: var(--f-mono); font-weight: 500; margin-right: 0.4em; }
   .b-body { grid-column: 5 / span 8; }
 
-  .topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .topics li { padding: 0 20px 8px; font-size: 15px; }
-  .topics li:first-child { padding-left: 0; }
-  .topics li + li { border-left: 1px solid var(--ink); }
-  .topics h3 { font-size: 22px; letter-spacing: -0.03em; margin-bottom: 10px; }
 
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); }
   .steps li { display: grid; grid-template-columns: 32px 1fr; gap: 8px; border-top: 1px solid var(--ink); padding: 16px 0 20px; font-size: 16px; }
   .steps li:nth-child(-n+2) { border-top: 0; padding-top: 0; }
   .steps strong { font-weight: 600; }
 
-  .questions { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-  .questions li { display: grid; grid-template-columns: 56px 1fr; column-gap: 8px; padding: 18px 0; border-bottom: 1px solid var(--ink); }
-  .q-num { grid-row: span 2; font-family: var(--f-title); font-weight: 900; font-size: 34px; letter-spacing: -0.04em; line-height: 1; }
-  .q-text { font-family: var(--f-title); font-weight: 800; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -0.03em; line-height: 1.15; }
-  .q-hint { font-size: 15px; margin-top: 4px; }
-  .note { margin-top: 18px; font-size: 15px; max-width: 36em; }
 
   .book { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; background: var(--acid); padding: clamp(24px, 3vw, 40px); }
   .book-title { font-family: var(--f-title); font-weight: 900; font-size: clamp(30px, 3.6vw, 56px); letter-spacing: -0.045em; line-height: 1; margin-top: 8px; }
@@ -207,11 +330,11 @@ const questions = [
     .b-title { margin-bottom: 24px; }
   }
   @media (max-width: 640px) {
-    .topics, .steps { grid-template-columns: 1fr; }
-    .topics li { padding: 16px 0; }
-    .topics li + li { border-left: 0; border-top: 1px solid var(--ink); }
-    .steps li:nth-child(2) { border-top: 1px solid var(--ink); padding-top: 16px; }
-    .questions li { grid-template-columns: 40px 1fr; }
-    .q-num { font-size: 26px; }
+    .steps, .steps3, .formats, .highlights, .who, .subjects, .cases { grid-template-columns: 1fr; }
+    .who li, .who li + li { border-left: 0; padding-left: 0; }
+    .who li + li { border-top: 1px solid var(--ink); }
+    .subjects li:last-child { grid-column: auto; }
+    .highlights { gap: 28px; }
+          .steps li:nth-child(2) { border-top: 1px solid var(--ink); padding-top: 16px; }
   }
 </style>

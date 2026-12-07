@@ -33,62 +33,62 @@ import { systems } from '../data/systems';
         <div class="b-body">
           <p class="problem"><span class="mono">Le problème</span>{s.problem}</p>
 
-          {s.pipeline ? (
-            <div class="pipe" role="group" aria-label={`Les étapes de ${s.name}`}>
-              <div class="pipe-head">
-                <p class="mono">Le schéma, étape par étape</p>
-                <p class="mono legend"><span class="tag-h">Je décide</span> <span class="tag-ai">Le système</span></p>
-              </div>
-              {(() => { let n = 0; return s.pipeline.map((lane) => (
-                <div class="lane">
-                  <p class="lane-name">{lane.lane}</p>
-                  <ol class="steps">
-                    {lane.steps.map((st) => { n++; return (
-                      <li class:list={['step', { human: st.human }]}>
-                        <span class="step-n mono">{String(n).padStart(2, '0')}</span>
-                        <div class="step-body">
-                          <p class="step-title">{st.title} {st.human && <span class="tag-h mono">Je décide</span>}</p>
-                          <p class="step-detail">{st.detail}</p>
-                          <p class="step-tools mono">{st.tools.map((t) => <span>{t}</span>)}</p>
-                        </div>
-                      </li>
-                    ); })}
-                  </ol>
-                </div>
-              )); })()}
+          <div class="flow" role="group" aria-label={`Fonctionnement de ${s.name}`}>
+            <div class="col">
+              <p class="mono col-label">Ce qui entre</p>
+              <ul>{s.inputs.map((x) => <li>{x}</li>)}</ul>
             </div>
-          ) : (
-            <div class="flow" role="group" aria-label={`Fonctionnement de ${s.name}`}>
-              <div class="col">
-                <p class="mono col-label">Ce qui entre</p>
-                <ul>{s.inputs.map((x) => <li>{x}</li>)}</ul>
-              </div>
-              <div class="col core">
-                <p class="mono col-label">Ce que fait le système</p>
-                <ol>{s.does.map((x) => <li>{x}</li>)}</ol>
-              </div>
-              <div class="col">
-                <p class="mono col-label">Ce qui sort</p>
-                <ul>{s.outputs.map((x) => <li>{x}</li>)}</ul>
-              </div>
+            <div class="col core">
+              <p class="mono col-label">Ce que fait le système</p>
+              <ol>{s.does.map((x) => <li>{x}</li>)}</ol>
             </div>
-          )}
-
-          {s.stack && (
-            <div class="stack">
-              <p class="mono">La stack</p>
-              <dl>
-                {s.stack.map((t) => <div><dt>{t.name}</dt><dd>{t.role}</dd></div>)}
-              </dl>
+            <div class="col">
+              <p class="mono col-label">Ce qui sort</p>
+              <ul>{s.outputs.map((x) => <li>{x}</li>)}</ul>
             </div>
-          )}
+          </div>
 
           <dl class="facts">
             <div><dt class="mono">La main humaine</dt><dd>{s.human}</dd></div>
             <div><dt class="mono">En pratique</dt><dd>{s.observed}</dd></div>
-            {!s.stack && <div><dt class="mono">Outils</dt><dd>{s.tools.join(' · ')}</dd></div>}
+            <div><dt class="mono">Outils</dt><dd>{s.tools.join(' · ')}</dd></div>
             {s.next && <div><dt class="mono">Reste à trancher</dt><dd>{s.next}</dd></div>}
           </dl>
+
+          {(s.pipeline || s.stack) && (
+            <details class="more">
+              <summary><span class="more-open">Voir le détail : le schéma étape par étape et la stack</span><span class="more-close">Replier le détail</span> <span class="chev" aria-hidden="true">↓</span></summary>
+              <div class="pipe" role="group" aria-label={`Les étapes de ${s.name}`}>
+                <div class="pipe-head">
+                  <p class="mono">Le schéma, étape par étape</p>
+                  <p class="mono legend"><span class="tag-h">Je décide</span> <span class="tag-ai">Le système</span></p>
+                </div>
+                {(() => { let n = 0; return s.pipeline.map((lane) => (
+                  <div class="lane">
+                    <p class="lane-name">{lane.lane}</p>
+                    <ol class="steps">
+                      {lane.steps.map((st) => { n++; return (
+                        <li class:list={['step', { human: st.human }]}>
+                          <span class="step-n mono">{String(n).padStart(2, '0')}</span>
+                          <div class="step-body">
+                            <p class="step-title">{st.title} {st.human && <span class="tag-h mono">Je décide</span>}</p>
+                            <p class="step-detail">{st.detail}</p>
+                            <p class="step-tools mono">{st.tools.map((t) => <span>{t}</span>)}</p>
+                          </div>
+                        </li>
+                      ); })}
+                    </ol>
+                  </div>
+                )); })()}
+              </div>
+              <div class="stack">
+                <p class="mono">La stack</p>
+                <dl>
+                  {s.stack.map((t) => <div><dt>{t.name}</dt><dd>{t.role}</dd></div>)}
+                </dl>
+              </div>
+            </details>
+          )}
         </div>
       </div>
     </section>
@@ -117,6 +117,16 @@ import { systems } from '../data/systems';
   .col-label { margin-bottom: 12px; }
   .col ul, .col ol { margin: 0; padding: 0 0 0 1.1em; display: grid; gap: 8px; font-size: 15px; line-height: 1.4; }
   .col ol { padding-left: 1.3em; }
+
+  .more { margin-top: 28px; }
+  .more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border: 1px solid var(--ink); font-family: var(--f-mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; transition: background var(--ease); }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary:hover { background: var(--acid); }
+  .more .more-close { display: none; }
+  .more[open] .more-open { display: none; }
+  .more[open] .more-close { display: inline; }
+  .more[open] .chev { transform: rotate(180deg); }
+  .chev { display: inline-block; transition: transform var(--ease); }
 
   .pipe { margin-top: 32px; }
   .pipe-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }

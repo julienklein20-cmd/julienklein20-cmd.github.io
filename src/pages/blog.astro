@@ -1,42 +1,82 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Site from '../layouts/Site.astro';
+import Filters from '../components/site/Filters.astro';
+import { posts } from '../data/writing';
 
-const posts = [
-  { date: "15 avr. 2026", slug: "le-dogodoro", title: "Le Dogodoro", excerpt: "J'ai découvert à 40 ans que j'avais un TDAH. Le Pomodoro n'a jamais marché pour moi. Mon chien, si.", tag: "perso", tagLabel: "TDAH & Perso", readTime: "3 min" },
-  { date: "16 avr. 2026", slug: "slope-vs-intercept", title: "Slope vs Intercept", excerpt: "Deux consultants. Même expérience. Même tarif. Dans 12 mois, l'écart sera abyssal.", tag: "ia", tagLabel: "IA & Authenticité", readTime: "4 min" },
-  { date: "8 avr. 2026", slug: "meta-ads-probabiliste", title: "Meta Ads ne fonctionne plus avec des règles. Il parie.", excerpt: "Le shift de Meta vers un système probabiliste change tout pour tes campagnes.", tag: "meta", tagLabel: "Meta Ads", readTime: "5 min" },
-];
+const sorted = [...posts].sort((a, b) => b.iso.localeCompare(a.iso));
+const [featured, ...rest] = sorted;
+const cats = [...new Set(sorted.map((p) => p.category))];
+const options = cats.map((c) => ({ value: c, label: c, count: sorted.filter((p) => p.category === c).length }));
 ---
+<Site
+  title="Writing · Julien Klein"
+  description="Articles et retours terrain de Julien Klein sur le growth, l'IA et la façon de travailler."
+  active="Writing"
+>
+  <section class="wrap page-head">
+    <p class="mono crumb">Writing /</p>
+    <div class="grid">
+      <h1 class="display"><span class="u">Writing.</span></h1>
+      <p class="intro">Articles et retours terrain sur le growth, l'IA et la façon de travailler. Toujours à partir d'une expérience réelle.</p>
+    </div>
+  </section>
 
-<Layout title="Notes — Julien Klein" description="Retours terrain sur Meta Ads, IA, TDAH et freelance.">
-  <div style="max-width: 720px; margin: 0 auto; padding: 0 1.5rem;">
-    <section style="padding: 4rem 0 3rem;">
-      <p style="font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem;">Notes & observations</p>
-      <h1 style="font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 1rem;">Ce que j'apprends<br/><em style="color: var(--accent2);">en le vivant.</em></h1>
-      <p style="color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 480px;">Observations terrain sur Meta Ads, IA, TDAH et la vie de freelance. Toujours depuis une expérience réelle.</p>
-    </section>
-    <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.5rem;">
-      <a href="/blog" class="tag" style="cursor: pointer; text-decoration: none;">Tous</a>
-      <a href="/blog?tag=meta" class="tag meta" style="cursor: pointer; text-decoration: none;">Meta Ads</a>
-      <a href="/blog?tag=ia" class="tag ia" style="cursor: pointer; text-decoration: none;">IA & Authenticité</a>
-      <a href="/blog?tag=perso" class="tag perso" style="cursor: pointer; text-decoration: none;">TDAH & Perso</a>
-    </div>
-    <div>
-      {posts.map((post, i) => (
-        <a href={`/blog/${post.slug}`} style={`display: block; padding: 1.8rem 0; border-top: 1px solid var(--border); ${i === posts.length - 1 ? 'border-bottom: 1px solid var(--border);' : ''}`}>
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
-            <div style="flex: 1;">
-              <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.5rem;">
-                <span class={`tag ${post.tag}`}>{post.tagLabel}</span>
-                <span style="font-size: 0.78rem; color: var(--muted);">{post.date} · {post.readTime}</span>
-              </div>
-              <h2 style="font-size: 1.1rem; margin: 0 0 0.5rem; font-family: 'Playfair Display', serif; font-weight: 600;">{post.title}</h2>
-              <p style="font-size: 0.88rem; color: var(--muted); margin: 0; line-height: 1.65;">{post.excerpt}</p>
-            </div>
-            <span style="color: var(--muted); font-size: 1.2rem; margin-top: 0.2rem; flex-shrink: 0;">→</span>
-          </div>
+  <section class="wrap" aria-label="Articles">
+    <Filters options={options} total={sorted.length} target="#post-list" label="Filtrer les articles" />
+
+    <div id="post-list">
+      <article class="featured" data-cats={featured.category}>
+        <a href={featured.href}>
+          <p class="mono f-kicker">À la une /</p>
+          <p class="mono muted meta"><span class="tag">{featured.category}</span> <time datetime={featured.iso}>{featured.date}</time> · {featured.readTime}</p>
+          <h2 class="f-title">{featured.title}</h2>
+          <p class="f-excerpt">{featured.excerpt}</p>
+          <span class="link">Lire l'article <span class="arrow">↗</span></span>
         </a>
-      ))}
+      </article>
+
+      <ul class="posts">
+        {rest.map((p) => (
+          <li data-cats={p.category}>
+            <a href={p.href}>
+              <span class="mono muted meta"><span class="tag">{p.category}</span> <time datetime={p.iso}>{p.date}</time> · {p.readTime}</span>
+              <span class="post-title">{p.title}</span>
+              <span class="post-excerpt muted">{p.excerpt}</span>
+              <span class="arrow post-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
-  </div>
-</Layout>
+  </section>
+</Site>
+
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  .featured[hidden], .posts li[hidden] { display: none; }
+
+  .featured a { display: block; background: var(--acid); padding: clamp(24px, 3.4vw, 48px); margin-top: 32px; }
+  .f-kicker { margin-bottom: 18px; }
+  .f-title { font-size: clamp(36px, 5vw, 72px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.95; margin: 14px 0 16px; max-width: 14em; }
+  .f-excerpt { font-size: clamp(17px, 1.4vw, 20px); max-width: 32em; margin-bottom: 22px; }
+  .featured .link { border-bottom: 2px solid var(--ink); }
+  .featured .tag { border-color: var(--ink); }
+  .featured .meta { color: var(--ink); }
+
+  .posts { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--ink); }
+  .posts a {
+    display: grid; grid-template-columns: 1fr auto; grid-template-areas: "meta arrow" "title arrow" "excerpt arrow";
+    column-gap: clamp(16px, 2.4vw, 36px); row-gap: 6px; border-top: 1px solid var(--ink); padding: 24px 0;
+  }
+  .posts li:first-child a { border-top: 0; }
+  .posts .meta { grid-area: meta; margin-bottom: 4px; }
+  .post-title { grid-area: title; font-family: var(--f-title); font-weight: 800; font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -0.03em; line-height: 1.1; justify-self: start; transition: background var(--ease); }
+  .posts a:hover .post-title { background: var(--acid); }
+  .post-excerpt { grid-area: excerpt; font-size: 15px; max-width: 46em; }
+  .post-arrow { grid-area: arrow; font-size: 24px; }
+
+  @media (max-width: 640px) {
+    .posts a { grid-template-columns: 1fr; grid-template-areas: "meta" "title" "excerpt"; }
+    .post-arrow { display: none; }
+  }
+</style>

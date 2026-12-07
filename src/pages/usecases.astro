@@ -1,76 +1,130 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Site from '../layouts/Site.astro';
+import { missions, filters } from '../data/work';
 
-const cases = [
-  {
-    slug: "franklin",
-    client: "Franklin",
-    logo: "/logo-franklin.png",
-    tags: ["B2C", "E-commerce", "Foottech"],
-    headline: "Scale paid avec la data comme colonne vertébrale",
-    excerpt: "Budget doublé en 6 mois tout en faisant baisser le CAC. Ce qui a rendu ça possible : reconstruire la mesure avant de toucher les leviers.",
-    metrics: ["60K → 200K€/mois", "CAC −28%", "Server-side Meta"],
-  },
-  {
-    slug: "les-sherpas",
-    client: "Les Sherpas",
-    logo: "/logo-sherpas.png",
-    tags: ["B2C", "Lead gen", "EdTech"],
-    headline: "Reconstruire une stack from scratch avant de toucher les budgets",
-    excerpt: "Arrivé sans tracking fiable, sans dashboard, sans vision funnel. Reconstruction complète de la stack data avant d'optimiser quoi que ce soit.",
-    metrics: ["200–250K€/mois", "GTM + Segment + DWH", "CAC en baisse progressive"],
-  },
-  {
-    slug: "chance",
-    client: "Chance",
-    logo: "/logo-chance.png",
-    tags: ["B2C", "Lead gen", "PsyTech"],
-    headline: "Funnel éducatif sur une catégorie où les gens ne savent pas qu'ils ont le problème",
-    excerpt: "Quiz TOFU qui éduque avant de convertir. Meta ne voyait pas les vraies conversions — on a fermé la boucle CRM → API Conversions avec Hightouch.",
-    metrics: ["200K€/mois", "Quiz → Calendly → Sales", "Hightouch + API Conversions"],
-  },
-];
+const counts = Object.fromEntries(filters.map((f) => [f, missions.filter((m) => m.categories.includes(f)).length]));
+const activeFilters = filters.filter((f) => counts[f] > 0);
 ---
-
-<Layout title="Missions — Julien Klein" description="Missions Growth : Franklin, Les Sherpas, Chance.">
-  <div style="max-width: 960px; margin: 0 auto; padding: 0 1.5rem;">
-
-    <section style="padding: 4rem 0 3rem; max-width: 640px;">
-      <p style="font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8B7355; margin-bottom: 1rem;">Missions</p>
-      <h1 style="font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 1rem; font-family: 'Playfair Display', serif; color: #2C2416;">Ce que ça donne<br/><em style="color: #A85C3A;">en conditions réelles.</em></h1>
-      <p style="color: #8B7355; font-size: 1rem; line-height: 1.7; max-width: 480px;">
-        Trois missions, trois contextes différents. Paid media, stack data, funnel — ce qui a marché et pourquoi.
+<Site
+  title="Work · Julien Klein"
+  description="Missions growth et data de Julien Klein : Franklin, Les Sherpas, Chance. Le contexte, les décisions et les résultats."
+  active="Work"
+>
+  <section class="wrap page-head">
+    <p class="mono crumb">Work /</p>
+    <div class="grid">
+      <h1>Selected <span class="u">work.</span></h1>
+      <p class="intro">
+        Des missions growth et data, de la stratégie à l'exécution. Trois contextes différents : paid media, stack data, funnel. Ce qui a marché, et pourquoi.
       </p>
-    </section>
+    </div>
+  </section>
 
-    <section style="padding-bottom: 6rem;">
-      <div style="display: flex; flex-direction: column; gap: 0;">
-        {cases.map((c, i) => (
-          <a href={`/usecases/${c.slug}`} style={`display: block; padding: 2.5rem 0; border-top: 1px solid #D4C9B5; ${i === cases.length - 1 ? 'border-bottom: 1px solid #D4C9B5;' : ''} color: #2C2416; text-decoration: none;`}>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem;">
-              <div style="flex: 1;">
-                <div style="display: flex; align-items: center; gap: 1.2rem; margin-bottom: 0.8rem; flex-wrap: wrap;">
-                  <img src={c.logo} alt={c.client} style="height: 26px; width: auto; object-fit: contain; flex-shrink: 0;" />
-                  <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-                    {c.tags.map(tag => (
-                      <span style="font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.5rem; border: 1px solid #D4C9B5; border-radius: 999px; color: #8B7355;">{tag}</span>
-                    ))}
-                  </div>
-                </div>
-                <p style="font-size: 1rem; font-weight: 500; color: #2C2416; margin: 0 0 0.5rem; font-family: 'Playfair Display', serif;">{c.headline}</p>
-                <p style="font-size: 0.9rem; color: #8B7355; margin: 0 0 1rem; line-height: 1.7;">{c.excerpt}</p>
-                <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-                  {c.metrics.map(m => (
-                    <span style="font-size: 0.78rem; font-family: monospace; background: #EDE7D9; padding: 0.25rem 0.6rem; border-radius: 4px; color: #5C7A4E;">{m}</span>
-                  ))}
-                </div>
-              </div>
-              <span style="color: #8B7355; flex-shrink: 0; font-size: 1.1rem; margin-top: 0.3rem;">→</span>
-            </div>
+  <section class="wrap" aria-label="Missions">
+    <div class="filters" role="group" aria-label="Filtrer les missions">
+      <button type="button" class="filter on" data-filter="all" aria-pressed="true">Tous ({missions.length})</button>
+      {activeFilters.map((f) => (
+        <button type="button" class="filter" data-filter={f} aria-pressed="false">{f} ({counts[f]})</button>
+      ))}
+    </div>
+
+    <ol class="rows">
+      {missions.map((m, i) => (
+        <li class="row" data-categories={m.categories.join('|')}>
+          <a href={m.href}>
+            <span class="mono num">{String(i + 1).padStart(2, '0')} /</span>
+            <span class="visual"><img src={m.logo} alt="" loading="lazy" /></span>
+            <span class="main">
+              <span class="client">{m.client}</span>
+              <span class="mono muted sector">{m.sector.join(' · ')}</span>
+              <span class="problem">{m.problem}</span>
+              <span class="summary muted">{m.summary}</span>
+              <span class="tags">
+                {m.categories.map((c) => <span class="mono tag">{c}</span>)}
+              </span>
+            </span>
+            <span class="result">
+              <span class="figure">{m.result}</span>
+              <span class="figure-label">{m.resultLabel}</span>
+              <span class="mono muted">{m.secondary}</span>
+              <span class="link more">Voir le case study <span class="arrow">↗</span></span>
+            </span>
           </a>
-        ))}
-      </div>
-    </section>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Site>
 
-  </div>
-</Layout>
+<style>
+  .page-head { padding-top: clamp(40px, 6vw, 80px); }
+  .crumb { margin-bottom: 20px; }
+  h1 { grid-column: 1 / span 7; font-size: clamp(56px, 8vw, 128px); font-weight: 900; letter-spacing: -0.05em; line-height: 0.9; }
+  h1 .u { position: relative; display: inline-block; }
+  h1 .u::after { content: ''; position: absolute; left: 0; right: 0.05em; bottom: -0.06em; height: 0.12em; background: var(--acid); }
+  .intro { grid-column: 9 / span 4; align-self: end; font-size: 17px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(40px, 5vw, 64px) 0 0; padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
+  .filter {
+    font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 8px 12px; cursor: pointer;
+    transition: background var(--ease), color var(--ease);
+  }
+  .filter:hover { background: var(--acid); }
+  .filter.on { background: var(--ink); color: var(--bg); }
+
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row[hidden] { display: none; }
+  .row a {
+    display: grid; grid-template-columns: 56px minmax(0, 3fr) minmax(0, 5fr) minmax(0, 3fr);
+    gap: var(--gap); align-items: start; padding: 28px 0; border-bottom: 1px solid var(--ink);
+  }
+  .num { padding-top: 6px; }
+  .visual { background: var(--grey); aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; padding: 12%; transition: background var(--ease); }
+  .visual img { max-height: 60%; width: auto; object-fit: contain; mix-blend-mode: multiply; }
+  .row a:hover .visual { background: var(--acid); }
+  .main { display: flex; flex-direction: column; gap: 8px; }
+  .client { font-family: var(--f-title); font-weight: 800; font-size: clamp(30px, 3vw, 44px); letter-spacing: -0.04em; line-height: 1; }
+  .problem { font-size: clamp(18px, 1.5vw, 21px); font-weight: 500; line-height: 1.35; margin-top: 8px; max-width: 30em; }
+  .summary { font-size: 15px; max-width: 36em; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { border: 1px solid var(--ink); padding: 2px 7px; }
+  .result { display: flex; flex-direction: column; gap: 4px; border-left: 1px solid var(--ink); padding-left: var(--gap); }
+  .figure { font-family: var(--f-title); font-weight: 900; font-size: clamp(32px, 2.9vw, 48px); letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
+  .figure-label { font-size: 14px; margin-bottom: 6px; }
+  .more { margin-top: 18px; align-self: flex-start; }
+  .row a:hover .more { border-color: var(--acid); }
+
+  @media (max-width: 1024px) {
+    h1, .intro { grid-column: 1 / -1; }
+    .intro { margin-top: 24px; max-width: 34em; }
+    .row a { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 2fr); }
+    .result { grid-column: 2 / -1; border-left: 0; padding-left: 0; border-top: 1px solid var(--grey); padding-top: 16px; }
+  }
+  @media (max-width: 640px) {
+    .row a { grid-template-columns: 1fr; gap: 14px; padding: 24px 0 28px; }
+    .num { padding-top: 0; }
+    .visual { aspect-ratio: auto; height: 96px; padding: 20px 15%; }
+    .result { grid-column: 1; }
+    .summary { display: none; }
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const rows = document.querySelectorAll<HTMLElement>('.row');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      rows.forEach((row) => {
+        const cats = (row.dataset.categories || '').split('|');
+        row.hidden = !(f === 'all' || cats.includes(f || ''));
+      });
+    });
+  });
+</script>

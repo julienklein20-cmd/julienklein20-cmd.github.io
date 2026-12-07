@@ -1,0 +1,113 @@
+---
+import Site from '../layouts/Site.astro';
+
+const brands = [
+  {
+    name: 'Vigo en Ville',
+    kind: 'Newsletter et média',
+    role: "Le média lifestyle du chien en ville. Il construit l'audience et la crédibilité de Vigo.",
+    points: [
+      'Une newsletter centrée sur la relation humain-chien en ville.',
+      'Une carte interactive des lieux dog-friendly sert de porte d’entrée.',
+    ],
+    links: [
+      { label: 'Instagram @vigo_magazine', href: 'https://www.instagram.com/vigo_magazine/', primary: false },
+    ],
+  },
+  {
+    name: 'Vigo en Forme',
+    kind: 'Site SEO et affiliation',
+    role: "Le comparateur qui regarde ce qu'il y a vraiment dans la boîte. Il porte le revenu d'affiliation.",
+    points: [
+      'Compare des données publiques (composition, prix, dosages) et synthétise les avis, sans test produit.',
+      'Différenciateur : le prix au jour de traitement.',
+      'Deux axes de trafic : les probiotiques de marques vétérinaires et les articulations.',
+    ],
+    links: [{ label: 'Visiter vigoenforme.fr', href: 'https://vigoenforme.fr/', primary: true }],
+  },
+];
+---
+<Site
+  title="Ventures · Julien Klein"
+  description="Vigo, le projet entrepreneurial de Julien Klein : Vigo en Ville, un média sur la vie avec un chien en ville, et Vigo en Forme, un site SEO et affiliation."
+  active="Ventures"
+>
+  <section class="wrap page-head">
+    <p class="mono crumb">Ventures /</p>
+    <div class="grid">
+      <h1 class="display"><span class="u">Ventures.</span></h1>
+      <p class="intro">Mes projets entrepreneuriaux. J'y applique à mon compte ce que je fais pour mes clients : positionnement, acquisition, mesure.</p>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="vigo-title">
+    <div class="vigo">
+      <p class="mono">Currently building /</p>
+      <div class="vigo-body">
+        <h2 id="vigo-title">Vigo.</h2>
+        <p class="vigo-lead">Deux marques sœurs autour de mon chien, Vigo. Un média qui construit l'audience, un site qui la monétise. Elles ne se mélangent pas éditorialement, mais chacune nourrit l'autre.</p>
+      </div>
+      <div class="split mono" aria-hidden="true">
+        <span>Vigo en Ville · Audience</span>
+        <span class="arr">⇄</span>
+        <span>Vigo en Forme · Revenu</span>
+      </div>
+    </div>
+  </section>
+
+  {brands.map((b, i) => (
+    <section class="wrap block" aria-labelledby={`b-${i}`}>
+      <div class="grid">
+        <div class="b-title">
+          <h2 id={`b-${i}`}><span class="num">{String(i + 1).padStart(2, '0')} /</span>{b.name}</h2>
+          <p class="mono muted kind">{b.kind}</p>
+        </div>
+        <div class="b-body">
+          <p class="role">{b.role}</p>
+          <ul class="points">{b.points.map((p) => <li>{p}</li>)}</ul>
+          <div class="ctas">
+            {b.links.map((l) => (
+              <a class:list={['btn', { ghost: !l.primary }]} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label} <span class="arrow">↗</span></a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap block">
+    <div class="grid">
+      <h2 class="b-title"><span class="num">03 /</span>Pourquoi Vigo</h2>
+      <div class="b-body">
+        <p class="role">Vigo est mon terrain d'application. Je teste sur mes propres projets le SEO, l'affiliation et la production de contenu, avec mes propres chiffres. Ce que j'en apprends nourrit mon travail pour mes clients.</p>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .vigo { background: var(--acid); padding: clamp(24px, 3vw, 40px); }
+  .vigo-body { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; margin: 8px 0 24px; }
+  .vigo h2 { font-size: clamp(88px, 13vw, 200px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.85; }
+  .vigo-lead { font-size: clamp(17px, 1.5vw, 21px); font-weight: 500; max-width: 30em; }
+  .split { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 2px solid var(--ink); padding-top: 14px; }
+  .arr { font-size: 18px; }
+
+  .kind { margin-top: 12px; }
+  .role { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; max-width: 32em; }
+  .points { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+  .points li { display: grid; grid-template-columns: 28px 1fr; padding: 12px 0; border-bottom: 1px solid var(--ink); font-size: 16px; }
+  .points li::before { content: '↗'; }
+
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--acid); }
+
+  @media (max-width: 1024px) {
+    .vigo-body { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .split { flex-direction: column; align-items: flex-start; }
+    .arr { transform: rotate(90deg); }
+  }
+</style>

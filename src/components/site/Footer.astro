@@ -1,0 +1,31 @@
+---
+import { nav, contact } from '../../data/site';
+---
+<footer class="wrap">
+  <div class="top">
+    <p class="big">Julien Klein<span class="hl">.</span></p>
+    <div class="cols">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+      <ul>
+        <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        <li><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="bottom mono muted">
+    <span>Julien Klein · {new Date().getFullYear()}</span>
+    <span>Growth / AI Systems / Ventures</span>
+  </div>
+</footer>
+
+<style>
+  footer { margin-top: clamp(80px, 10vw, 140px); }
+  .top { border-top: 2px solid var(--ink); padding-top: 32px; display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .big { font-family: var(--f-title); font-weight: 900; font-size: clamp(40px, 6vw, 88px); letter-spacing: -0.045em; line-height: 0.9; }
+  .cols { display: flex; gap: clamp(32px, 6vw, 96px); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+  a:hover { background: var(--acid); }
+  .bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 40px 0 28px; }
+</style>

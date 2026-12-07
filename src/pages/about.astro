@@ -1,0 +1,167 @@
+---
+import Site from '../layouts/Site.astro';
+import { contact, portrait, career } from '../data/site';
+
+const today = [
+  { label: 'Growth freelance', text: 'Missions d’acquisition et de data pour des marques B2C : paid media, tracking, funnel, CRM.', href: '/usecases/', cta: 'Voir les missions' },
+  { label: 'Systèmes IA', text: 'Des systèmes que je construis et que j’utilise : Second Brain, chaîne de contenu, agent Ads.', href: '/ai-systems/', cta: 'Voir les systèmes' },
+  { label: 'Vigo', text: 'Mon projet entrepreneurial : un média et un site d’affiliation autour du chien.', href: '/ventures/', cta: 'Voir Vigo' },
+  { label: 'Coaching', text: 'Des sessions individuelles pour débloquer un sujet growth, acquisition ou IA.', href: '/coaching/', cta: 'Voir le coaching' },
+];
+const principles = [
+  { title: 'La mesure avant l’optimisation', text: 'Un budget ne se scale que sur des données fiables. Je reconstruis le tracking avant de toucher aux leviers.' },
+  { title: 'Scaler par paliers', text: 'Chaque palier est validé avant le suivant. Pas de coup d’accélérateur brutal.' },
+  { title: 'L’humain garde la main', text: 'Mes systèmes IA préparent, analysent et rédigent. La décision et la publication restent les miennes.' },
+  { title: 'Tester à mon compte', text: 'Ce que je recommande, je l’applique d’abord sur mes propres projets, avec mes propres chiffres.' },
+];
+---
+<Site
+  title="About · Julien Klein"
+  description="Julien Klein, Head of Growth freelance : 12 ans en growth et acquisition, des systèmes IA, le projet Vigo et du coaching."
+  active="About"
+>
+  <section class="wrap page-head">
+    <p class="mono crumb">About /</p>
+    <div class="grid">
+      <h1 class="display"><span class="u">About.</span></h1>
+      <p class="intro">Qui je suis, ma façon de travailler et ce que je construis aujourd'hui.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="grid brief">
+      <div class="visual">
+        {portrait.src ? (
+          <img class="photo" src={portrait.src} alt={portrait.alt} width="764" height="764" />
+        ) : (
+          <div class="photo-alt" aria-hidden="true"><span>JK<i>.</i></span></div>
+        )}
+      </div>
+      <div class="brief-text">
+        <p class="mono">En bref /</p>
+        <p class="lead">Je suis Head of Growth en freelance. Depuis 12 ans, je pilote de l'acquisition et je construis ce qui la rend mesurable : tracking, data, funnel, CRM.</p>
+        <p class="lead">Aujourd'hui, je prolonge ce travail avec des systèmes IA, je construis mon propre projet, Vigo, et j'accompagne en individuel celles et ceux qui veulent débloquer un sujet growth.</p>
+        <dl class="stat">
+          <dt>12 ans</dt><dd>en growth &amp; acquisition</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="grid">
+      <h2 class="b-title"><span class="num">01 /</span>Le fil rouge</h2>
+      <div class="b-body">
+        <p class="big">Douze ans d'acquisition m'ont appris une chose : un budget ne se scale que sur une mesure fiable. Chez Franklin, Les Sherpas ou Chance, j'ai d'abord reconstruit le tracking et la donnée, puis seulement optimisé.</p>
+        <p class="big">Les systèmes IA prolongent ce réflexe : structurer l'information, automatiser ce qui se répète, garder la décision humaine. Vigo est l'endroit où je teste tout ça à mon compte. Le coaching, celui où je le transmets.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="grid">
+      <h2 class="b-title"><span class="num">02 /</span>Ce que je fais aujourd'hui</h2>
+      <ul class="today b-body">
+        {today.map((t) => (
+          <li>
+            <a href={t.href}>
+              <span class="t-label">{t.label}</span>
+              <span class="t-text">{t.text}</span>
+              <span class="link t-cta">{t.cta} <span class="arrow">↗</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="grid">
+      <h2 class="b-title"><span class="num">03 /</span>Ma façon de travailler</h2>
+      <ol class="principles b-body">
+        {principles.map((p, i) => (
+          <li><span class="mono muted">{String(i + 1).padStart(2, '0')}</span><h3>{p.title}</h3><p>{p.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {career.length > 0 && (
+    <section class="wrap block">
+      <div class="grid">
+        <h2 class="b-title"><span class="num">04 /</span>Parcours</h2>
+        <ol class="b-body career">
+          {career.map((c) => <li><span class="mono">{c.dates}</span> <strong>{c.role}</strong> · {c.company}</li>)}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section">
+    <div class="contact">
+      <div>
+        <p class="mono">Contact /</p>
+        <p class="c-title">On en parle ?</p>
+      </div>
+      <ul>
+        <li><a class="btn" href={`mailto:${contact.email}`}>Écrire un e-mail <span class="arrow">↗</span></a></li>
+        <li><a class="btn ghost" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a></li>
+        <li><a class="btn ghost" href="/coaching/">Coaching <span class="arrow">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .brief { align-items: end; }
+  .visual { grid-column: 1 / span 5; }
+  .photo-alt { aspect-ratio: 4 / 5; width: 100%; background: var(--ink); color: var(--bg); display: grid; place-items: center; }
+  .photo-alt span { font-family: var(--f-title); font-weight: 900; font-size: clamp(96px, 14vw, 220px); letter-spacing: -0.06em; line-height: 1; }
+  .photo-alt i { font-style: normal; color: var(--acid); }
+  .photo { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; object-position: center 20%; filter: grayscale(1); }
+  .brief-text { grid-column: 7 / span 6; }
+  .brief-text .mono { margin-bottom: 16px; }
+  .lead { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; max-width: 30em; }
+  .lead + .lead { margin-top: 16px; }
+  .stat { display: inline-block; margin: 28px 0 0; background: var(--acid); padding: 18px 24px; }
+  .stat dt { font-family: var(--f-title); font-weight: 900; font-size: 34px; letter-spacing: -0.04em; line-height: 1; }
+  .stat dd { margin: 4px 0 0; font-size: 14px; }
+
+  .big { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; max-width: 32em; }
+  .big + .big { margin-top: 18px; }
+
+  .today { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+  .today li { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .today a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 20px 22px 22px; transition: background var(--ease); }
+  .today a:hover { background: var(--acid); }
+  .t-label { font-family: var(--f-title); font-weight: 800; font-size: 24px; letter-spacing: -0.03em; }
+  .t-text { font-size: 15px; flex: 1; }
+  .t-cta { align-self: flex-start; font-size: 14px; }
+
+  .principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); }
+  .principles li { border-top: 1px solid var(--ink); padding: 16px 0 24px; }
+  .principles h3 { font-size: 22px; letter-spacing: -0.03em; margin: 8px 0; }
+  .principles p { font-size: 15px; max-width: 30em; }
+
+  .career { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .career li { padding: 14px 0; border-bottom: 1px solid var(--ink); }
+  .career .mono { display: inline-block; min-width: 9em; }
+
+  .contact { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; background: var(--acid); padding: clamp(24px, 3vw, 40px); }
+  .c-title { font-family: var(--f-title); font-weight: 900; font-size: clamp(36px, 4.4vw, 64px); letter-spacing: -0.045em; line-height: 1; margin-top: 8px; }
+  .contact ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--bg); }
+  .contact .btn:not(.ghost):hover { background: var(--bg); }
+
+  @media (max-width: 1024px) {
+    .visual { grid-column: 1 / span 5; }
+    .brief-text { grid-column: 6 / -1; }
+  }
+  @media (max-width: 760px) {
+    .visual, .brief-text { grid-column: 1 / -1; }
+    .photo, .photo-alt { aspect-ratio: 4 / 3; }
+    .brief-text { margin-top: 28px; }
+    .today, .principles { grid-template-columns: 1fr; }
+  }
+</style>

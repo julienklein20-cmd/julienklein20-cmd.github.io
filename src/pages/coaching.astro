@@ -1,0 +1,150 @@
+---
+import Site from '../layouts/Site.astro';
+import { coaching } from '../data/site';
+
+const topics = [
+  { title: 'Growth & acquisition', text: "Paid media, tracking, funnel, priorisation des canaux. Un CAC qui dérive, un scale qui bloque, une mesure à laquelle tu ne fais plus confiance." },
+  { title: 'Systèmes IA', text: 'Agents, automatisations, workflows de veille ou de production de contenu. Savoir quoi construire, avec quels outils, et où garder la main.' },
+  { title: 'Autre', text: "Un sujet proche qui ne rentre pas dans ces cases. Décris-le à la réservation, je te dis si la séance est le bon format." },
+];
+const questions = [
+  { q: 'Quel sujet veux-tu débloquer ?', hint: 'Growth ou acquisition, systèmes IA, autre.' },
+  { q: "Quel est ton contexte et qu'as-tu déjà essayé ?", hint: "Ton activité, tes chiffres si tu veux, ce qui n'a pas marché." },
+  { q: "Qu'aimerais-tu avoir clarifié à la fin de l'appel ?", hint: 'Facultatif. Ce que tu viens chercher.' },
+];
+---
+<Site
+  title="Coaching · Julien Klein"
+  description="Coaching individuel avec Julien Klein en growth, acquisition ou systèmes IA. Premier échange gratuit de 30 minutes."
+  active="Coaching"
+>
+  <section class="wrap page-head">
+    <p class="mono crumb">Coaching /</p>
+    <div class="grid">
+      <div class="head-text">
+        <h1>Coaching.</h1>
+        <p class="tagline"><span class="hl">Une session individuelle pour débloquer un sujet concret.</span></p>
+        <p class="lead">
+          Tu as une question précise en growth, en acquisition ou sur un système IA. On travaille sur ton cas réel, pas sur un cours générique. Tout commence par un premier échange gratuit de 30 minutes pour faire le point et voir si une séance peut t'aider.
+        </p>
+        <div class="ctas">
+          <a class="btn" href={coaching.bookingUrl} target="_blank" rel="noopener">Réserver un premier échange <span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt class="mono">Premier échange</dt><dd>{coaching.discovery}</dd></div>
+        <div><dt class="mono">Et après ?</dt><dd class="text">{coaching.after}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="grid">
+      <h2 class="b-title"><span class="num">01 /</span>Pour quels sujets</h2>
+      <ul class="topics b-body">
+        {topics.map((t) => (
+          <li><h3>{t.title}</h3><p>{t.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="grid">
+      <h2 class="b-title"><span class="num">02 /</span>Comment ça se passe</h2>
+      <ol class="steps b-body">
+        <li><span class="mono muted">01</span><p><strong>Tu réserves un premier échange</strong> gratuit de 30 minutes et tu réponds à trois questions dans le formulaire. La troisième est facultative.</p></li>
+        <li><span class="mono muted">02</span><p><strong>Je lis tes réponses</strong> avant l'appel pour arriver avec ton contexte en tête.</p></li>
+        <li><span class="mono muted">03</span><p><strong>Pendant l'appel</strong>, on clarifie ce qui bloque. Je te donne une première lecture et les pistes que je vois.</p></li>
+        <li><span class="mono muted">04</span><p><strong>Si une séance de coaching a du sens</strong>, on en définit le format ensemble. Tu décides ensuite, sans engagement.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="grid">
+      <h2 class="b-title"><span class="num">03 /</span>Les trois questions</h2>
+      <div class="b-body">
+        <ol class="questions">
+          {questions.map((x, i) => (
+            <li>
+              <span class="q-num">{i + 1}</span>
+              <span class="q-text">{x.q}</span>
+              <span class="muted q-hint">{x.hint}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="muted note">Elles te sont posées au moment de réserver le premier échange, sur Calendly. Tu ne saisis ton nom et ton e-mail qu'une fois, et tes réponses sont rattachées au rendez-vous.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="book">
+      <div>
+        <p class="mono">Prêt à réserver /</p>
+        <p class="book-title">Commence par un premier échange gratuit.</p>
+      </div>
+      <a class="btn" href={coaching.bookingUrl} target="_blank" rel="noopener">Réserver un premier échange <span class="arrow">↗</span></a>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-head { padding-top: clamp(40px, 6vw, 80px); }
+  .crumb { margin-bottom: 20px; }
+  .head-text { grid-column: 1 / span 8; }
+  h1 { font-size: clamp(64px, 10vw, 160px); font-weight: 900; letter-spacing: -0.055em; line-height: 0.88; }
+  .tagline { font-family: var(--f-title); font-weight: 700; font-size: clamp(20px, 1.9vw, 28px); letter-spacing: -0.02em; line-height: 1.3; margin-top: 28px; max-width: 24em; }
+  .tagline .hl { padding: 0.05em 0.2em; }
+  .lead { font-size: 17px; max-width: 34em; margin-top: 20px; }
+  .ctas { margin-top: 32px; }
+
+  .facts { grid-column: 10 / span 3; align-self: end; margin: 0; border-top: 2px solid var(--ink); }
+  .facts div { border-bottom: 1px solid var(--ink); padding: 12px 0; display: grid; gap: 2px; }
+  .facts dd { margin: 0; font-family: var(--f-title); font-weight: 800; font-size: 20px; letter-spacing: -0.03em; }
+  .facts dd.text { font-family: var(--f-body); font-weight: 400; font-size: 15px; letter-spacing: 0; line-height: 1.55; }
+
+  .block { padding-top: clamp(48px, 6vw, 88px); }
+  .block .grid { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .b-title { grid-column: 1 / span 4; font-size: clamp(26px, 2.6vw, 38px); }
+  .b-title .num { font-family: var(--f-mono); font-weight: 500; margin-right: 0.4em; }
+  .b-body { grid-column: 5 / span 8; }
+
+  .topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .topics li { padding: 0 20px 8px; font-size: 15px; }
+  .topics li:first-child { padding-left: 0; }
+  .topics li + li { border-left: 1px solid var(--ink); }
+  .topics h3 { font-size: 22px; letter-spacing: -0.03em; margin-bottom: 10px; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); }
+  .steps li { display: grid; grid-template-columns: 32px 1fr; gap: 8px; border-top: 1px solid var(--ink); padding: 16px 0 20px; font-size: 16px; }
+  .steps li:nth-child(-n+2) { border-top: 0; padding-top: 0; }
+  .steps strong { font-weight: 600; }
+
+  .questions { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .questions li { display: grid; grid-template-columns: 56px 1fr; column-gap: 8px; padding: 18px 0; border-bottom: 1px solid var(--ink); }
+  .q-num { grid-row: span 2; font-family: var(--f-title); font-weight: 900; font-size: 34px; letter-spacing: -0.04em; line-height: 1; }
+  .q-text { font-family: var(--f-title); font-weight: 800; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -0.03em; line-height: 1.15; }
+  .q-hint { font-size: 15px; margin-top: 4px; }
+  .note { margin-top: 18px; font-size: 15px; max-width: 36em; }
+
+  .book { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; background: var(--acid); padding: clamp(24px, 3vw, 40px); }
+  .book-title { font-family: var(--f-title); font-weight: 900; font-size: clamp(30px, 3.6vw, 56px); letter-spacing: -0.045em; line-height: 1; margin-top: 8px; }
+  .book .btn:hover { background: var(--bg); }
+
+  @media (max-width: 1024px) {
+    .head-text, .facts { grid-column: 1 / -1; }
+    .facts { margin-top: 40px; max-width: 34em; }
+    .b-title, .b-body { grid-column: 1 / -1; }
+    .b-title { margin-bottom: 24px; }
+  }
+  @media (max-width: 640px) {
+    .topics, .steps { grid-template-columns: 1fr; }
+    .topics li { padding: 16px 0; }
+    .topics li + li { border-left: 0; border-top: 1px solid var(--ink); }
+    .steps li:nth-child(2) { border-top: 1px solid var(--ink); padding-top: 16px; }
+    .questions li { grid-template-columns: 40px 1fr; }
+    .q-num { font-size: 26px; }
+  }
+</style>

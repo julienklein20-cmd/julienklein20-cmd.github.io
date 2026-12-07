@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { posts } from '../data/writing';
+// Un article n'est lié que s'il a une page publiée sur le site.
+const published = new Set(posts.map((p) => p.slug));
 
 const phases = [
   {
@@ -69,8 +72,8 @@ const phases = [
             {phase.articles.map((article, i) => (
               <div style={`display: flex; align-items: center; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--border); ${i === phase.articles.length - 1 ? 'border-bottom: 1px solid var(--border);' : ''}`}>
                 <span style={`width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: ${article.done ? 'var(--accent)' : 'var(--border)'};`}></span>
-                {article.done
-                  ? <a href={`/blog/${article.slug}`} style="font-size: 0.9rem; flex: 1;">{article.title}</a>
+                {article.done && published.has(article.slug)
+                  ? <a href={`/blog/${article.slug}/`} style="font-size: 0.9rem; flex: 1;">{article.title}</a>
                   : <span style="font-size: 0.9rem; color: var(--muted); flex: 1;">{article.title}</span>
                 }
                 {!article.done && <span style="font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em;">Bientôt</span>}

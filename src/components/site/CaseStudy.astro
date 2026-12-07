@@ -1,0 +1,343 @@
+---
+// Modèle d'étude de cas. Les sections sans contenu ne s'affichent pas.
+import Site from '../../layouts/Site.astro';
+import { missions, type Mission } from '../../data/work';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const m = missions.find((x) => x.slug === slug) as Mission;
+const cs = m.caseStudy!;
+const others = missions.filter((x) => x.slug !== slug);
+
+// Graphiques avant/après : seulement quand les deux valeurs sont documentées.
+const charts = cs.results.filter((r) => r.before !== undefined && r.after !== undefined && r.format);
+const pct = (v: number, max: number) => `${Math.round((v / max) * 100)}%`;
+
+const phased = cs.phases?.length
+  ? cs.phases.map((p, i) => ({ ...p, items: cs.decisions.filter((d) => d.phase === i) }))
+  : null;
+
+let n = 0;
+const num = () => `${String(++n).padStart(2, '0')} /`;
+---
+<Site
+  title={`${m.client} · Case study · Julien Klein`}
+  description={`${m.client} : ${m.problem} ${m.result} ${m.resultLabel}.`}
+  active="Work"
+>
+  <article>
+    <div class="wrap crumbs">
+      <a class="back" href="/usecases/"><span aria-hidden="true">←</span> Work</a>
+      <span class="muted">/ {m.client}</span>
+      <span class="mono kind">Case study / {m.sector.join(' / ')}</span>
+    </div>
+
+    <!-- HERO -->
+    <header class="wrap hero">
+      <div class="grid">
+        <div class="hero-text">
+          <h1>{m.client}.</h1>
+          <p class="tagline"><span class="hl">{m.problem}</span></p>
+          <p class="lead">{cs.lead}</p>
+          <p class="tags">{m.categories.map((c) => <span class="mono tag">{c}</span>)}</p>
+        </div>
+        <div class="hero-visual desk">
+          <img src={m.logo} alt={`Logo ${m.client}`} />
+        </div>
+      </div>
+    </header>
+
+    <!-- RÉSULTATS CLÉS -->
+    <section class="wrap" aria-label="Résultats clés">
+      <dl class="band">
+        <div class="band-title mono">Résultats</div>
+        {cs.results.map((r) => (
+          <div class="band-item">
+            <dt class="mono">{r.label}</dt>
+            <dd class:list={['band-fig', { long: r.value.length > 14 }]}>{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- Logo après le bandeau, sur mobile uniquement -->
+    <div class="wrap mob">
+      <div class="hero-visual"><img src={m.logo} alt="" /></div>
+    </div>
+
+    <!-- CONTEXTE -->
+    <section class="wrap block">
+      <div class="grid">
+        <h2 class="b-title"><span class="num">{num()}</span>Contexte</h2>
+        <div class="b-body">
+          <p class="big-text">{cs.context}</p>
+          <div class="objective">
+            <p class="mono">L'enjeu</p>
+            <p>{cs.objective}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCOURS (schéma) -->
+    {cs.flow && (
+      <section class="wrap block">
+        <div class="grid">
+          <h2 class="b-title"><span class="num">{num()}</span>{cs.flow.title}</h2>
+          <div class="b-body">
+            <p class="flow-intro">{cs.flow.intro}</p>
+            {cs.flow.lanes.map((lane, li) => (
+              <div class="lane">
+                <p class="mono lane-label">{lane.label}</p>
+                <ol class:list={['steps', { back: li > 0 }]}>
+                  {lane.steps.map((s) => <li>{s}</li>)}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- DÉCISIONS -->
+    <section class="wrap block">
+      <div class="grid">
+        <h2 class="b-title"><span class="num">{num()}</span>Décisions</h2>
+        <div class="b-body">
+          {phased ? (
+            phased.map((p, pi) => (
+              <div class="phase">
+                <p class="phase-head"><span class="mono phase-label">{p.label}</span> {p.title}</p>
+                <ol class="decisions">
+                  {p.items.map((d) => {
+                    const idx = cs.decisions.indexOf(d) + 1;
+                    return (
+                      <li>
+                        <span class="mono muted">{String(idx).padStart(2, '0')}</span>
+                        <h3>{d.title}</h3>
+                        <p>{d.text}</p>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            ))
+          ) : (
+            <ol class="decisions">
+              {cs.decisions.map((d, i) => (
+                <li>
+                  <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{d.title}</h3>
+                  <p>{d.text}</p>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- RÉSULTATS -->
+    {(charts.length > 0 || cs.outcomes?.length) && (
+      <section class="wrap block">
+        <div class="grid">
+          <h2 class="b-title"><span class="num">{num()}</span>Résultats</h2>
+          <div class="b-body">
+            {charts.length > 0 && (
+              <div class="charts">
+                {charts.map((r) => {
+                  const max = Math.max(r.before!, r.after!);
+                  return (
+                    <figure class="chart">
+                      <figcaption class="mono">{r.label}</figcaption>
+                      <div class="bars" role="img" aria-label={`${r.label} : ${r.format!(r.before!)} avant, ${r.format!(r.after!)} après`}>
+                        <div class="bar-row">
+                          <span class="bar-label mono muted">Avant</span>
+                          <span class="bar"><span class="fill grey" style={`width:${pct(r.before!, max)}`}></span></span>
+                          <span class="bar-val">{r.format!(r.before!)}</span>
+                        </div>
+                        <div class="bar-row">
+                          <span class="bar-label mono muted">Après</span>
+                          <span class="bar"><span class="fill acid" style={`width:${pct(r.after!, max)}`}></span></span>
+                          <span class="bar-val">{r.format!(r.after!)}</span>
+                        </div>
+                      </div>
+                    </figure>
+                  );
+                })}
+              </div>
+            )}
+            {cs.outcomes?.length && (
+              <ul class="outcomes">
+                {cs.outcomes.map((o) => <li>{o}</li>)}
+              </ul>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- STACK -->
+    {cs.stack.length > 0 && (
+      <section class="wrap block">
+        <div class="grid">
+          <h2 class="b-title"><span class="num">{num()}</span>Stack</h2>
+          <ul class="stack b-body">
+            {cs.stack.map((s) => (
+              <li><span class="s-name">{s.name}</span><span class="muted">{s.role}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <!-- ENSEIGNEMENT -->
+    <section class="wrap block">
+      <div class="grid">
+        <h2 class="b-title"><span class="num">{num()}</span>Enseignement</h2>
+        <blockquote class="learning b-body">{cs.learning}</blockquote>
+      </div>
+    </section>
+
+    <!-- AUTRES MISSIONS -->
+    <nav class="wrap section" aria-labelledby="others-title">
+      <div class="section-head">
+        <h2 id="others-title">Autres missions</h2>
+        <a class="link" href="/usecases/">Toutes les missions <span class="arrow">↗</span></a>
+      </div>
+      <ul class="others">
+        {others.map((o) => (
+          <li>
+            <a href={o.href}>
+              <span class="o-visual"><img src={o.logo} alt="" loading="lazy" /></span>
+              <span class="o-text">
+                <span class="o-client">{o.client}</span>
+                <span class="muted">{o.problem}</span>
+                <span class="o-fig">{o.result} <span class="o-label">{o.resultLabel}</span></span>
+              </span>
+              <span class="arrow o-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </article>
+</Site>
+
+<style>
+  .crumbs { display: flex; align-items: baseline; gap: 10px; padding-top: 18px; font-size: 15px; }
+  .back:hover { background: var(--acid); }
+  .kind { margin-left: auto; }
+
+  .hero { padding-top: clamp(32px, 5vw, 64px); }
+  .hero-text { grid-column: 1 / span 7; }
+  h1 { font-size: clamp(56px, 9vw, 150px); font-weight: 900; letter-spacing: -0.055em; line-height: 0.88; }
+  .tagline { font-family: var(--f-title); font-weight: 700; font-size: clamp(20px, 1.9vw, 28px); letter-spacing: -0.02em; line-height: 1.3; margin-top: 28px; max-width: 22em; }
+  .tagline .hl { padding: 0.05em 0.2em; }
+  .lead { font-size: 17px; max-width: 34em; margin-top: 20px; }
+  .tags { display: flex; gap: 8px; margin-top: 24px; }
+  .tag { border: 1px solid var(--ink); padding: 2px 7px; }
+  .hero-visual { background: var(--grey); aspect-ratio: 5 / 4; display: flex; align-items: center; justify-content: center; padding: 14%; }
+  .hero-visual.desk { grid-column: 8 / span 5; }
+  .hero-visual img { max-height: 50%; width: auto; object-fit: contain; mix-blend-mode: multiply; }
+  .mob { display: none; }
+
+  .band { display: grid; grid-template-columns: auto repeat(2, minmax(0, 1fr)); background: var(--acid); margin: clamp(40px, 5vw, 64px) 0 0; padding: clamp(20px, 2.4vw, 32px); gap: 0; }
+  .band-title { padding-right: clamp(24px, 3vw, 48px); align-self: center; }
+  .band-item { border-left: 1px solid var(--ink); padding: 0 clamp(20px, 2.4vw, 40px); }
+  .band-item dt { margin-bottom: 6px; }
+  .band-fig { margin: 0; font-family: var(--f-title); font-weight: 900; font-size: clamp(34px, 4vw, 68px); letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
+  .band-fig.long { font-size: clamp(28px, 3vw, 48px); white-space: normal; }
+
+  .block { padding-top: clamp(48px, 6vw, 88px); }
+  .block .grid { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .b-title { grid-column: 1 / span 4; font-size: clamp(26px, 2.6vw, 38px); }
+  .b-title .num { font-family: var(--f-mono); font-weight: 500; margin-right: 0.4em; }
+  .b-body { grid-column: 5 / span 8; }
+
+  .big-text { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; max-width: 32em; }
+  .objective { margin-top: 28px; border-left: 4px solid var(--acid); padding-left: 18px; max-width: 34em; }
+  .objective .mono { margin-bottom: 6px; }
+
+  /* Schéma de parcours */
+  .flow-intro { font-size: 17px; max-width: 34em; margin-bottom: 28px; }
+  .lane + .lane { margin-top: 22px; }
+  .lane-label { margin-bottom: 10px; }
+  /* Une seule ligne : colonnes égales, le texte passe à la ligne dans sa case */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 28px; }
+  .steps li { display: flex; align-items: center; font-weight: 500; font-size: 14px; line-height: 1.3; border: 1px solid var(--ink); padding: 12px; background: var(--bg); position: relative; }
+  .steps li + li::after { content: '→'; position: absolute; left: -23px; top: 50%; transform: translateY(-50%); font-size: 17px; }
+  .steps.back li { background: var(--acid); border-color: var(--ink); }
+
+  /* Décisions */
+  .phase + .phase { margin-top: 36px; }
+  .phase-head { font-family: var(--f-title); font-weight: 800; font-size: 22px; letter-spacing: -0.03em; margin-bottom: 16px; display: flex; align-items: baseline; gap: 12px; }
+  .phase-label { background: var(--acid); padding: 3px 8px; font-size: 12px; letter-spacing: 0.06em; }
+  .decisions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); }
+  .decisions li { border-top: 1px solid var(--ink); padding: 18px 0 26px; }
+  .decisions h3 { font-size: 22px; letter-spacing: -0.03em; margin: 8px 0 8px; }
+  .decisions p { font-size: 15px; max-width: 30em; }
+
+  /* Résultats */
+  .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  .charts + .outcomes { margin-top: 40px; }
+  .chart { margin: 0; }
+  .chart figcaption { margin-bottom: 18px; }
+  .bars { display: grid; gap: 14px; }
+  .bar-row { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .bar { display: block; height: 40px; border-bottom: 1px solid var(--ink); }
+  .fill { display: block; height: 100%; }
+  .fill.grey { background: var(--grey); }
+  .fill.acid { background: var(--acid); }
+  .bar-val { font-family: var(--f-title); font-weight: 900; font-size: 28px; letter-spacing: -0.04em; line-height: 1; }
+  .outcomes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .outcomes li { display: grid; grid-template-columns: 28px 1fr; padding: 14px 0; border-bottom: 1px solid var(--ink); font-size: 17px; }
+  .outcomes li::before { content: '↗'; }
+
+  .stack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .stack li { display: grid; gap: 4px; align-content: start; padding: 18px 18px 20px; font-size: 15px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+  .stack li:nth-child(3n + 1) { border-left: 0; padding-left: 0; }
+  .s-name { font-family: var(--f-title); font-weight: 800; font-size: 21px; letter-spacing: -0.03em; }
+
+  .learning { margin: 0; font-family: var(--f-title); font-weight: 800; font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -0.03em; line-height: 1.2; max-width: 24em; }
+
+  .others { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  .others a { display: grid; grid-template-columns: 160px 1fr auto; gap: 20px; align-items: start; border-top: 1px solid var(--ink); padding-top: 18px; }
+  .o-visual { background: var(--grey); aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; padding: 14%; transition: background var(--ease); }
+  .o-visual img { max-height: 60%; width: auto; object-fit: contain; mix-blend-mode: multiply; }
+  .others a:hover .o-visual { background: var(--acid); }
+  .o-text { display: grid; gap: 6px; font-size: 15px; }
+  .o-client { font-family: var(--f-title); font-weight: 800; font-size: 26px; letter-spacing: -0.035em; line-height: 1; }
+  .o-fig { font-family: var(--f-title); font-weight: 900; font-size: 28px; letter-spacing: -0.04em; margin-top: 4px; }
+  .o-label { font-family: var(--f-body); font-weight: 400; font-size: 13px; letter-spacing: 0; }
+  .o-arrow { font-size: 22px; }
+
+  @media (max-width: 1024px) {
+    .hero-text, .hero-visual.desk { grid-column: 1 / -1; }
+    .hero-visual.desk { margin-top: 32px; aspect-ratio: 16 / 7; }
+    .b-title, .b-body { grid-column: 1 / -1; }
+    .b-title { margin-bottom: 24px; }
+    .others { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .crumbs { flex-wrap: wrap; }
+    .kind { margin-left: 0; width: 100%; }
+    .hero-visual.desk { display: none; }
+    .mob { display: block; margin-top: 24px; }
+    .mob .hero-visual { aspect-ratio: auto; height: 104px; padding: 24px 20%; }
+    .band { grid-template-columns: 1fr; gap: 18px; margin-top: 32px; }
+    .band-title { padding: 0; }
+    .band-item { border-left: 0; border-top: 1px solid var(--ink); padding: 14px 0 0; }
+    .band-fig { white-space: normal; }
+    .decisions, .charts { grid-template-columns: 1fr; }
+    .charts { gap: 40px; }
+    .stack { grid-template-columns: 1fr; }
+    .stack li, .stack li:nth-child(3n + 1) { border-left: 0; padding-left: 0; }
+    .steps { grid-auto-flow: row; gap: 30px; }
+    .steps li + li::after { content: '↓'; left: 14px; top: -25px; transform: none; }
+    .others a { grid-template-columns: 1fr; }
+    .o-visual { display: none; }
+    .o-label { display: block; margin-top: 2px; }
+    .o-arrow { display: none; }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+// Filtres rectangulaires. Les éléments filtrés portent data-cats="A|B" à l'intérieur de `target`.
+interface Props { options: { value: string; label: string; count: number }[]; total: number; target: string; label: string }
+const { options, total, target, label } = Astro.props;
+---
+<div class="filters" role="group" aria-label={label} data-target={target}>
+  <button type="button" class="filter on" data-filter="all" aria-pressed="true">Tous ({total})</button>
+  {options.map((o) => (
+    <button type="button" class="filter" data-filter={o.value} aria-pressed="false">{o.label} ({o.count})</button>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.filters[data-target]').forEach((group) => {
+    const scope = document.querySelector(group.dataset.target || '');
+    const buttons = group.querySelectorAll<HTMLButtonElement>('.filter');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter || 'all';
+        buttons.forEach((b) => {
+          b.classList.toggle('on', b === btn);
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        scope?.querySelectorAll<HTMLElement>('[data-cats]').forEach((el) => {
+          el.hidden = !(f === 'all' || (el.dataset.cats || '').split('|').includes(f));
+        });
+      });
+    });
+  });
+</script>

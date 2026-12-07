@@ -14,7 +14,7 @@ const convictions = [
 ---
 <Site
   title="Growth consulting · Julien Klein"
-  description="Growth consulting avec Julien Klein : douze ans de growth, ma façon de travailler et des études de cas détaillées (Franklin, Les Sherpas, Chance)."
+  description="Growth consulting avec Julien Klein : douze ans de growth, ma façon de travailler et des études de cas détaillées (Karnidog, Franklin, Les Sherpas, Chance)."
   active="Growth consulting"
 >
   <section class="wrap page-head">
@@ -22,48 +22,15 @@ const convictions = [
     <div class="grid">
       <h1>Growth <span class="u">consulting.</span></h1>
       <p class="intro">
-        Acquisition, data, conversion. Comment je réfléchis, ce que douze ans de growth m’ont appris, et trois études de cas détaillées.
+        Acquisition, data, conversion. Des études de cas détaillées, ce que douze ans de growth m’ont appris et ma façon de travailler.
       </p>
-    </div>
-  </section>
-
-  <section class="wrap block">
-    <div class="grid">
-      <h2 class="b-title"><span class="num">01 /</span>Douze ans de growth, et toujours autant de questions.</h2>
-      <div class="b-body story">
-        <p class="story-lead">Ce qui m’a toujours plu dans le growth, c’est qu’il se trouve au croisement de plusieurs disciplines : la psychologie, le marketing, la data, la technologie et la stratégie d’entreprise. Il faut autant comprendre les comportements humains que savoir interpréter des chiffres ou construire des systèmes.</p>
-        <p>C’est aussi un métier dans lequel on ne peut jamais considérer ses connaissances comme acquises. Les usages évoluent, les technologies changent, les certitudes d’hier deviennent les erreurs de demain. C’est précisément ce qui me stimule.</p>
-        <p>Depuis douze ans, j’ai eu l’occasion de travailler dans des univers très différents : les médias, l’éducation, l’e-commerce ou encore la formation. Chaque entreprise m’a confronté à de nouvelles problématiques, de nouveaux modèles économiques et de nouvelles manières de penser la croissance.</p>
-        <p>Avec le temps, ma vision du growth a également évolué. J’ai appris que la croissance ne se résume pas à maîtriser des leviers d’acquisition. Elle commence souvent bien avant : dans la compréhension du marché, du produit, des clients et des raisons pour lesquelles ils choisissent (ou non) une entreprise.</p>
-        <p>Chez Franklin, il fallait fiabiliser la mesure avant d’accélérer l’acquisition. Chez Les Sherpas, reconstruire l’infrastructure data pour mieux comprendre le parcours utilisateur. Chez Chance, appréhender un cycle de décision qui s’étend sur plusieurs semaines. Des problématiques différentes, mais une même démarche : comprendre avant d’agir.</p>
-        <p>Aujourd’hui, l’intelligence artificielle ouvre un nouveau chapitre de mon métier. Elle me permet d’explorer de nouvelles façons de travailler, de construire mes propres outils et de rapprocher encore davantage le marketing de la technologie.</p>
-        <p class="story-end">Et c’est probablement ce que j’aime le plus dans ce métier : après douze ans, j’ai toujours autant de choses à apprendre.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap block" aria-labelledby="conv-title">
-    <div class="grid">
-      <div class="b-title">
-        <p class="mono kicker">Convictions / Ma façon de travailler</p>
-        <h2 id="conv-title"><span class="num">02 /</span>Ce que douze ans de growth m’ont appris.</h2>
-      </div>
-      <ol class="b-body convictions">
-        {convictions.map((c, i) => (
-          <li>
-            <span class="mono c-num">{String(i + 1).padStart(2, '0')} /</span>
-            <h3>{c.title}</h3>
-            <p>{c.text}</p>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 
   <section class="wrap block" aria-labelledby="cases-title">
     <div class="grid cases-head">
-      <h2 id="cases-title" class="b-title"><span class="num">03 /</span>Études de cas</h2>
-      <p class="b-body muted cases-intro">Trois contextes différents : paid media, stack data, funnel. Ce qui a marché, et pourquoi.</p>
+      <h2 id="cases-title" class="b-title"><span class="num">01 /</span>Études de cas</h2>
+      <p class="b-body muted cases-intro">Des contextes différents : paid media, funnel, CRM, marque. Ce qui a marché, et pourquoi.</p>
     </div>
     <div class="filters" role="group" aria-label="Filtrer les études de cas">
       <button type="button" class="filter on" data-filter="all" aria-pressed="true">Tous ({missions.length})</button>
@@ -98,6 +65,39 @@ const convictions = [
       ))}
     </ol>
   </section>
+  <section class="wrap block">
+    <div class="grid">
+      <h2 class="b-title"><span class="num">02 /</span>Douze ans de growth, et toujours autant de questions.</h2>
+      <div class="b-body story">
+        <p class="story-lead">Ce qui m’a toujours plu dans le growth, c’est qu’il se trouve au croisement de plusieurs disciplines : la psychologie, le marketing, la data, la technologie et la stratégie d’entreprise. Il faut autant comprendre les comportements humains que savoir interpréter des chiffres ou construire des systèmes.</p>
+        <p>C’est aussi un métier dans lequel on ne peut jamais considérer ses connaissances comme acquises. Les usages évoluent, les technologies changent, les certitudes d’hier deviennent les erreurs de demain. C’est précisément ce qui me stimule.</p>
+        <p>Depuis douze ans, j’ai eu l’occasion de travailler dans des univers très différents : les médias, l’éducation, l’e-commerce ou encore la formation. Chaque entreprise m’a confronté à de nouvelles problématiques, de nouveaux modèles économiques et de nouvelles manières de penser la croissance.</p>
+        <p>Avec le temps, ma vision du growth a également évolué. J’ai appris que la croissance ne se résume pas à maîtriser des leviers d’acquisition. Elle commence souvent bien avant : dans la compréhension du marché, du produit, des clients et des raisons pour lesquelles ils choisissent (ou non) une entreprise.</p>
+        <p>Chez Franklin, il fallait fiabiliser la mesure avant d’accélérer l’acquisition. Chez Les Sherpas, reconstruire l’infrastructure data pour mieux comprendre le parcours utilisateur. Chez Chance, appréhender un cycle de décision qui s’étend sur plusieurs semaines. Des problématiques différentes, mais une même démarche : comprendre avant d’agir.</p>
+        <p>Aujourd’hui, l’intelligence artificielle ouvre un nouveau chapitre de mon métier. Elle me permet d’explorer de nouvelles façons de travailler, de construire mes propres outils et de rapprocher encore davantage le marketing de la technologie.</p>
+        <p class="story-end">Et c’est probablement ce que j’aime le plus dans ce métier : après douze ans, j’ai toujours autant de choses à apprendre.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="conv-title">
+    <div class="grid">
+      <div class="b-title">
+        <p class="mono kicker">Convictions / Ma façon de travailler</p>
+        <h2 id="conv-title"><span class="num">03 /</span>Ce que douze ans de growth m’ont appris.</h2>
+      </div>
+      <ol class="b-body convictions">
+        {convictions.map((c, i) => (
+          <li>
+            <span class="mono c-num">{String(i + 1).padStart(2, '0')} /</span>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
 </Site>
 
 <style>

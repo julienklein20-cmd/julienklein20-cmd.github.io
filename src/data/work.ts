@@ -47,6 +47,65 @@ const eur = (n: number) => `${n} €`;
 
 export const missions: Mission[] = [
   {
+    slug: 'karnidog',
+    client: 'Karnidog',
+    logo: '/logo-karnidog.svg',
+    href: '/usecases/karnidog/',
+    category: 'Growth',
+    categories: ['Growth', 'Data & CRM'],
+    sector: ['B2C', 'E-commerce', 'DTC'],
+    type: 'Coaching growth · Marque · CRM',
+    problem: 'Faire grandir une marque portée par une fondatrice seule, sans brûler sa marge en promotions.',
+    summary: 'Coaching hebdomadaire de la fondatrice : lecture de la base clients, mails qui font commander, plan CRM et promos, atelier de marque.',
+    result: 'CA ×2+',
+    resultLabel: 'CA mensuel en deux mois',
+    secondary: 'Selon le témoignage de la fondatrice',
+    caseStudy: {
+      lead: "Je coache Marie, fondatrice de Karnidog, chaque semaine depuis octobre 2026. Je n'opère pas les leviers : je lui donne l'arbitrage et le chiffre qui le fonde. Les décisions restent les siennes.",
+      context:
+        "Karnidog vend en direct des friandises naturelles pour chiens, et chaque fin d'année un calendrier de l'avent, le Karnidrier. Marie porte seule la marque, avec son chien Buck comme personnage central. Au départ : deux boutiques Shopify séparées, des mails envoyés depuis Shopify, pas encore de publicité Meta.",
+      objective: "Restructurer la marque et réussir le lancement du Karnidrier, sans jamais vendre à perte : le coût d'acquisition reste plafonné à la marge produit.",
+      flow: {
+        title: 'Le parcours client visé',
+        intro: "Chaque étape du parcours a son déclencheur dans Klaviyo. L'objectif : qu'un premier achat mène à un avis, puis à un deuxième achat, puis à un abonnement ou à un parrainage.",
+        lanes: [
+          { label: 'Le parcours', steps: ['Produit découverte', 'Première commande', 'Demande d’avis à J+3', 'Relance de réachat', 'Proposition d’abonnement à la 2e commande'] },
+          { label: 'La boucle de recommandation', steps: ['Avis positif', 'Invitation à parrainer', 'Nouveau client', 'Exclu des publicités, suivi en CRM'] },
+        ],
+      },
+      phases: [
+        { label: 'Étape 1', title: 'Comprendre la base' },
+        { label: 'Étape 2', title: 'Convertir et fidéliser' },
+        { label: 'Étape 3', title: 'Construire la marque' },
+      ],
+      decisions: [
+        { phase: 0, title: 'Lire la base avant de promouvoir', text: "Premier constat : l'essentiel des ventes venait de clients qui rachètent. À ce volume, une promotion ne recrute pas, elle fait une remise à des clients déjà acquis. La promo sert donc le panier moyen et la fréquence. L'acquisition passe par le produit d'entrée, l'organique et le parrainage." },
+        { phase: 0, title: 'Une seule boutique', text: 'Deux boutiques Shopify, cela voulait dire une attribution cassée, un SEO dilué sur deux domaines et un pixel Meta éclaté. Décision : migrer vers une boutique unique.' },
+        { phase: 1, title: 'Des mails qui font commander', text: "Les mails de lancement du Karnidrier donnaient envie, sans faire passer à l'achat. Quatre changements : un bouton dans le premier tiers, un verbe d'achat plutôt que « Découvrir », une date limite réelle répétée dans chaque mail, un registre constant." },
+        { phase: 1, title: 'Un plan CRM dans Klaviyo', text: "Migration des mails vers Klaviyo, avec le consentement cadré. Quatre flows : demande d'avis, relance de réachat, proposition d'abonnement à la deuxième commande, invitation à parrainer après un avis positif." },
+        { phase: 1, title: 'Des promotions sous contrôle', text: "Deux opérations de remise par an au maximum. Le reste de l'année, un rendez-vous hebdomadaire avec un produit offert dès un seuil, porté par les stories et la communauté. Le mail ne part qu'une semaine sur quatre." },
+        { phase: 1, title: 'Les avis clients', text: 'Rendre la fiche Google visible sur la recherche du nom de la marque, puis collecter les avis produit avec Judge.me, dont le plan gratuit suffit, plutôt que Trustpilot.' },
+        { phase: 2, title: 'Un atelier de marque', text: "Vue de l'extérieur, Karnidog se lisait comme une boutique bien fournie, pas encore comme une marque : Marie et Buck y apparaissaient peu. Deux séances d'atelier, à partir des avis clients et de la concurrence, pour choisir où planter la marque." },
+      ],
+      results: [
+        { label: 'CA mensuel', value: '×2+ en deux mois' },
+      ],
+      outcomes: [
+        'Plus d’un doublement du CA mensuel en deux mois de collaboration, selon le témoignage de Marie.',
+        'Trafic en hausse, réseaux sociaux et communauté réactivés, ventes du Karnidrier à la hauteur des attentes (même source).',
+      ],
+      stack: [
+        { name: 'Shopify', role: 'Boutique' },
+        { name: 'Klaviyo', role: 'Mails et flows CRM' },
+        { name: 'Judge.me', role: 'Avis produit' },
+        { name: 'Google Business Profile', role: 'Avis et recherche de marque' },
+        { name: 'Instagram', role: 'Contenu organique' },
+      ],
+      learning:
+        "Marie publie trois à quatre reels par jour. Je lui avais déconseillé ce rythme, et il fonctionne. Coacher, c'est donner un cadre et des chiffres, pas avoir raison à la place de la personne qui connaît ses clients.",
+    },
+  },
+  {
     slug: 'franklin',
     client: 'Franklin',
     logo: '/logo-franklin.png',

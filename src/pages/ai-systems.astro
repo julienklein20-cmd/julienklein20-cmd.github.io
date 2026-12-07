@@ -33,25 +33,60 @@ import { systems } from '../data/systems';
         <div class="b-body">
           <p class="problem"><span class="mono">Le problème</span>{s.problem}</p>
 
-          <div class="flow" role="group" aria-label={`Fonctionnement de ${s.name}`}>
-            <div class="col">
-              <p class="mono col-label">Ce qui entre</p>
-              <ul>{s.inputs.map((x) => <li>{x}</li>)}</ul>
+          {s.pipeline ? (
+            <div class="pipe" role="group" aria-label={`Les étapes de ${s.name}`}>
+              <div class="pipe-head">
+                <p class="mono">Le schéma, étape par étape</p>
+                <p class="mono legend"><span class="tag-h">Je décide</span> <span class="tag-ai">Le système</span></p>
+              </div>
+              {(() => { let n = 0; return s.pipeline.map((lane) => (
+                <div class="lane">
+                  <p class="lane-name">{lane.lane}</p>
+                  <ol class="steps">
+                    {lane.steps.map((st) => { n++; return (
+                      <li class:list={['step', { human: st.human }]}>
+                        <span class="step-n mono">{String(n).padStart(2, '0')}</span>
+                        <div class="step-body">
+                          <p class="step-title">{st.title} {st.human && <span class="tag-h mono">Je décide</span>}</p>
+                          <p class="step-detail">{st.detail}</p>
+                          <p class="step-tools mono">{st.tools.map((t) => <span>{t}</span>)}</p>
+                        </div>
+                      </li>
+                    ); })}
+                  </ol>
+                </div>
+              )); })()}
             </div>
-            <div class="col core">
-              <p class="mono col-label">Ce que fait le système</p>
-              <ol>{s.does.map((x) => <li>{x}</li>)}</ol>
+          ) : (
+            <div class="flow" role="group" aria-label={`Fonctionnement de ${s.name}`}>
+              <div class="col">
+                <p class="mono col-label">Ce qui entre</p>
+                <ul>{s.inputs.map((x) => <li>{x}</li>)}</ul>
+              </div>
+              <div class="col core">
+                <p class="mono col-label">Ce que fait le système</p>
+                <ol>{s.does.map((x) => <li>{x}</li>)}</ol>
+              </div>
+              <div class="col">
+                <p class="mono col-label">Ce qui sort</p>
+                <ul>{s.outputs.map((x) => <li>{x}</li>)}</ul>
+              </div>
             </div>
-            <div class="col">
-              <p class="mono col-label">Ce qui sort</p>
-              <ul>{s.outputs.map((x) => <li>{x}</li>)}</ul>
+          )}
+
+          {s.stack && (
+            <div class="stack">
+              <p class="mono">La stack</p>
+              <dl>
+                {s.stack.map((t) => <div><dt>{t.name}</dt><dd>{t.role}</dd></div>)}
+              </dl>
             </div>
-          </div>
+          )}
 
           <dl class="facts">
             <div><dt class="mono">La main humaine</dt><dd>{s.human}</dd></div>
             <div><dt class="mono">En pratique</dt><dd>{s.observed}</dd></div>
-            <div><dt class="mono">Outils</dt><dd>{s.tools.join(' · ')}</dd></div>
+            {!s.stack && <div><dt class="mono">Outils</dt><dd>{s.tools.join(' · ')}</dd></div>}
             {s.next && <div><dt class="mono">Reste à trancher</dt><dd>{s.next}</dd></div>}
           </dl>
         </div>
@@ -83,6 +118,34 @@ import { systems } from '../data/systems';
   .col ul, .col ol { margin: 0; padding: 0 0 0 1.1em; display: grid; gap: 8px; font-size: 15px; line-height: 1.4; }
   .col ol { padding-left: 1.3em; }
 
+  .pipe { margin-top: 32px; }
+  .pipe-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+  .legend { display: flex; gap: 10px; align-items: center; }
+  .tag-h, .tag-ai { display: inline-block; font-family: var(--f-mono); font-size: 11px; font-weight: 400; letter-spacing: 0; padding: 2px 7px; vertical-align: middle; }
+  .tag-h { background: var(--ink); color: var(--bg); }
+  .tag-ai { border: 1px solid var(--ink); background: var(--acid); }
+  .lane { display: grid; grid-template-columns: 150px 1fr; gap: 20px; border-bottom: 1px solid var(--ink); padding: 18px 0 6px; }
+  .lane-name { font-family: var(--f-title); font-weight: 800; font-size: 20px; letter-spacing: -0.03em; line-height: 1.1; }
+  .steps { list-style: none; margin: 0; padding: 0; min-width: 0; }
+  .step-body { min-width: 0; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; position: relative; padding-bottom: 16px; }
+  .step::before { content: ''; position: absolute; left: 21px; top: 40px; bottom: 0; border-left: 1px solid var(--ink); }
+  .lane:last-child .step:last-child::before { display: none; }
+  .step-n { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--ink); background: var(--acid); font-size: 14px; position: relative; z-index: 1; }
+  .step.human .step-n { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .step-title { font-family: var(--f-title); font-weight: 800; font-size: 19px; letter-spacing: -0.02em; margin-top: 2px; }
+  .step-title .tag-h { margin-left: 6px; }
+  .step-detail { font-size: 15px; line-height: 1.45; margin-top: 4px; max-width: 38em; }
+  .step-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .step-tools span { font-size: 11px; padding: 2px 7px; border: 1px solid var(--ink); }
+
+  .stack { margin-top: 36px; }
+  .stack > .mono { border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+  .stack dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .stack dl div { padding: 12px 0; border-bottom: 1px solid var(--ink); }
+  .stack dt { font-family: var(--f-title); font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+  .stack dd { margin: 4px 0 0; font-size: 14px; line-height: 1.45; }
+
   .facts { margin: 28px 0 0; border-top: 1px solid var(--ink); }
   .facts div { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ink); }
   .facts dd { margin: 0; font-size: 15px; }
@@ -96,5 +159,7 @@ import { systems } from '../data/systems';
     .flow { grid-template-columns: 1fr; gap: 30px; }
     .col + .col::before { content: '↓'; left: 18px; top: -26px; transform: none; }
     .facts div { grid-template-columns: 1fr; gap: 4px; }
+    .lane { grid-template-columns: 1fr; gap: 12px; }
+    .stack dl { grid-template-columns: 1fr; }
   }
 </style>

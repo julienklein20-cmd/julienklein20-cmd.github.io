@@ -1,0 +1,66 @@
+---
+import Article from '../../components/site/Article.astro';
+---
+<Article slug="video-pedagogique-deux-dollars" dek="Un chien en papier découpé, ma voix, du code pour le motion et cinq agents pour relire. Un Reel de 25 secondes avec un budget de 1 à 2&nbsp;$ de génération.">
+  <p>Mon premier épisode, «&nbsp;Il mange de l'herbe&nbsp;: il se purge, vraiment&nbsp;?&nbsp;», a pris sept versions en deux jours et 2,14&nbsp;$ au lieu de 2&nbsp;$.</p>
+
+  <p>Ce n'est pas un exploit. C'est le point de départ d'un système, et ce qui a coûté cher dans cet épisode m'a dicté tout le reste de la chaîne.</p>
+
+  <p>Vigo est mon chien, et le nom de mon projet de santé canine. Je fabrique des vidéos pédagogiques courtes pour les propriétaires, sans studio et sans équipe. Voici comment ça tient debout.</p>
+
+  <h2>Une bibliothèque au lieu d'images neuves</h2>
+
+  <p>Ma première erreur a été de générer des images à chaque épisode. Les visages et les vêtements changeaient d'une génération à l'autre, et chaque correction coûtait quelques centimes de plus.</p>
+
+  <p>J'ai donc construit une bibliothèque en papier découpé&nbsp;: des poses de Vigo, des poses de moi, des amis, des décors, des objets. Tout est détouré, sur fond transparent. Un petit compositeur assemble une scène décrite dans un fichier JSON en image verticale 1080 sur 1920.</p>
+
+  <p>Le storyboard devient un vrai assemblage, pas un croquis. Je corrige à ce stade, gratuitement. Je ne génère une image que si une pièce manque, après avoir vu le devis.</p>
+
+  <p>Créer la bibliothèque a demandé 13 images, soit environ 1,7&nbsp;$ (une estimation, pas un relevé). C'est un investissement qui se rembourse dès le deuxième épisode.</p>
+
+  <p>Pour les gestes de Vigo, je passe par des clips Kling 2.6 Pro de 5 secondes, à 0,35&nbsp;$ pièce, à partir d'une image de départ fidèle au personnage. Son identité est restée stable d'un plan à l'autre.</p>
+
+  <h2>Ma voix, calée mot à mot</h2>
+
+  <p>Je m'enregistre en quatre prises, une par bloc du script. Le nettoyage est automatique&nbsp;: niveaux égalisés, silences coupés, pauses resserrées.</p>
+
+  <p>Ensuite, Whisper transcrit chaque mot avec son horodatage. Cette transcription sert d'horloge au film. Chaque animation part sur un mot précis, chaque sous-titre s'allume au moment où je le dis.</p>
+
+  <p>Les chiffres, les compteurs, les grilles de points et les schémas sont animés par le code, avec <a href="/ressources/outils/hyperframes/">HyperFrames</a> et GSAP. Aucun texte n'est dessiné par une IA, donc aucun texte n'est déformé. Je peux même recompter&nbsp;: 78 points colorés et 22 neutres, vérifiés dans l'image.</p>
+
+  <h2>Le jury avant moi</h2>
+
+  <p>Avant de voir le film, cinq agents le notent chacun sur 20&nbsp;: accroche, pédagogie, exactitude, image, son et montage. Le film passe à 16 de moyenne, sans aucune note sous 14. Deux cycles de correction au maximum.</p>
+
+  <p>Des contrôles mesurés complètent le jury&nbsp;: décodage, niveau sonore, recompte des éléments, transcription comparée au texte. Ils ont attrapé de vrais défauts, comme une musique trop forte et des mots coupés.</p>
+
+  <p>Je ne leur demande pas de juger le goût. Je leur demande de trouver ce qui est cassé.</p>
+
+  <h2>Ce qui a raté</h2>
+
+  <p>Beaucoup de choses. La liste est plus utile que le reste de l'article.</p>
+
+  <p>Les clips refaits. J'ai payé un clip trop statique (0,35&nbsp;$), puis un second pour corriger l'accroche, sans avoir vérifié le geste de brouter en mouvement.</p>
+
+  <p>Le script écrit pour être lu. Des phrases trop longues, et le mot «&nbsp;plantes&nbsp;» alors que je dis «&nbsp;herbe&nbsp;». Je reformulais à l'oral pendant que l'écran suivait l'ancien texte.</p>
+
+  <p>Les consignes contradictoires. Un brief gardait une voix que j'avais écartée, un autre interdisait la musique que je demandais. Chaque contradiction coûte un tour complet.</p>
+
+  <p>Le logo mal placé. Je voulais un rond comme une photo de profil, petit, en haut à gauche. J'ai reçu une carte carrée au centre. Personne ne m'avait montré de maquette avant le rendu.</p>
+
+  <p>Et les copies partout&nbsp;: la même vidéo dans quatre dossiers.</p>
+
+  <p>Au total, ce qui n'a rien apporté au film final représente environ 0,8&nbsp;$. Le plus gros morceau, c'est une voix de synthèse que j'ai fini par jeter. J'en parle dans <a href="/blog/ia-optimise-ce-quelle-mesure/">un autre article</a>.</p>
+
+  <h2>Les garde-fous qui en sont sortis</h2>
+
+  <p>Je valide le sujet, puis le script avec le storyboard, puis le film. Rien d'autre à arbitrer.</p>
+
+  <p>Le storyboard est validé avant toute dépense, dans un outil de relecture où je pose des points rouges. Une image de départ montrée, un ou deux clips de 5 secondes au plus, et le coût annoncé avant chaque appel payant.</p>
+
+  <p>Je choisis la musique et je publie moi-même. L'agent ne publie rien.</p>
+
+  <p>Le détail de la chaîne est sur la page <a href="/ai-systems/#animation-vigo">Studio d'animation Vigo en Forme</a>.</p>
+
+  <p class="pull">La règle que j'en tire&nbsp;: fais valider le plan avant de payer pour l'exécuter. Le moins cher des films est celui que tu n'as pas à refaire.</p>
+</Article>

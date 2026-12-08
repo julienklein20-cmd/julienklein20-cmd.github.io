@@ -1,0 +1,52 @@
+---
+import Article from '../../components/site/Article.astro';
+---
+<Article slug="pourquoi-jai-quitte-le-no-code" dek="Pendant une formation, j'ai construit un générateur de pubs en Bubble et n8n. Je le recode aujourd'hui avec des agents de code. Ce que le no-code m'a donné, et ce qui m'a fait changer.">
+  <p>Pendant ma formation Product Builder IA à La Capsule, j'ai construit un générateur de pubs statiques avec Bubble et n8n. Un MVP volontairement simple&nbsp;: un générateur seul, sans déclinaison de variantes.</p>
+
+  <p>Je le recode maintenant en vraie application locale, avec des agents de code. Je n'ai pas quitté le no-code par snobisme. Je l'ai quitté quand j'ai vu où il me ralentissait.</p>
+
+  <h2>Ce que le no-code m'a apporté</h2>
+
+  <p>Beaucoup. J'avais moins de deux semaines pour une démo. En no-code, j'ai posé vite la structure&nbsp;: quatre pages (connexion, onboarding, brand studio, studio de génération), trois tables (marque, génération, visuel), trois workflows n8n.</p>
+
+  <p>J'ai même généré les pages avec l'IA de Bubble, en lui collant un brief par page. Aucune ligne de code à écrire pour tester si l'idée tenait.</p>
+
+  <p>C'est la vraie force du no-code&nbsp;: aller vite et valider une idée. Si tu veux savoir si quelqu'un voudra de ton produit, il n'y a pas de meilleur outil pour construire le premier prototype.</p>
+
+  <h2>Où ça a commencé à bloquer</h2>
+
+  <p>Ma pile comptait huit briques&nbsp;: Bubble pour l'interface et la base, n8n pour l'orchestration, Webflow pour la landing, Claude pour l'analyse des marques, GPT Image 2 pour les images, Cloudinary, Firecrawl et Google Drive. Chacune est un compte, une clé ou une dépendance de plus.</p>
+
+  <p>La logique, elle, était éparpillée. Le prompt du générateur vivait dans un nœud de code dans n8n. Les données vivaient dans Bubble. Les images vivaient dans Drive. Les règles de passage de l'un à l'autre vivaient dans des webhooks.</p>
+
+  <p>Deux exemples concrets. Le nœud OpenAI de n8n ne supportait pas encore GPT Image 2, donc il fallait un nœud HTTP générique. Et le webhook n8n répond tout de suite, pendant que l'analyse de marque tourne en arrière-plan&nbsp;: Bubble doit alors interroger la base jusqu'à ce que le traitement soit fini.</p>
+
+  <p>Aucun de ces points n'est insurmontable. Mais quand je voulais changer une décision, je devais retrouver où elle se cachait. Et versionner une app no-code pour comprendre ce qui a changé d'une semaine à l'autre reste pénible.</p>
+
+  <p>La stratégie multi-format l'illustre bien. J'avais d'abord prévu de redimensionner via Cloudinary, puis choisi de décliner le format vertical à partir du carré. Dans la version codée, je demande simplement chaque format en natif, en un appel séparé.</p>
+
+  <h2>Ce que changent les agents de code</h2>
+
+  <p>Le calcul a basculé. Avant, écrire du code était lent, donc le no-code l'emportait. Avec un agent de code, l'application s'écrit beaucoup plus vite qu'avant.</p>
+
+  <p>Je suis reparti du même parcours, en version locale et pour un seul utilisateur. Next.js, pas d'authentification, une base en fichier JSON sur mon disque. Tout tient dans un dossier que je peux copier, versionner et relire.</p>
+
+  <p>Je colle l'URL d'un site, Claude en tire le positionnement, le ton, les couleurs et le style visuel. Je corrige à la main. Je rédige un brief, l'app affiche le coût estimé, puis GPT Image 2 génère les visuels. Le logo est superposé par le code, jamais dessiné par l'IA. Dans la galerie, je valide ou je rejette chaque image avec une raison.</p>
+
+  <p>Les raisons de rejet reviennent dans les générations suivantes, pour que le modèle ne refasse pas les mêmes erreurs. Cette boucle, je ne l'avais pas dans la version Bubble, où les rejets étaient stockés pour une version future.</p>
+
+  <p>Je n'ai pas tout jeté. Le travail de conception du MVP reste la base&nbsp;: le schéma de données, les trois workflows, la logique d'assemblage du prompt image en quatre blocs. Le no-code m'a servi de brouillon, et le code l'exécute.</p>
+
+  <p>Un mode simulation permet de tester tout le parcours sans clé ni dépense. Un studio vidéo est en cours.</p>
+
+  <h2>Ce que je ne sais pas encore</h2>
+
+  <p>Je dois être honnête&nbsp;: l'application n'a pas encore été testée en conditions réelles. Les vrais appels à Claude et à OpenAI n'ont pas été exécutés pendant la construction. Je n'ai donc aucun résultat à te montrer, ni sur la qualité des visuels ni sur le coût réel.</p>
+
+  <p>Le rendu du texte dans l'image reste probabiliste, il faut vérifier chaque visuel. Et le modèle d'image que j'utilise est annoncé comme déprécié, avec un arrêt prévu en février 2027. Je devrai migrer.</p>
+
+  <p>Enfin, je n'ai pas tourné le dos au no-code pour tout. Pour tester une idée en une semaine, je le referais. Ce qui change, c'est ce que je fais quand l'idée tient.</p>
+
+  <p class="pull">La règle que j'en tire&nbsp;: utilise le no-code pour savoir si ça vaut le coup, et passe au code quand tu veux faire évoluer le produit.</p>
+</Article>

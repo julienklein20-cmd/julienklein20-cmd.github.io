@@ -1,0 +1,66 @@
+---
+import Article from '../../components/site/Article.astro';
+---
+<Article slug="huit-flows-ecommerce" dek="Huit automatisations email forment le socle d'une boutique. Le plus gros risque n'est pas d'en manquer une, c'est d'en avoir mal paramétré plusieurs sans le savoir.">
+  <p>Un flow de panier abandonné avec un filtre de sortie inversé. Ceux qui finalisent leur achat reçoivent la relance. Ceux qui abandonnent ne reçoivent rien.</p>
+
+  <p>L'erreur a existé dans un compte réel, d'après un praticien de l'email que j'ai étudié, et elle est restée invisible pendant des mois. Le même praticien affirme que sur sept audits récents de marques e-commerce, un seul compte était bien paramétré. C'est son chiffre, pas le mien, mais il correspond à ce que je m'attends à trouver en ouvrant un compte.</p>
+
+  <h2>Le socle&nbsp;: huit flows</h2>
+
+  <p><strong>Huit flows couvrent trois situations&nbsp;: le visiteur, l'acheteur, le dormant.</strong></p>
+
+  <p><strong>Visiteur.</strong> Bienvenue, produit abandonné, panier abandonné, checkout abandonné.</p>
+
+  <p><strong>Acheteur.</strong> Post-achat, et transactionnel pour l'expédition.</p>
+
+  <p><strong>Dormant.</strong> Winback pour relancer, sunset pour nettoyer la base.</p>
+
+  <p>Pour vérifier la couverture, je regarde aussi la répartition. Selon une agence spécialisée Klaviyo, 10 à 13 flows pour une marque e-commerce et une newsletter par semaine, avec environ 60&nbsp;% de flows et 40&nbsp;% de campagnes. Un déséquilibre de 80/20 dit soit que les flows sont trop pauvres, soit que les newsletters manquent.</p>
+
+  <h2>Les déclencheurs et les délais</h2>
+
+  <p>Voici les repères que je retiens, issus d'un tutoriel Klaviyo. Ce sont des points de départ à tester, pas des vérités.</p>
+
+  <p><strong>Panier abandonné&nbsp;:</strong> le déclencheur est l'ajout au panier. Premier email à 1 heure plutôt que les 4 heures par défaut. Premier email simple, avec un bloc panier dynamique, et sans prix visible, pour que le client le découvre sur le site.</p>
+
+  <p><strong>Checkout abandonné&nbsp;:</strong> déclencheur, le paiement commencé. Premier email à 20 minutes. Second email à 24 heures pour retomber à la même heure de la journée, la personne étant probablement disponible au même créneau.</p>
+
+  <p><strong>Produit abandonné&nbsp;:</strong> un seul email. J'utilise le flow prêt à l'emploi, parce que les blocs de produits dynamiques se paramètrent facilement de travers. J'ajoute la condition « ajouté au panier zéro fois », qui n'y est pas par défaut.</p>
+
+  <p><strong>Bienvenue&nbsp;:</strong> déclenché par l'inscription au pop-up, avec environ un jour entre deux emails.</p>
+
+  <p><strong>Winback&nbsp;:</strong> le délai dépend du produit. Pour un complément consommé en 30 jours, relancer à 60 jours. Le calage vient de l'analyse de récence, fréquence et montant de la base.</p>
+
+  <p><strong>Sunset&nbsp;:</strong> segment de 180 jours sans visite, sans ouverture et sans clic. Un email, sept jours, un dernier email, cinq jours, puis la personne sort de la base.</p>
+
+  <h2>Les erreurs de paramétrage que je cherche d'abord</h2>
+
+  <p><strong>Les doublons.</strong> Une personne qui commence plusieurs fois un paiement reçoit plusieurs séquences. Une autre reçoit la bienvenue plusieurs fois. Résultat&nbsp;: désabonnements en hausse, performances en baisse, pendant des mois.</p>
+
+  <p><strong>Les flows qui ne se déclenchent pas.</strong> La bienvenue en tête de liste.</p>
+
+  <p><strong>Les filtres inversés.</strong> Exactement le cas du panier abandonné plus haut.</p>
+
+  <p><strong>Les chevauchements.</strong> Un client ne doit recevoir qu'un flow à la fois. S'il ajoute au panier, il quitte le produit abandonné. S'il arrive au checkout, il quitte le panier. J'ajoute aussi une condition de non-redéclenchement, par exemple « n'a pas été dans ce flow ces 30 derniers jours ».</p>
+
+  <p>Ces erreurs ont un point commun&nbsp;: elles ne font aucun bruit. Un flow cassé ne renvoie pas d'alerte. Il envoie moins d'emails, ou les mauvais, et le chiffre d'affaires de l'email baisse lentement, sans cause apparente.</p>
+
+  <h2>La procédure de vérification</h2>
+
+  <p><strong>Je ne mets jamais un flow en live sans l'avoir regardé tourner.</strong> Voici ma procédure, adaptée de celle d'un praticien.</p>
+
+  <p><strong>1.</strong> À l'arrivée sur un compte, je remets à plat tous les flows existants.</p>
+
+  <p><strong>2.</strong> Après chaque paramétrage, je fixe une échéance le lendemain&nbsp;: vérifier le flow maintenant qu'il est actif.</p>
+
+  <p><strong>3.</strong> J'utilise le mode manuel de l'outil, entre actif et inactif. Les destinataires ne reçoivent rien sans validation. Je laisse un jour en manuel et j'examine qui aurait dû recevoir l'email.</p>
+
+  <p><strong>4.</strong> Je compare avec l'intention. Les bonnes personnes, le bon moment, le bon contenu. Si tout est conforme, je passe en live.</p>
+
+  <p><strong>5.</strong> Je garde des cases de validation partagées avec l'équipe.</p>
+
+  <p>Une dernière précaution pour le pilotage. Le pourcentage de chiffre d'affaires attribué à l'email est un chiffre fragile, parce que la fenêtre d'attribution est longue et que chaque plateforme réclame la même vente. Je le lis comme une tendance, jamais comme une preuve.</p>
+
+  <p class="pull">La règle que j'en tire&nbsp;: un flow n'est pas terminé quand il est publié, il est terminé quand tu as vérifié qui l'a reçu. Avant d'ajouter un neuvième flow, vérifie les huit premiers.</p>
+</Article>

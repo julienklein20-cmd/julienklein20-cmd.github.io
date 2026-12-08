@@ -1,0 +1,62 @@
+---
+import Article from '../../components/site/Article.astro';
+---
+<Article slug="remplacer-abonnement-par-mon-app" dek="Wispr Flow coûtait 15&nbsp;€ par mois et envoyait ma voix sur un serveur. J'ai construit VoxFlow pour dicter en local, sans abonnement.">
+  <p>Je dicte beaucoup. Wispr Flow faisait le travail, pour 15&nbsp;€ par mois, soit 180&nbsp;€ par an.</p>
+
+  <p>Je voulais la même chose sans abonnement et sans que ma voix quitte mon Mac. Alors j'ai construit VoxFlow.</p>
+
+  <p>Je maintiens la touche Fn, je parle, je relâche. Le texte se colle dans le champ où se trouve mon curseur, dans n'importe quelle app. Il s'écoule environ 0,9 seconde entre la fin de ma phrase et le texte.</p>
+
+  <h2>Ce qui se passe quand je maintiens Fn</h2>
+
+  <p>Une petite capsule apparaît au-dessus du Dock avec une onde qui suit ma voix. Le micro capte, le son est converti au format que le modèle attend, puis Whisper le transcrit sur la machine. Le résultat est collé avec un Cmd+V simulé.</p>
+
+  <p>Rien ne sort du Mac. Zéro coût d'usage. Français et anglais sont détectés automatiquement à chaque dictée.</p>
+
+  <p>La construction a pris environ deux heures et le code fait environ 1&nbsp;200 lignes de Swift. Mais ces deux heures ont surtout servi à régler quatre pièges, et ce sont eux qui m'ont appris quelque chose. Tout est détaillé sur la page <a href="/ressources/apps/voxflow/">VoxFlow</a>.</p>
+
+  <h2>Un serveur qui garde le modèle en mémoire</h2>
+
+  <p>Mon premier réflexe était d'appeler Whisper en ligne de commande à chaque dictée. Problème&nbsp;: à chaque appel, il recharge 1,5 Go de modèle. J'ai mesuré 1,9 seconde de latence.</p>
+
+  <p>Avec un serveur qui tourne en permanence et garde le modèle en mémoire, la latence tombe à 0,9 seconde. Dicter avec 2 secondes d'attente, on s'en lasse. Avec moins d'une seconde, on oublie que ça transcrit.</p>
+
+  <h2>Le «&nbsp;Merci.&nbsp;» qui apparaît sur un silence</h2>
+
+  <p>Whisper a un défaut étrange. Quand il entend du silence, il invente du texte&nbsp;: «&nbsp;Merci.&nbsp;», «&nbsp;Sous-titrage...&nbsp;». C'est un vestige de son entraînement sur des sous-titres de vidéos.</p>
+
+  <p>Pas question de nettoyer ça à la main après coup. J'ai activé une détection d'activité vocale, qui écarte les passages sans voix avant la transcription. Sur 3 secondes de silence, la sortie est vide, et je garde ce test pour ne pas régresser.</p>
+
+  <h2>Le micro de l'iPhone et le volume à 27</h2>
+
+  <p>À un moment, la dictée ne produisait plus rien. Pas d'erreur, juste le silence.</p>
+
+  <p>Deux causes empilées. D'abord, macOS peut router l'entrée vers le micro de l'iPhone via la continuité. Le téléphone était ailleurs, le signal devenait quasi nul et la détection vocale rejetait tout. Ensuite, le volume d'entrée était à 27 sur 100.</p>
+
+  <p>VoxFlow force maintenant le micro intégré. Le volume d'entrée reste un réglage global de macOS, et en dessous d'environ 50 le signal est trop faible.</p>
+
+  <h2>Un lanceur figé pour garder l'autorisation</h2>
+
+  <p>C'est le piège qui m'a pris le plus de temps. Swift ne produit pas de binaires reproductibles&nbsp;: deux compilations du même code donnent deux fichiers différents. Avec une signature ad hoc, macOS considère à chaque build que c'est une autre app et révoque l'autorisation Accessibilité.</p>
+
+  <p>La case reste cochée dans les réglages, mais ne s'applique plus. Je réautorisais l'app à chaque build sans comprendre pourquoi.</p>
+
+  <p>La solution tient en deux binaires. Un petit lanceur, jamais recompilé, porte l'autorisation. Le moteur est une bibliothèque chargée par le lanceur, que je recompile à volonté. Elle s'exécute dans le processus du lanceur et hérite de sa permission.</p>
+
+  <h2>Les petits détails qui évitent les pannes silencieuses</h2>
+
+  <p>Si le serveur de transcription disparaît, l'app le relance au lieu d'échouer sans rien dire. Ce bug, je l'ai vécu&nbsp;: un autre projet tuait le serveur et la dictée ne produisait plus rien, sans message.</p>
+
+  <p>L'app journalise aussi son état dans un fichier&nbsp;: autorisation, événements de la touche Fn, transcriptions, erreurs. Quand ça se tait, je sais où regarder.</p>
+
+  <h2>Ce qu'elle ne fait pas</h2>
+
+  <p>VoxFlow choisit une seule langue par dictée. Si je mélange français et anglais dans une même phrase, les mots de la langue minoritaire peuvent être transcrits phonétiquement. Un vocabulaire de termes techniques corrige les mots fréquents.</p>
+
+  <p>Elle ne nettoie pas les hésitations. Le texte est la transcription brute de Whisper, qui ponctue bien mais garde les «&nbsp;euh&nbsp;». Ajouter un passage par un modèle de langage triplerait la latence, un mauvais échange pour de la dictée courte.</p>
+
+  <p>Elle ne fait que ça, sur un Mac. Si tu veux le polish d'un produit fini, un abonnement a ses raisons d'exister.</p>
+
+  <p class="pull">La règle que j'en tire&nbsp;: avant de payer un outil chaque mois, regarde ce qu'il fait vraiment. Si tu peux le décrire en une phrase, tu peux probablement le construire.</p>
+</Article>

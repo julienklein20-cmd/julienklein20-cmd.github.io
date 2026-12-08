@@ -1,0 +1,52 @@
+---
+import Article from '../../components/site/Article.astro';
+---
+<Article slug="second-brain-capter-digerer-reutiliser" dek="Obsidian pour stocker, Claude Code pour ranger. Comment je transforme ce que je lis en connaissance que je réutilise vraiment.">
+  <p>Je lis et je capte beaucoup. Pendant longtemps, tout ça restait dans des onglets ouverts ou des favoris que je ne rouvrais jamais.</p>
+
+  <p>Mon Second Brain règle ce problème en trois temps&nbsp;: capter, digérer, réutiliser. Il tourne dans Obsidian, avec Claude Code lancé depuis le dossier. Le Garden, la partie qui contient les connaissances reliées, compte environ 150 pages.</p>
+
+  <p>L'idée vient de la démo d'Ulysse Lubin sur son second cerveau IA. Sa phrase m'a servi de boussole&nbsp;: plus tu passes de temps dans le système, plus il prend de la valeur. J'ai gardé le principe, puis je l'ai adapté à mon métier de freelance.</p>
+
+  <h2>Capter sans friction</h2>
+
+  <p>Deux portes d'entrée. Un clic dans le navigateur avec le Web Clipper enregistre l'article, la vidéo ou le post dans le vault, avec le statut «&nbsp;en attente&nbsp;». Pour une idée en une ligne, je tape /capture et Claude détecte de quoi il s'agit&nbsp;: une idée, un concept, un portrait, un angle ou une simple note.</p>
+
+  <p>Une vue Obsidian liste toutes les captures en attente. Les sources brutes sont en lecture seule&nbsp;: rien ne les modifie, sauf leur statut.</p>
+
+  <p>La règle de la capture, c'est qu'elle ne doit pas me coûter trente secondes. Si capter demande un effort, je ne capte plus.</p>
+
+  <h2>Digérer une source à la fois</h2>
+
+  <p>C'est là que beaucoup de systèmes s'effondrent&nbsp;: tout ingérer d'un coup produit du bruit. Je traite une source par appel avec /ingest.</p>
+
+  <p>Claude commence par chercher les doublons, avec l'identifiant de la vidéo ou l'adresse nettoyée de la page. Si la source est déjà connue, il s'arrête et me demande quoi faire avant d'écrire quoi que ce soit.</p>
+
+  <p>Vient ensuite le cloisonnement. Je travaille avec des clients, et rien de ce qui les concerne ne doit entrer dans la connaissance générale. Claude repère les passages qui leur sont propres, me les liste et les exclut. Seules les méthodes passent, sans chiffres ni livrables client.</p>
+
+  <p>Puis il résume la source, en tire les concepts et les entités, et crée ou met à jour les pages du Garden, avec leurs liens. Une source touche souvent plusieurs pages, c'est voulu.</p>
+
+  <p>Chaque nouvelle page entre dans l'index. Chaque opération laisse une ligne dans un journal que je ne réécris jamais, seulement j'y ajoute. Enfin, le statut de la capture passe de «&nbsp;en attente&nbsp;» à «&nbsp;ingérée&nbsp;», après une vérification que rien d'autre n'a bougé dans le fichier.</p>
+
+  <h2>Réutiliser, sinon ça ne sert à rien</h2>
+
+  <p>Un Garden qu'on n'ouvre jamais est un cimetière bien rangé. La règle est inscrite dans les instructions du vault&nbsp;: avant tout travail de fond sur le growth, l'IA, LinkedIn ou le contenu, Claude lit l'index, ouvre cinq pages au plus et cite celles qu'il a utilisées.</p>
+
+  <p>La seconde sortie, ce sont les angles éditoriaux. Avec /angle, Claude croise des concepts éloignés et note chaque angle sur 100&nbsp;: résonance, originalité, profondeur, maturité, potentiel de conversation. Au-dessus de 75, l'angle est prêt à publier. Entre 50 et 75, il est à développer. En dessous de 50, je ne le garde pas.</p>
+
+  <p>La règle que j'ai empruntée à Ulysse Lubin est simple&nbsp;: les angles sont l'unique entrée de toute production. Je ne rédige jamais un post depuis une ressource brute.</p>
+
+  <p>Le post est écrit dans mon style à partir de l'angle, puis noté par un panel de cinq experts. Il ne part qu'à partir de 85 sur 100, et c'est moi qui publie. Le bilan de la semaine, avec /weekly, me rappelle ce qui est entré, ce qui est prêt et ce qui traîne.</p>
+
+  <h2>Ce que j'ai appris</h2>
+
+  <p>Les contraintes font la qualité du système. Une source à la fois, l'index lu avant tout travail, un journal qui ne s'efface pas. Aucune n'est brillante, toutes évitent que le Garden dérive.</p>
+
+  <p>Il reste des zones imparfaites. Vingt-quatre anciennes captures n'ont pas de statut et ne sont pas dans la file d'attente. Le système n'est pas rétroactif par magie, et je ne prétends pas que tout mon historique y est propre.</p>
+
+  <p>Et rien de tout ça ne remplace la lecture. Je choisis ce que je veux ingérer, et je décide de ce qui part en public. Claude range et relie. Il ne décide pas à ma place de ce qui compte.</p>
+
+  <p>Le détail du pipeline est sur la page <a href="/ai-systems/#second-brain">Second Brain</a>, avec les outils <a href="/ressources/outils/obsidian/">Obsidian</a> et <a href="/ressources/outils/claude-code/">Claude Code</a>.</p>
+
+  <p class="pull">La règle que j'en tire&nbsp;: un système de connaissance vaut par ce que tu en ressors. Construis la sortie avant l'entrée.</p>
+</Article>

@@ -1,0 +1,45 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="Klaviyo MCP · Julien Klein" description="Klaviyo branché sur Claude : lire les flows, les campagnes et les segments, et analyser la performance de l'emailing e-commerce.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">MCP</span> <span class="tag">Lifecycle</span></div>
+    <h1 class="r-title">Klaviyo</h1>
+    <p class="r-intro">Klaviyo branché sur Claude&nbsp;: les flows, les campagnes, les segments et leurs performances, lisibles sans passer des heures dans l'interface.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Cas d'usage</div>
+        <div class="r-text">Audit d'un programme CRM&nbsp;: quels flows existent, lesquels rapportent, où sont les trous dans le parcours client.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Mon cadre</div>
+        <div class="r-text">Claude analyse et rédige. L'envoi d'une campagne reste une décision humaine.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Ce qu'il permet</h2>
+    <div class="r-steps">
+      {[
+        "Lister les flows et les campagnes avec leurs résultats",
+        "Comparer la performance des emails : ouverture, clic, chiffre d'affaires",
+        "Lire les segments et les listes",
+        "Repérer les étapes manquantes du parcours : bienvenue, panier abandonné, réachat",
+        "Préparer des emails à partir de ce qui a déjà marché"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Liés</div>
+      <div class="r-links">
+        <a href="/ressources/mcp/hubspot" class="r-chip">HubSpot →</a>
+        <a href="/ressources/mcp/notion" class="r-chip">Notion →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

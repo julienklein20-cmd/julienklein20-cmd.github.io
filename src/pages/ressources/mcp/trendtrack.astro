@@ -1,0 +1,45 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="Trendtrack MCP · Julien Klein" description="Veille publicitaire depuis Claude : les pubs des concurrents sur Meta, TikTok et Google, leurs boutiques, leurs landing pages et leurs emails.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">MCP</span> <span class="tag">Veille</span></div>
+    <h1 class="r-title">Trendtrack</h1>
+    <p class="r-intro">Ma veille publicitaire, interrogée depuis Claude. Je vois quelles publicités mes concurrents font tourner, depuis combien de temps, sur quelles plateformes, et vers quelles pages elles envoient.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Cas d'usage</div>
+        <div class="r-text">Avant un brief créatif ou un lancement&nbsp;: ce qui marche déjà dans la catégorie, les angles répétés, les offres mises en avant.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Pourquoi via Claude</div>
+        <div class="r-text">Claude croise les pubs, les landing pages et les emails d'une marque, puis en tire une synthèse. Je pars d'une analyse, pas d'un mur de captures.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Ce qu'il permet</h2>
+    <div class="r-steps">
+      {[
+        "Chercher des publicités par marque, mot-clé ou produit (Meta, TikTok, Google)",
+        "Repérer les publicités qui durent : un bon signal de ce qui performe",
+        "Lire les landing pages et les emails d'une marque",
+        "Suivre des marques dans la durée et voir ce qui change",
+        "Rédiger un brief concurrentiel à partir de tout ça"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Liés</div>
+      <div class="r-links">
+        <a href="/ressources/outils/meta-ads" class="r-chip">Meta Ads Manager →</a>
+        <a href="/ressources/mcp/firecrawl" class="r-chip">Firecrawl →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

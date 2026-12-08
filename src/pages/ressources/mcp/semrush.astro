@@ -1,0 +1,45 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="Semrush MCP · Julien Klein" description="Les données Semrush dans Claude : mots-clés, trafic, concurrents, backlinks et visibilité dans les réponses des IA.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">MCP</span> <span class="tag">SEO</span></div>
+    <h1 class="r-title">Semrush</h1>
+    <p class="r-intro">Les données Semrush, interrogées en langage naturel depuis Claude&nbsp;: mots-clés, positions, trafic estimé, concurrents organiques et payants, backlinks.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Cas d'usage</div>
+        <div class="r-text">Audit SEO d'un site, carte des concurrents, recherche de mots-clés pour une refonte, suivi de la visibilité dans les réponses des IA.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Avec la Search Console</div>
+        <div class="r-text">Semrush montre le marché et les concurrents. La Search Console montre ce que Google voit vraiment du site. Je croise les deux.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Ce qu'il permet</h2>
+    <div class="r-steps">
+      {[
+        "Vue d'ensemble d'un domaine : trafic, mots-clés, tendance",
+        "Recherche de mots-clés : volumes, difficulté, intention",
+        "Concurrents organiques et payants, et mots-clés qu'ils ont en plus",
+        "Profil de backlinks",
+        "Suivi de la présence de la marque dans les réponses des IA"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Liés</div>
+      <div class="r-links">
+        <a href="/ressources/outils/google-search-console" class="r-chip">Google Search Console →</a>
+        <a href="/ressources/mcp/google-ads" class="r-chip">Google Ads →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

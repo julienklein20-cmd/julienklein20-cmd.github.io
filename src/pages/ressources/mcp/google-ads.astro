@@ -1,0 +1,45 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="Google Ads MCP · Julien Klein" description="Claude branché sur Google Ads : lire les campagnes, les mots-clés et les termes de recherche, et préparer les optimisations.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">MCP</span> <span class="tag">Acquisition</span></div>
+    <h1 class="r-title">Google Ads</h1>
+    <p class="r-intro">Claude branché directement sur les comptes Google Ads. Il lit les campagnes, les mots-clés, les termes de recherche et les performances, et peut préparer les changements. Fini les exports à recoller dans un tableur.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Cas d'usage</div>
+        <div class="r-text">Audit d'un compte, chasse au budget gaspillé, revue des termes de recherche, suivi du Quality Score, analyse par appareil, par zone ou par heure.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Mon cadre</div>
+        <div class="r-text">Claude analyse et propose. Toute modification qui engage du budget passe par ma validation.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Ce qu'il permet</h2>
+    <div class="r-steps">
+      {[
+        "Lire campagnes, groupes d'annonces, annonces et mots-clés avec leurs métriques",
+        "Sortir les termes de recherche pour trouver les mots-clés négatifs",
+        "Interroger le compte en GAQL, le langage de requête de Google Ads",
+        "Estimer des volumes et des idées de mots-clés",
+        "Préparer des changements : enchères, mots-clés, extensions, mise en pause"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Liés</div>
+      <div class="r-links">
+        <a href="/ai-systems/#agent-ads" class="r-chip">Agent media buying →</a>
+        <a href="/ressources/mcp/semrush" class="r-chip">Semrush →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

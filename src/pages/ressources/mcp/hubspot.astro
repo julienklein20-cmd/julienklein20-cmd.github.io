@@ -1,0 +1,45 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="HubSpot MCP · Julien Klein" description="HubSpot dans Claude : contacts, entreprises, deals et campagnes, interrogés en langage naturel.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">MCP</span> <span class="tag">CRM</span></div>
+    <h1 class="r-title">HubSpot</h1>
+    <p class="r-intro">Le CRM HubSpot, interrogé depuis Claude&nbsp;: contacts, entreprises, deals, campagnes. Les questions qui demandaient un rapport sur mesure se posent en une phrase.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Cas d'usage</div>
+        <div class="r-text">Comprendre d'où viennent les deals, à quelle étape le pipeline se bloque, quelles campagnes génèrent des contacts qui achètent.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Pourquoi via Claude</div>
+        <div class="r-text">Claude écrit les requêtes et croise les objets. Je lis une réponse, pas un export.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Ce qu'il permet</h2>
+    <div class="r-steps">
+      {[
+        "Chercher et lire contacts, entreprises et deals",
+        "Agréger : volumes, montants, conversions par étape",
+        "Relier les campagnes aux contacts et aux deals",
+        "Suivre l'historique d'une propriété (statut, étape, montant)",
+        "Mettre à jour un enregistrement, après validation"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Liés</div>
+      <div class="r-links">
+        <a href="/ressources/mcp/klaviyo" class="r-chip">Klaviyo →</a>
+        <a href="/ressources/mcp/notion" class="r-chip">Notion →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

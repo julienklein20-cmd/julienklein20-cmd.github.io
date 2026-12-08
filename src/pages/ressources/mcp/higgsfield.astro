@@ -1,0 +1,45 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="Higgsfield MCP · Julien Klein" description="Génération d'images et de vidéos depuis Claude, avec un choix de modèles : maquettes publicitaires, déclinaisons, clips.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">MCP</span> <span class="tag">Création</span></div>
+    <h1 class="r-title">Higgsfield</h1>
+    <p class="r-intro">Un studio de génération d'images et de vidéos, piloté depuis Claude, avec un choix de modèles. Je décris ce que je veux, Claude prépare les prompts et lance les générations.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Cas d'usage</div>
+        <div class="r-text">Maquettes de publicités avant un tournage, déclinaisons de formats, clips courts pour tester un angle.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Mon cadre</div>
+        <div class="r-text">Le coût est annoncé avant chaque génération. Je valide la direction sur une image avant de lancer un lot.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Ce qu'il permet</h2>
+    <div class="r-steps">
+      {[
+        "Générer des images à partir d'un texte ou d'une image de référence",
+        "Générer des vidéos courtes, à partir d'une image de départ",
+        "Choisir le modèle le plus adapté au rendu voulu",
+        "Recadrer, détourer, agrandir une image",
+        "Décliner une publicité en plusieurs variantes"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Liés</div>
+      <div class="r-links">
+        <a href="/ressources/mcp/trendtrack" class="r-chip">Trendtrack →</a>
+        <a href="/ressources/outils/hyperframes" class="r-chip">HyperFrames →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

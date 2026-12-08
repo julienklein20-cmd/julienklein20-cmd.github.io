@@ -1,0 +1,44 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="HyperFrames · Julien Klein" description="HyperFrames transforme du HTML animé en vidéo. Je m'en sers pour le motion design des vidéos Vigo en Forme : chiffres, compteurs, cartes et schémas animés par le code.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">Outil</span> <span class="tag">Vidéo</span></div>
+    <h1 class="r-title">HyperFrames</h1>
+    <p class="r-intro">Un outil qui transforme une page HTML animée en vidéo. Le motion s'écrit en code, avec GSAP, puis se rend image par image. Je m'en sers pour les animations des vidéos Vigo en Forme.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Pourquoi le code plutôt que l'IA</div>
+        <div class="r-text">Un chiffre animé par le code est exact et lisible. Une IA générative déforme le texte et invente des chiffres. Pour une vidéo pédagogique, ce n'est pas négociable.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Avec Claude</div>
+        <div class="r-text">Claude écrit les animations à partir de recettes réutilisables, et cale chaque mouvement sur un mot précis de ma voix off.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Comment je l'utilise</h2>
+    <div class="r-steps">
+      {[
+        "Les recettes de motion vivent dans un skill dédié : tampons, compteurs, cartes, itinéraires, icônes",
+        "Chaque animation part sur un mot repère de la voix, grâce à la transcription horodatée",
+        "Une seule animation à la fois à l'écran, pour rester lisible sur mobile",
+        "La scène est rendue en vidéo verticale, puis relue dans mon outil de storyboarding et de montage"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Outils liés</div>
+      <div class="r-links">
+        <a href="/ressources/apps/storyboard-montage" class="r-chip">Outil de storyboarding et de montage →</a>
+        <a href="/ressources/outils/claude-code" class="r-chip">Claude Code →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

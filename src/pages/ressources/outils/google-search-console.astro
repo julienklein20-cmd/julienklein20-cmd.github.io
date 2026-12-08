@@ -1,0 +1,45 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="Google Search Console · Julien Klein" description="L'outil gratuit de Google pour suivre le référencement naturel d'un site : requêtes, clics, positions, pages indexées et erreurs.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">Outil</span> <span class="tag">SEO</span></div>
+    <h1 class="r-title">Google Search Console</h1>
+    <p class="r-intro">L'outil gratuit de Google pour voir un site comme Google le voit&nbsp;: sur quelles requêtes il apparaît, avec quelles positions et combien de clics, quelles pages sont indexées et lesquelles posent problème.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Pourquoi c'est la base</div>
+        <div class="r-text">Ce sont les données de Google lui-même, pas une estimation d'outil tiers. Avant de parler stratégie SEO, je regarde ce qui se passe vraiment ici.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Quand je l'ouvre</div>
+        <div class="r-text">Au début d'un audit, après une refonte ou une migration, et chaque fois que le trafic organique bouge sans raison apparente.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Ce que j'y regarde</h2>
+    <div class="r-steps">
+      {[
+        "Les requêtes : ce que les gens tapent vraiment pour arriver sur le site",
+        "Les pages proches de la première page de résultats, souvent les gains les plus rapides",
+        "Le taux de clic par requête, pour retravailler titres et descriptions",
+        "L'indexation : pages exclues, erreurs, sitemap",
+        "L'avant et l'après d'une refonte, pour repérer ce qui a été perdu"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Outils liés</div>
+      <div class="r-links">
+        <a href="/ressources/outils/meta-ads" class="r-chip">Meta Ads Manager →</a>
+        <a href="/ressources/outils/claude-code" class="r-chip">Claude Code →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

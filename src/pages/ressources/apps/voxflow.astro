@@ -1,0 +1,64 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="VoxFlow · Julien Klein" description="VoxFlow, l'outil de dictée vocale que j'ai construit pour macOS : je maintiens Fn, je parle, le texte se colle dans l'app active. La transcription tourne entièrement sur le Mac, sans abonnement et sans envoi de données.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">App</span> <span class="tag">Dictée vocale</span></div>
+    <h1 class="r-title">VoxFlow</h1>
+    <p class="r-intro">Mon outil de dictée vocale pour macOS. Je maintiens la touche Fn, je parle, je relâche&nbsp;: le texte se colle dans le champ où j'écris, dans n'importe quelle app. Je l'ai construit pour remplacer Wispr Flow (15&nbsp;€ par mois) par une app qui tourne entièrement sur le Mac, sans abonnement et sans envoi de données.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Pourquoi je l'ai construite</div>
+        <div class="r-text">Wispr Flow coûte 15&nbsp;€ par mois et envoie la voix sur un serveur. Je voulais la même chose sans abonnement, avec une voix qui ne quitte jamais la machine.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Ce qu'elle vaut</div>
+        <div class="r-text">Environ 0,9&nbsp;s entre la fin de la phrase et le texte collé. Français et anglais, détectés automatiquement à chaque dictée. Zéro coût d'usage.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Comment elle fonctionne</h2>
+    <div class="r-steps">
+      {[
+        "Fn maintenue : la capture du micro démarre, une capsule apparaît au-dessus du Dock avec une onde qui suit la voix",
+        "Le son est converti au format attendu par le modèle (16 kHz, mono)",
+        "Whisper (large-v3-turbo) transcrit en local. Le modèle reste chargé en mémoire : 0,9 s au lieu de 1,9 s",
+        "Une détection d'activité vocale filtre les silences, sur lesquels Whisper invente sinon des « Merci. »",
+        "Un vocabulaire de termes techniques oriente l'orthographe, puis le texte se colle dans l'app active"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="r-h2">La stack</h2>
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">App</div>
+        <div class="r-text">Swift natif pour macOS. Un lanceur figé qui garde l'autorisation d'accessibilité, et un moteur chargé comme bibliothèque, que je peux recompiler sans refaire l'autorisation.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Transcription</div>
+        <div class="r-text">whisper.cpp en mode serveur local, modèle Whisper large-v3-turbo, détection d'activité vocale Silero.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Documentation</div>
+        <div class="r-text">Une spécification complète, décisions, pièges et mesures compris, écrite pour qu'un agent de code puisse reconstruire l'app de zéro.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Limites connues</div>
+        <div class="r-text">Une langue par dictée&nbsp;: un mot anglais au milieu d'une phrase française peut sortir en phonétique. Pas de nettoyage des hésitations.</div>
+      </div>
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Outils liés</div>
+      <div class="r-links">
+        <a href="/ressources/outils/wispr-flow" class="r-chip">Wispr Flow →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

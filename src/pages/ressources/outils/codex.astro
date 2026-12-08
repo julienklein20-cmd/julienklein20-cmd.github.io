@@ -1,0 +1,43 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="ChatGPT Codex · Julien Klein" description="L'agent de code d'OpenAI. Je l'utilise à côté de Claude Code, comme second agent et comme second regard sur un travail.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">Outil</span> <span class="tag">IA</span></div>
+    <h1 class="r-title">ChatGPT Codex</h1>
+    <p class="r-intro">L'agent de code d'OpenAI, qui lit les fichiers, exécute des commandes et modifie un projet, comme Claude Code. Je l'utilise à côté de Claude Code&nbsp;: un second agent, et surtout un second regard venu d'un autre modèle.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Pourquoi deux agents</div>
+        <div class="r-text">Un agent qui relit son propre travail laisse passer ses propres angles morts. Un modèle différent les voit plus facilement.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Avec Claude Code</div>
+        <div class="r-text">Claude Code reste mon agent principal. Codex intervient en parallèle ou en contre-vérification.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Comment je l'utilise</h2>
+    <div class="r-steps">
+      {[
+        "Relire et contre-vérifier un travail produit par Claude Code",
+        "Inspecter un rendu ou un projet sans le modifier, et lister les corrections à faire",
+        "Prendre en parallèle une tâche indépendante pendant que Claude Code avance sur une autre"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Outils liés</div>
+      <div class="r-links">
+        <a href="/ressources/outils/claude-code" class="r-chip">Claude Code →</a>
+        <a href="/ressources/outils/vscode" class="r-chip">VS Code →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

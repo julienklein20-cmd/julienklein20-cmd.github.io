@@ -1,0 +1,44 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="Hermes · Julien Klein" description="Un harness d'agent IA multi-modèles, avec des skills, pilotable depuis le terminal, une app ou le téléphone, et capable de déléguer le code à Claude Code ou Codex.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">Outil</span> <span class="tag">Agents</span></div>
+    <h1 class="r-title">Hermes</h1>
+    <p class="r-intro">Un harness d'agent IA&nbsp;: il exécute des fichiers, fait des recherches et garde du contexte, avec le modèle de son choix. Il se pilote depuis le terminal, une app ou une messagerie, donc aussi depuis le téléphone, et peut déléguer le code à Claude Code ou Codex.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Ce qui m'intéresse</div>
+        <div class="r-text">Le modèle interchangeable et les skills installables&nbsp;: le même agent, que je pilote où que je sois, branché sur le modèle le plus adapté à la tâche.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Mon cadre</div>
+        <div class="r-text">Il fait partie de mes expérimentations IA. Chaque skill installé est vérifié avant usage, et les actions sensibles restent soumises à validation.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Ce qu'il permet</h2>
+    <div class="r-steps">
+      {[
+        "Changer de modèle à tout moment, sans changer d'outil",
+        "Installer des skills : veille, recherche, prototypes HTML",
+        "Déléguer une tâche de code à Claude Code ou à Codex",
+        "Piloter l'agent par conversation depuis le téléphone"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Outils liés</div>
+      <div class="r-links">
+        <a href="/ressources/outils/claude-code" class="r-chip">Claude Code →</a>
+        <a href="/ressources/outils/codex" class="r-chip">ChatGPT Codex →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

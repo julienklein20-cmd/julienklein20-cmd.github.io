@@ -1,0 +1,45 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="Outil de storyboarding et de montage · Julien Klein" description="Mon outil de storyboarding et de montage : je valide chaque plan, je pose des points rouges sur le film, et Claude applique les retours. Construit sur un outil open source, branché à mes skills de production vidéo.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">App</span> <span class="tag">Vidéo</span></div>
+    <h1 class="r-title">Outil de storyboarding et de montage</h1>
+    <p class="r-intro">L'outil où je relis mes vidéos avant qu'elles partent. Je valide le storyboard plan par plan, puis je pose des points rouges à l'endroit exact du film qui ne va pas. Claude lit mes commentaires, corrige et me renvoie une nouvelle version. Plus de retours flous par message.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Sur quoi il est bâti</div>
+        <div class="r-text">Sur aisance-video-editing, un outil open source d'AISANCE (licence MIT), relu avant installation. Mon travail&nbsp;: l'avoir branché à mes skills de production pour qu'il fasse partie du circuit.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Où je l'utilise</div>
+        <div class="r-text">Pour les Reels Vigo en Ville et pour les animations Vigo en Forme. Rien n'est rendu en version finale avant mon retour dans l'outil.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Comment il fonctionne</h2>
+    <div class="r-steps">
+      {[
+        "Le skill de production prépare la relecture : chaque plan du storyboard, avec son image, son texte et sa durée",
+        "Storyboard : j'approuve chaque plan ou je commente un point précis d'une image, ou d'un passage de l'animatique",
+        "Film : je le lis image par image et je clique sur n'importe quel élément (un carton, une ligne, un mot de sous-titre) ou sur un bloc de la timeline",
+        "Mes commentaires repartent vers Claude par un fichier, avec l'image annotée, sans copier-coller",
+        "Je dis « applique la relecture » : Claude corrige, refait le rendu et ouvre un nouveau tour"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Outils liés</div>
+      <div class="r-links">
+        <a href="/ressources/outils/claude-code" class="r-chip">Claude Code →</a>
+        <a href="/ressources/outils/hyperframes" class="r-chip">HyperFrames →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

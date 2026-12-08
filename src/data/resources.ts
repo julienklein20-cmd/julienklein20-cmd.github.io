@@ -15,6 +15,16 @@ export interface ResourceGroup {
 
 export const resourceGroups: ResourceGroup[] = [
   {
+    id: 'apps',
+    type: 'App',
+    title: 'Mes apps',
+    desc: 'Les applications que j’ai construites pour mon propre travail.',
+    items: [
+      { name: 'Outil de storyboarding et de montage', href: '/ressources/apps/storyboard-montage/', use: 'Je valide chaque plan et je pose des points rouges sur le film. Claude lit mes retours et corrige. Bâti sur un outil open source.' },
+      { name: 'VoxFlow', href: '/ressources/apps/voxflow/', use: 'Outil de dictée vocale. Je maintiens Fn, je parle, le texte se colle là où j’écris. Tout tourne sur le Mac, sans abonnement.' },
+    ],
+  },
+  {
     id: 'skills',
     type: 'Skill',
     title: 'Skills Claude Code',
@@ -50,13 +60,15 @@ export const resourceGroups: ResourceGroup[] = [
     title: 'Outils du quotidien',
     desc: 'Les apps qui font tourner mon système.',
     items: [
-      { name: 'Claude Code', href: '/ressources/outils/claude-code/', use: 'IA dans le terminal : agents, skills, MCP, mémoire persistante.' },
+      { name: 'Claude Code', href: '/ressources/outils/claude-code/', use: 'Mon agent principal : skills, MCP, mémoire persistante, dans le terminal et VS Code.' },
+      { name: 'ChatGPT Codex', href: '/ressources/outils/codex/', use: 'L’agent de code d’OpenAI : second agent et second regard sur le travail de Claude.' },
       { name: 'Obsidian', href: '/ressources/outils/obsidian/', use: 'Second Brain : notes, Garden, projets, capture.' },
-      { name: 'VSCode', href: '/ressources/outils/vscode/', use: 'Éditeur principal, avec Claude Code intégré.' },
-      { name: 'Wispr Flow', href: '/ressources/outils/wispr-flow/', use: 'Dictée vocale IA : parler au lieu de taper, partout sur le Mac.' },
+      { name: 'VS Code', href: '/ressources/outils/vscode/', use: 'Éditeur principal, avec Claude Code intégré.' },
+      { name: 'Hermes', href: '/ressources/outils/hermes/', use: 'Harness d’agent multi-modèles, pilotable depuis le téléphone.' },
+      { name: 'HyperFrames', href: '/ressources/outils/hyperframes/', use: 'Du HTML animé rendu en vidéo : le motion des vidéos Vigo en Forme.' },
       { name: 'Granola', href: '/ressources/outils/granola/', use: 'Prise de notes IA pendant les réunions.' },
-      { name: 'Figma', href: '/ressources/outils/figma-outil/', use: 'Design, maquettes et composants visuels.' },
       { name: 'Meta Ads Manager', href: '/ressources/outils/meta-ads/', use: 'Gestion et analyse des campagnes Meta.' },
+      { name: 'Google Search Console', href: '/ressources/outils/google-search-console/', use: 'Référencement naturel : requêtes, positions, clics et indexation, vus par Google.' },
     ],
   },
 ];

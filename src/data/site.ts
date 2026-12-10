@@ -3,11 +3,11 @@
 
 export const nav = [
   { label: 'Growth consulting', href: '/usecases/' },
-  { label: 'Articles', href: '/blog/' },
-  { label: 'Ressources', href: '/ressources/' },
-  { label: 'Systèmes IA', href: '/ai-systems/' },
-  { label: 'Vigo', href: '/ventures/' },
   { label: 'Coaching', href: '/coaching/' },
+  { label: 'Systèmes IA', href: '/ai-systems/' },
+  { label: 'Side project', href: '/ventures/' },
+  { label: 'Ressources', href: '/ressources/' },
+  { label: 'Articles', href: '/blog/' },
   { label: 'À propos', href: '/about/' },
 ];
 

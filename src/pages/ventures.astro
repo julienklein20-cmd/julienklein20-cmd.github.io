@@ -37,10 +37,8 @@ const brands = [
     <p class="mono crumb">Vigo /</p>
     <div class="grid">
       <div class="display-wrap"><h1 class="display"><span class="u">Vigo.</span></h1><p class="sub">Mon projet autour du chien</p></div>
-      <div class="head-side">
-        <img class="head-photo" src="/vigo-mer.jpg" alt="Vigo, staffie bringé, debout au bord de la mer, langue sortie" width="720" height="720" />
-        <p class="intro">Mon projet entrepreneurial. J'y applique à mon compte ce que je fais pour mes clients : positionnement, acquisition, mesure.</p>
-      </div>
+      <img class="head-photo" src="/vigo-mer.jpg" alt="Vigo, staffie bringé, debout au bord de la mer, langue sortie" width="720" height="720" />
+      <p class="intro">Mon projet entrepreneurial. J'y applique à mon compte ce que je fais pour mes clients : positionnement, acquisition, mesure.</p>
     </div>
   </section>
 
@@ -90,13 +88,15 @@ const brands = [
 </Site>
 
 <style>
-  .head-side { grid-column: 9 / span 4; align-self: end; display: flex; flex-direction: column; gap: 20px; }
-  .head-side .intro { grid-column: auto; }
-  .head-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--ink); }
+  .page-head .grid { grid-template-rows: auto 1fr; }
+  .page-head .display-wrap { grid-column: 1 / span 6; grid-row: 1; }
+  .page-head .intro { grid-column: 1 / span 5; grid-row: 2; align-self: start; margin-top: clamp(32px, 4vw, 56px); }
+  .head-photo { grid-column: 7 / -1; grid-row: 1 / span 2; align-self: start; display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
   @media (max-width: 1024px) {
-    .head-side { grid-column: 1 / -1; margin-top: 24px; }
-    .head-side .intro { margin-top: 0; }
-    .head-photo { max-width: 420px; }
+    .page-head .grid { grid-template-rows: none; }
+    .page-head .display-wrap, .page-head .intro, .head-photo { grid-column: 1 / -1; grid-row: auto; }
+    .head-photo { margin-top: 24px; max-width: 520px; }
+    .page-head .intro { margin-top: 24px; }
   }
   .vigo { background: var(--acid); padding: clamp(24px, 3vw, 40px); }
   .vigo-body { display: grid; grid-template-columns: 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; margin: 8px 0 24px; }

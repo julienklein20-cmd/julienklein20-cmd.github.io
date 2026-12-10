@@ -1,33 +1,204 @@
 ---
 import Site from '../layouts/Site.astro';
 import { systems } from '../data/systems';
+import { principles, bricks, apps, smallApps, skills, method, concepts, growthDomains } from '../data/dash';
+
+const toc = [
+  { id: 'dash-os', label: 'DASH OS' },
+  { id: 'vision', label: 'Ma vision' },
+  { id: 'applications', label: 'Mes applications' },
+  { id: 'systemes', label: 'Mes systèmes' },
+  { id: 'methode', label: 'Ma méthode' },
+  { id: 'evolution', label: 'En évolution' },
+  { id: 'growth', label: 'Et le growth' },
+];
 ---
 <Site
-  title="Systèmes IA · Julien Klein"
-  description="Les systèmes IA que Julien Klein a construits : ce qui entre, ce que le système fait, ce qui en sort, et où l'humain garde la main."
+  title="Systèmes IA · DASH OS · Julien Klein"
+  description="DASH OS, l'environnement de travail de Julien Klein : des applications et des systèmes IA spécialisés, construits autour de son expertise growth et éprouvés dans son travail quotidien."
   active="Systèmes IA"
 >
-  <section class="wrap page-head">
-    <p class="mono crumb">Systèmes IA /</p>
-    <div class="grid">
-      <h1 class="display">Systèmes <span class="u">IA.</span></h1>
-      <p class="intro">Les systèmes IA que j'ai construits et que j'utilise. Pour chacun : ce qui entre, ce que le système fait, ce qui en sort, et où je garde la main.</p>
+  <!-- 01 DASH OS -->
+  <section class="wrap hero-wrap" id="dash-os" aria-labelledby="dash-title">
+    <div class="hero">
+      <div class="hero-top mono">
+        <span>Systèmes IA / 01</span>
+        <span>Personal operating system</span>
+      </div>
+      <h1 id="dash-title" class="dash-mark">DASH<span class="slash">/</span>OS</h1>
+      <div class="hero-foot">
+        <p class="signature">Human Expertise. <span class="acid">Engineered.</span></p>
+        <div class="hero-text">
+          <p class="hero-lede">Je transforme les besoins récurrents de mon activité en applications et en systèmes spécialisés. Des outils conçus autour de mon expertise, enrichis par l'intelligence artificielle et éprouvés dans mon travail quotidien.</p>
+          <p class="hero-note">DASH OS n'est ni un logiciel commercialisé ni un système d'exploitation au sens informatique. C'est le nom que je donne à mon environnement de travail.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <nav class="wrap index" aria-label="Systèmes">
+  <nav class="wrap toc" aria-label="Sommaire de la page">
     <ol>
-      {systems.map((s, i) => (
-        <li><a href={`#${s.id}`}><span class="mono muted">{String(i + 1).padStart(2, '0')}</span> {s.name} <span class:list={['mono', 'status', { building: s.status !== 'En production' }]}>{s.status}</span></a></li>
+      {toc.map((t, i) => (
+        <li><a href={`#${t.id}`}><span class="mono muted">{String(i + 1).padStart(2, '0')}</span>{t.label}</a></li>
       ))}
     </ol>
   </nav>
+
+  <!-- 02 VISION -->
+  <section class="wrap block" id="vision" aria-labelledby="t-vision">
+    <div class="grid">
+      <div class="b-title">
+        <p class="mono kicker">02 / Ma vision du travail augmenté</p>
+        <h2 id="t-vision">Transformer mes besoins en systèmes.</h2>
+      </div>
+      <div class="b-body">
+        <p class="lead">Quand un besoin revient régulièrement dans mon activité, je cesse de le traiter dans une conversation avec une IA généraliste. J'en fais un système spécialisé, qui garde ce que je sais déjà : mon métier, mes méthodes, mes références, les particularités de chaque projet. Le but n'est pas seulement d'automatiser. C'est de mieux produire, de structurer mon expertise et de développer mes propres capacités.</p>
+        <ol class="principles">
+          {principles.map((p) => (
+            <li>
+              <span class="mono muted">{p.num}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <div class="bricks-wrap">
+      <div class="bricks-head">
+        <p class="mono">Les briques de DASH OS</p>
+        <p class="mono muted">Une philosophie commune, pas une plateforme unique</p>
+      </div>
+      <ol class="bricks">
+        {bricks.map((b, i) => (
+          <li class:list={['brick', { first: i === 0, last: i === bricks.length - 1 }]}>
+            <span class="mono b-num">{b.num}</span>
+            <p class="b-name">{b.name}</p>
+            <p class="mono b-fr">{b.fr}</p>
+            <p class="b-text">{b.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="bricks-loop mono"><span class="loop-arrow" aria-hidden="true">↺</span> 06 nourrit 01 : mon retour sur chaque livrable affine la méthode suivante.</p>
+      <p class="bricks-note">Chaque application et chaque système assemble ces briques à sa façon. Ils ne partagent pas une architecture centralisée : ils partagent une manière de concevoir.</p>
+    </div>
+  </section>
+
+  <!-- 03 APPLICATIONS -->
+  <section class="wrap section" id="applications" aria-labelledby="t-apps">
+    <div class="section-head">
+      <h2 id="t-apps"><span class="num">03 /</span>Mes applications</h2>
+      <p class="mono muted">Des logiciels spécialisés, avec leur propre interface</p>
+    </div>
+
+    {apps.map((a, ai) => (
+      <article class="app" id={a.id} aria-labelledby={`t-${a.id}`}>
+        <header class="app-head">
+          <p class="mono app-idx">App {String(ai + 1).padStart(2, '0')}</p>
+          <h3 id={`t-${a.id}`} class="app-code">{a.code.split(' / ')[0]}<span class="slash">/</span><wbr />{a.code.split(' / ')[1]}</h3>
+          <dl class="app-meta mono">
+            <div><dt>Territoire</dt><dd>{a.territory}</dd></div>
+            <div><dt>Statut</dt><dd><span class="status">{a.status}</span></dd></div>
+            <div><dt>Nom d'usage</dt><dd>{a.product}</dd></div>
+          </dl>
+        </header>
+
+        <div class="app-intro">
+          <div class="app-text">
+            <p class="app-lede">{a.lede}</p>
+            <p class="mono label">Le besoin initial</p>
+            <p>{a.need}</p>
+          </div>
+          <figure class="shot main">
+            <img src={a.shots[0].src} alt={a.shots[0].alt} width="1600" height="1000" loading="lazy" />
+            <figcaption class="mono">{a.shots[0].caption}</figcaption>
+          </figure>
+        </div>
+
+        <div class="app-cols">
+          <div>
+            <p class="mono label">Comment elle fonctionne</p>
+            <ol class="how">
+              {a.how.map((h, i) => (
+                <li><span class="mono h-n">{String(i + 1).padStart(2, '0')}</span><span>{h}</span></li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <p class="mono label">Ce qui est disponible aujourd'hui</p>
+            <dl class="features">
+              {a.features.map((f) => <div><dt>{f.name}</dt><dd>{f.text}</dd></div>)}
+            </dl>
+            <figure class="shot second">
+              <img src={a.shots[1].src} alt={a.shots[1].alt} width="1600" height="1000" loading="lazy" />
+              <figcaption class="mono">{a.shots[1].caption}</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="app-facts">
+          <div>
+            <p class="mono label">Dans mon travail</p>
+            <p>{a.work}</p>
+          </div>
+          <div>
+            <p class="mono label">Ce que j'en attends</p>
+            <ul>{a.benefits.map((b) => <li>{b}</li>)}</ul>
+          </div>
+          <div class="hand">
+            <p class="mono label">Où je garde la main</p>
+            <ul>{a.human.map((h) => <li>{h}</li>)}</ul>
+          </div>
+        </div>
+
+        {a.note && (
+          <div class="app-note">
+            <p class="mono label">{a.note.label}</p>
+            <p>{a.note.text}</p>
+          </div>
+        )}
+
+        <a class="link app-link" href={a.href}>La fiche complète de {a.product} <span class="arrow">↗</span></a>
+      </article>
+    ))}
+
+    <div class="small-apps">
+      <p class="mono label">Plus petites, construites pour mon usage</p>
+      <ul>
+        {smallApps.map((s) => (
+          <li><a href={s.href}><span class="sa-name">{s.name}</span><span class="sa-text">{s.text}</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 SYSTÈMES -->
+  <section class="wrap section" id="systemes" aria-labelledby="t-systems">
+    <div class="section-head">
+      <h2 id="t-systems"><span class="num">04 /</span>Mes systèmes et workflows</h2>
+      <p class="mono muted">Sans interface dédiée, mais au cœur de mon travail</p>
+    </div>
+
+    <dl class="defs">
+      <div><dt class="mono">Une application</dt><dd>Un logiciel spécialisé, avec sa propre interface. Je l'ouvre pour faire une tâche précise.</dd></div>
+      <div><dt class="mono">Un système</dt><dd>Un ensemble de workflows, de connaissances, d'agents et d'automatisations qui répond à un besoin métier. Il vit dans mes outils, sans interface à lui.</dd></div>
+    </dl>
+
+    <nav class="index" aria-label="Systèmes">
+      <ol>
+        {systems.map((s, i) => (
+          <li><a href={`#${s.id}`}><span class="mono muted">04.{i + 1}</span> {s.name} <span class:list={['mono', 'status', { building: s.status !== 'En production' }]}>{s.status}</span></a></li>
+        ))}
+      </ol>
+    </nav>
+  </section>
 
   {systems.map((s, i) => (
     <section class="wrap block" id={s.id} aria-labelledby={`t-${s.id}`}>
       <div class="grid">
         <div class="b-title">
-          <h2 id={`t-${s.id}`}><span class="num">{String(i + 1).padStart(2, '0')} /</span>{s.name}</h2>
+          <h2 id={`t-${s.id}`}><span class="num">04.{i + 1} /</span>{s.name}</h2>
           <p class:list={['mono', 'status', { building: s.status !== 'En production' }]}>{s.status}</p>
         </div>
         <div class="b-body">
@@ -93,6 +264,74 @@ import { systems } from '../data/systems';
       </div>
     </section>
   ))}
+  <section class="wrap block" id="skills" aria-labelledby="t-skills">
+    <div class="grid">
+      <div class="b-title">
+        <h2 id="t-skills"><span class="num">04.{systems.length + 1} /</span>Mes skills</h2>
+        <p class="mono muted sk-sub">Les workflows écrits que réutilisent mes systèmes</p>
+      </div>
+      <div class="b-body">
+        <ul class="skills">
+          {skills.map((k) => (
+            <li><a href={k.href}><span class="sk-name">{k.name}</span><span class="sk-text">{k.text}</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          ))}
+        </ul>
+        <p class="to-res">Les outils externes sur lesquels tout cela repose (Claude Code, Obsidian, les connecteurs MCP) sont dans <a class="link" href="/ressources/">Ressources <span class="arrow">↗</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 MÉTHODE -->
+  <section class="wrap section" id="methode" aria-labelledby="t-method">
+    <div class="section-head">
+      <h2 id="t-method"><span class="num">05 /</span>Ma méthode</h2>
+      <p class="mono muted">Utile, utilisé, justifié par un besoin réel</p>
+    </div>
+    <ol class="method">
+      {method.map((m) => (
+        <li>
+          <span class="mono m-num">{m.num}</span>
+          <p class="m-name">{m.name}</p>
+          <p class="mono m-fr">{m.fr}</p>
+          <p class="m-text">{m.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="method-note">Je ne développe pas pour le plaisir de développer. Une application n'existe que si un besoin revient assez souvent pour la justifier, et elle ne reste que si je m'en sers vraiment.</p>
+  </section>
+
+  <!-- 06 ÉVOLUTION -->
+  <section class="wrap section" id="evolution" aria-labelledby="t-evo">
+    <div class="section-head">
+      <h2 id="t-evo"><span class="num">06 /</span>Un écosystème en évolution</h2>
+      <p class="mono muted">L'écosystème suit mes besoins</p>
+    </div>
+    <div class="evo">
+      <p class="evo-text">Deux pistes reviennent dans mon travail de consultant. Elles ne sont pas développées : ce sont des concepts, sans date.</p>
+      <ul class="concepts">
+        {concepts.map((c) => (
+          <li><span class="c-code">{c.code}</span><span class="mono c-terr">{c.territory}</span><span class="mono status building">Concept</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 07 GROWTH -->
+  <section class="wrap block" id="growth" aria-labelledby="t-growth">
+    <div class="grid">
+      <div class="b-title">
+        <p class="mono kicker">07 / Le lien avec mon expertise</p>
+        <h2 id="t-growth">Un Head of Growth qui construit ses outils.</h2>
+      </div>
+      <div class="b-body">
+        <p class="lead">Mon métier reste le growth, sur tout le parcours. DASH OS est une nouvelle manière de mobiliser cette expertise : chaque application part d'un savoir-faire growth que je connais de l'intérieur, et c'est ce savoir-faire qui en fait la qualité. C'est le sens de mon évolution vers un profil de Head of Growth Engineer.</p>
+        <ul class="domains">
+          {growthDomains.map((d, i) => <li><span class="mono muted">{String(i + 1).padStart(2, '0')}</span>{d}</li>)}
+        </ul>
+        <a class="link" href="/usecases/">Mon approche du growth et mes études de cas <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
 </Site>
 
 <style>
@@ -171,5 +410,170 @@ import { systems } from '../data/systems';
     .facts div { grid-template-columns: 1fr; gap: 4px; }
     .lane { grid-template-columns: 1fr; gap: 12px; }
     .stack dl { grid-template-columns: 1fr; }
+  }
+
+  /* ===== DASH OS ===== */
+  .hero-wrap { padding-top: clamp(28px, 4vw, 56px); }
+  .hero { background: var(--ink); color: var(--bg); padding: clamp(22px, 3vw, 40px) clamp(22px, 3.4vw, 48px) clamp(28px, 3.6vw, 52px); }
+  .hero-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: #A3A39B; border-bottom: 1px solid #3A3A36; padding-bottom: 14px; }
+  .dash-mark { font-family: var(--f-title); font-weight: 900; font-size: clamp(54px, 15vw, 236px); letter-spacing: -0.06em; line-height: 0.82; margin: clamp(28px, 4vw, 56px) 0 clamp(24px, 3vw, 40px); }
+  .slash { color: var(--acid); font-weight: 400; margin: 0 0.04em; }
+  .hero-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); border-top: 1px solid #3A3A36; padding-top: 22px; }
+  .signature { grid-column: 1 / span 5; font-family: var(--f-title); font-weight: 800; font-size: clamp(24px, 2.6vw, 38px); letter-spacing: -0.035em; line-height: 1.05; }
+  .acid { color: var(--acid); }
+  .hero-text { grid-column: 7 / span 6; }
+  .hero-lede { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; }
+  .hero-note { font-size: 14px; color: #A3A39B; margin-top: 16px; }
+
+  .toc { margin-top: clamp(24px, 3vw, 40px); }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .toc li + li { border-left: 1px solid var(--ink); }
+  .toc a { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; font-family: var(--f-title); font-weight: 800; font-size: 16px; letter-spacing: -0.02em; line-height: 1.1; height: 100%; transition: background var(--ease); }
+  .toc a:hover { background: var(--acid); }
+
+  .kicker { margin-bottom: 14px; }
+  .b-title h2 { line-height: 1; }
+  .lead { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; max-width: 34em; }
+  .label { margin-bottom: 10px; }
+
+  .principles { list-style: none; margin: clamp(28px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .principles li { padding: 16px 20px 4px 0; display: grid; gap: 8px; align-content: start; }
+  .principles li + li { border-left: 1px solid var(--ink); padding-left: 20px; }
+  .principles h3 { font-size: 22px; letter-spacing: -0.03em; line-height: 1.05; }
+  .principles p { font-size: 15px; line-height: 1.5; }
+
+  .bricks-wrap { margin-top: clamp(40px, 5vw, 64px); }
+  .bricks-head { display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+  .bricks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-left: 1px solid var(--ink); }
+  .brick { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 16px 16px 20px; display: grid; gap: 6px; align-content: start; position: relative; }
+  .brick.first, .brick.last { background: var(--ink); color: var(--bg); }
+  .brick.first .b-fr, .brick.last .b-fr { color: #A3A39B; }
+  .brick:not(.last)::after { content: '→'; position: absolute; right: -9px; top: 16px; background: var(--bg); font-size: 14px; line-height: 1; z-index: 1; }
+  .brick.first::after { background: var(--ink); color: var(--acid); }
+  .b-num { color: inherit; opacity: 0.7; }
+  .b-name { font-family: var(--f-title); font-weight: 800; font-size: 19px; letter-spacing: -0.03em; line-height: 1.05; margin-top: 10px; }
+  .brick.first .b-name, .brick.last .b-name { color: var(--acid); }
+  .b-fr { font-size: 11px; color: var(--muted); }
+  .b-text { font-size: 14px; line-height: 1.45; margin-top: 4px; }
+  .bricks-loop { display: flex; align-items: center; gap: 10px; background: var(--acid); padding: 10px 14px; border: 1px solid var(--ink); border-top: 0; }
+  .loop-arrow { font-size: 18px; font-family: var(--f-body); }
+  .bricks-note { font-size: 15px; color: var(--muted); margin-top: 14px; max-width: 46em; }
+
+  .app { border-top: 2px solid var(--ink); padding-top: 18px; margin-bottom: clamp(56px, 7vw, 104px); scroll-margin-top: 20px; }
+  .app-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
+  .app-idx { grid-column: 1 / -1; margin-bottom: 10px; }
+  .app-code { grid-column: 1 / -1; font-weight: 900; font-size: clamp(30px, 7.6vw, 116px); letter-spacing: -0.055em; line-height: 0.88; }
+  .app-code .slash { color: var(--ink); background: var(--acid); padding: 0 0.08em; margin: 0 0.1em; font-weight: 400; }
+  .app-meta { grid-column: 1 / -1; margin: 22px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .app-meta div { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 10px 14px 10px 0; }
+  .app-meta div + div { border-left: 1px solid var(--ink); padding-left: 14px; }
+  .app-meta dt { color: var(--muted); }
+  .app-meta dd { margin: 0; text-transform: none; letter-spacing: 0.02em; }
+
+  .app-intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: clamp(28px, 3vw, 44px); }
+  .app-text { grid-column: 1 / span 4; display: grid; gap: 10px; align-content: start; }
+  .app-text p:not(.mono) { font-size: 15px; line-height: 1.55; }
+  .app-text .app-lede { font-family: var(--f-title); font-weight: 800; font-size: clamp(21px, 1.9vw, 27px); letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 18px; }
+  .shot { margin: 0; border: 1px solid var(--ink); background: var(--ink); }
+  .shot img { width: 100%; height: auto; }
+  .shot figcaption { background: var(--bg); padding: 8px 12px; border-top: 1px solid var(--ink); text-transform: none; letter-spacing: 0.02em; }
+  .shot.main { grid-column: 5 / span 8; }
+  .shot.second { margin-top: 24px; }
+
+  .app-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 48px); margin-top: clamp(32px, 4vw, 56px); }
+  .how { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .how li { display: grid; grid-template-columns: 36px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--ink); font-size: 15px; line-height: 1.5; }
+  .h-n { padding-top: 3px; }
+  .features { margin: 0; border-top: 1px solid var(--ink); }
+  .features div { display: grid; grid-template-columns: 170px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--ink); }
+  .features dt { font-family: var(--f-title); font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+  .features dd { margin: 0; font-size: 15px; line-height: 1.45; }
+
+  .app-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); margin-top: clamp(32px, 4vw, 48px); }
+  .app-facts > div { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 18px 20px 20px; }
+  .app-facts p:not(.mono), .app-facts li { font-size: 15px; line-height: 1.5; }
+  .app-facts ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+  .app-facts .hand { background: var(--ink); color: var(--bg); }
+  .app-facts .hand .label { color: var(--acid); }
+  .app-note { margin-top: 20px; background: var(--acid); padding: 18px 22px; }
+  .app-note p:not(.mono) { font-size: 17px; line-height: 1.5; max-width: 44em; }
+  .app-link { margin-top: 22px; }
+
+  .small-apps { border-top: 2px solid var(--ink); padding-top: 14px; }
+  .small-apps ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
+  .small-apps li + li { border-left: 1px solid var(--ink); }
+  .small-apps a, .skills a { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 16px; align-items: baseline; padding: 14px 16px; border-bottom: 1px solid var(--ink); transition: background var(--ease); height: 100%; }
+  .small-apps li:first-child a { padding-left: 0; }
+  .small-apps a:hover, .skills a:hover { background: var(--acid); }
+  .sa-name, .sk-name { font-family: var(--f-title); font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .sa-text, .sk-text { font-size: 15px; color: var(--muted); }
+
+  .defs { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+  .defs div { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 16px 20px 18px; }
+  .defs dt { margin-bottom: 8px; }
+  .defs dd { margin: 0; font-size: 16px; line-height: 1.5; }
+  #systemes .index { margin-top: clamp(28px, 3vw, 40px); }
+
+  .sk-sub { margin-top: 12px; }
+  .skills { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .skills a { grid-template-columns: 170px 1fr auto; padding-left: 0; }
+  .sk-name { font-family: var(--f-mono); font-weight: 500; font-size: 15px; letter-spacing: 0; }
+  .to-res { margin-top: 22px; font-size: 15px; }
+
+  .method { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-left: 1px solid var(--ink); border-top: 1px solid var(--ink); }
+  .method li { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 16px 18px 22px; display: grid; gap: 6px; align-content: start; }
+  .m-num { font-size: 13px; }
+  .m-name { font-family: var(--f-title); font-weight: 900; font-size: clamp(26px, 2.4vw, 36px); letter-spacing: -0.045em; line-height: 1; margin-top: 18px; }
+  .m-fr { color: var(--muted); font-size: 11px; }
+  .m-text { font-size: 15px; line-height: 1.45; margin-top: 6px; }
+  .method li:hover { background: var(--acid); }
+  .method-note { margin-top: 22px; font-family: var(--f-title); font-weight: 800; font-size: clamp(20px, 1.9vw, 26px); letter-spacing: -0.03em; line-height: 1.2; max-width: 34em; }
+
+  .evo { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  .evo-text { grid-column: 1 / span 4; font-size: 15px; color: var(--muted); }
+  .concepts { grid-column: 5 / span 8; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .concepts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; padding: 14px 0; border-bottom: 1px solid var(--ink); color: var(--muted); }
+  .c-code { font-family: var(--f-title); font-weight: 800; font-size: 22px; letter-spacing: -0.03em; }
+  .concepts .status { margin-left: auto; color: var(--ink); }
+
+  .domains { list-style: none; margin: 26px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+  .domains li { display: flex; gap: 10px; align-items: baseline; padding: 12px 14px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-family: var(--f-title); font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+
+  @media (max-width: 1180px) {
+    .toc ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .toc li:nth-child(5) { border-left: 0; }
+    .toc li:nth-child(n+5) { border-top: 1px solid var(--ink); }
+    .bricks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .brick:nth-child(3)::after { display: none; }
+    .method { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1024px) {
+    .signature, .hero-text { grid-column: 1 / -1; }
+    .hero-text { margin-top: 18px; }
+    .app-text, .shot.main { grid-column: 1 / -1; }
+    .shot.main { margin-top: 24px; }
+    .app-cols { grid-template-columns: 1fr; }
+    .evo-text, .concepts { grid-column: 1 / -1; }
+    .concepts { margin-top: 16px; }
+  }
+  @media (max-width: 760px) {
+    .toc ol { grid-template-columns: 1fr 1fr; }
+    .toc li { border-left: 0 !important; border-top: 1px solid var(--ink); }
+    .toc li:nth-child(even) { border-left: 1px solid var(--ink) !important; }
+    .principles { grid-template-columns: 1fr; }
+    .principles li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--ink); }
+    .bricks { grid-template-columns: 1fr 1fr; }
+    .brick::after { display: none; }
+    .app-facts { grid-template-columns: 1fr; }
+    .app-meta { grid-template-columns: 1fr; }
+    .app-meta div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--ink); }
+    .features div { grid-template-columns: 1fr; gap: 4px; }
+    .small-apps ul, .defs { grid-template-columns: 1fr; }
+    .small-apps li + li { border-left: 0; }
+    .small-apps a, .skills a { grid-template-columns: 1fr auto; padding-left: 0; }
+    .sa-text, .sk-text { grid-column: 1 / 2; }
+    .method { grid-template-columns: 1fr; }
+    .domains { grid-template-columns: 1fr 1fr; }
+    .concepts .status { margin-left: 0; }
   }
 </style>

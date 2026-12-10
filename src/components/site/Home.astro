@@ -12,7 +12,7 @@ const featuredSystems = systems.filter((s) => s.status === 'En production').slic
 const activities = [
   { label: 'Growth consulting', desc: 'Accompagner la croissance.', href: '/usecases/' },
   { label: 'Coaching', desc: 'Transmettre et rendre autonome.', href: '/coaching/' },
-  { label: 'Systèmes IA', desc: 'Construire de nouvelles façons de travailler.', href: '/ai-systems/' },
+  { label: 'Systèmes IA', desc: 'Construire mes propres outils de travail.', href: '/ai-systems/' },
   { label: 'Entrepreneuriat', desc: 'Développer mes propres business.', href: '/ventures/' },
 ];
 const playgrounds = ['Brand Strategy', 'Creative Strategy', 'Paid Media', 'Growth & CRO', 'Lifecycle & CRM', 'Data & Analytics', 'AI & Automation'];
@@ -144,8 +144,9 @@ const formats = [
   <section class="wrap section" aria-labelledby="systems-title">
     <div class="section-head">
       <h2 id="systems-title"><span class="num">04 /</span>Systèmes IA</h2>
-      <a class="link" href="/ai-systems/">Tous les systèmes <span class="arrow">↗</span></a>
+      <a class="link" href="/ai-systems/">Découvrir DASH OS <span class="arrow">↗</span></a>
     </div>
+    <p class="systems-intro">DASH OS, mon environnement de travail : des applications et des systèmes construits autour de mon expertise growth, éprouvés sur de vrais livrables. Deux d’entre eux :</p>
     <div class="systems">
       {featuredSystems.map((s, i) => (
         <a class="system" href={`/ai-systems/#${s.id}`}>
@@ -285,6 +286,7 @@ const formats = [
   .pg-list li:not(:last-child)::after { content: '/'; font-family: var(--f-mono); font-weight: 400; font-size: 0.8em; opacity: 0.45; margin: 0 0.6em; }
 
   /* SYSTÈMES IA */
+  .systems-intro { font-size: 17px; max-width: 40em; margin: -8px 0 clamp(20px, 2.4vw, 32px); }
   .systems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
   .system { display: flex; flex-direction: column; background: var(--ink); color: var(--bg); padding: clamp(24px, 3vw, 40px); transition: background var(--ease), color var(--ease); }
   .system:hover { background: var(--acid); color: var(--ink); }

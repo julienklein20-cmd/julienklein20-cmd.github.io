@@ -8,19 +8,21 @@ const options = resourceGroups.map((g) => ({ value: g.id, label: g.title, count:
 ---
 <Site
   title="Ressources · Julien Klein"
-  description="Skills Claude Code, serveurs MCP et outils que Julien Klein utilise au quotidien, avec leur usage et une fiche pour chacun."
+  description="Les outils externes que Julien Klein utilise au quotidien : intelligence artificielle, growth, data, création, développement et productivité. Une fiche et le site officiel pour chacun."
   active="Ressources"
 >
   <section class="wrap page-head">
     <p class="mono crumb">Ressources /</p>
     <div class="grid">
-      <h1 class="display"><span class="u">Ressources.</span></h1>
-      <p class="intro">Ma boîte à outils, prête à être reprise. Chaque ressource a survécu à six mois d'usage quotidien. Ouvre la fiche pour l'usage, les prérequis et l'installation.</p>
+      <h1 class="display long">Les outils que <span class="u">j'utilise.</span></h1>
+      <p class="intro">Une sélection des outils que j'utilise dans mon travail quotidien : intelligence artificielle, growth, data, création, développement et productivité. Des outils testés et intégrés à mes méthodes de travail.</p>
     </div>
   </section>
 
   <section class="wrap" aria-label="Ressources">
     <Filters options={options} total={total} target="#res-list" label="Filtrer les ressources" />
+
+    <p class="split"><span class="mono">Ce que j'utilise / Ce que je construis</span> Ici, uniquement des outils externes. Les applications et les systèmes que je construis avec eux sont dans <a class="link" href="/ai-systems/">Systèmes IA, DASH OS <span class="arrow">↗</span></a></p>
 
     <div id="res-list">
       {resourceGroups.map((g, gi) => (
@@ -32,12 +34,13 @@ const options = resourceGroups.map((g) => ({ value: g.id, label: g.title, count:
           <ul class="cards">
             {g.items.map((r) => (
               <li>
-                <a href={r.href}>
-                  <span class="tag">{g.type}</span>
+                <a class="card-main" href={r.href}>
+                  <span class="tag">{r.type}</span>
                   <span class="r-name">{r.name}</span>
                   <span class="r-use">{r.use}</span>
-                  <span class="link r-open">Ouvrir la fiche <span class="arrow">↗</span></span>
+                  <span class="link r-open">Ma fiche d'usage <span class="arrow">↗</span></span>
                 </a>
+                {r.url && <a class="r-site mono" href={r.url} target="_blank" rel="noopener">Site officiel <span class="arrow">↗</span></a>}
               </li>
             ))}
           </ul>
@@ -56,14 +59,18 @@ const options = resourceGroups.map((g) => ({ value: g.id, label: g.title, count:
   .g-head p { font-size: 15px; }
 
   .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
-  .cards li { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .cards a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 20px 20px 22px; transition: background var(--ease); }
-  .cards a:hover { background: var(--acid); }
+  .cards li { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); display: flex; flex-direction: column; }
+  .cards .card-main { flex: 1; display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 20px 20px 22px; transition: background var(--ease); }
+  .cards .card-main:hover { background: var(--acid); }
+  .r-site { display: flex; justify-content: space-between; padding: 10px 20px; border-top: 1px solid var(--ink); text-transform: none; letter-spacing: 0.02em; transition: background var(--ease); }
+  .r-site:hover { background: var(--ink); color: var(--bg); }
+  .split { margin-top: clamp(28px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; border: 1px solid var(--ink); padding: 14px 18px; font-size: 15px; }
+  .split .mono { background: var(--ink); color: var(--bg); padding: 2px 7px; }
   .cards .tag { align-self: flex-start; }
   .r-name { font-family: var(--f-title); font-weight: 800; font-size: 22px; letter-spacing: -0.03em; line-height: 1.1; margin-top: 6px; overflow-wrap: anywhere; }
   .r-use { font-size: 15px; flex: 1; }
   .r-open { align-self: flex-start; font-size: 14px; }
-  .cards a:hover .r-open { border-color: var(--ink); }
+  .cards .card-main:hover .r-open { border-color: var(--ink); }
 
   @media (max-width: 1024px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }

@@ -1,0 +1,104 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="Script Studio · Julien Klein" description="Script Studio, mon atelier d'écriture de scripts vidéo courts : quatre skills (hook, narration, écriture orale, relecture) fondés sur une recherche sourcée, une base de connaissances et une charte de marque, dans une app locale où l'IA propose et où je décide.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">App</span> <span class="tag">Écriture de scripts</span></div>
+    <h1 class="r-title">Script Studio</h1>
+    <p class="r-intro">Mon atelier d'écriture de scripts vidéo courts, de 15 à 90&nbsp;secondes, pour Instagram et TikTok. Premier terrain&nbsp;: Vigo, mon média sur les chiens (Vigo en Ville, Vigo en Forme). L'IA propose des hooks, des structures et des reformulations&nbsp;; je compare, j'accepte ou je refuse, et rien ne touche le texte sans mon accord.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Pourquoi je l'ai construite</div>
+        <div class="r-text">Mes scripts étaient corrects mais plats. En les relisant, j'ai vu que le problème venait souvent d'avant la phrase&nbsp;: une intention floue, un chiffre mal cadré, une promesse non tenue. Un prompt généraliste ne corrige pas ça. Il me fallait une méthode, puis un outil qui l'applique.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Le principe</div>
+        <div class="r-text">Sophistication éditoriale maximale, complexité technique minimale. Tout ce qui peut se faire sans IA se fait sans IA&nbsp;: durée, passages verrouillés, versions, mesures d'oralité.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">La méthode avant l'app</h2>
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Ce que dit la recherche</div>
+        <div class="r-text">Presque aucune preuve solide sur ce qui retient l'attention dans une vidéo courte&nbsp;: les chiffres qui circulent n'ont pas de méthode vérifiable. Ce qui tient, c'est la recherche sur la compréhension (élaguer, signaler l'essentiel, style conversationnel) et les outils de scénaristes qui se transposent à 30&nbsp;secondes (la règle «&nbsp;donc / mais&nbsp;», le test de suppression, promesse et paiement).</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Ce que j'ai simplifié</div>
+        <div class="r-text">Une revue critique m'a fait passer de vingt skills prévus à quatre, sans jury d'agents ni module d'apprentissage tant que je n'ai pas assez de vidéos publiées pour apprendre quoi que ce soit. Script Studio est un système d'hypothèses à tester, pas une liste de lois.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Comment elle fonctionne</h2>
+    <div class="r-steps">
+      {[
+        "Projet : marque, sujet, intention, format et durée visée. Un script existant peut être collé",
+        "Hook : cinq entrées aux mécaniques différentes (tension, attente déjouée, curiosité, reconnaissance), pas forcément des questions",
+        "Narration : deux ou trois traitements du sujet, en séparant sujet, angle, propos et façon d'avancer. La fin est pensée avant le début",
+        "Écriture orale : sur un passage sélectionné, plus oral, mot juste, raccourcir, clarifier, registre. Le reste du texte n'est pas touché",
+        "Script Doctor : un relecteur indépendant répond à « Tournerais-tu ce script ? », classe les défauts par gravité et liste les affirmations à vérifier",
+        "Chaque proposition passe par une comparaison avant ou après. J'accepte, je modifie ou je refuse, et une version est enregistrée avant chaque changement",
+        "Export prompteur (texte seul) ou production (avec indications visuelles et sources utilisées)"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="r-h2">Les garde-fous</h2>
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">Faits et santé</div>
+        <div class="r-text">Vigo parle de santé animale. Le moteur n'invente ni anecdote ni source, et ne génère jamais une expérience vécue&nbsp;: il réserve la place, je la fournis. Chaque fait utilisé remonte avec sa source.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Passages verrouillés</div>
+        <div class="r-text">Je verrouille une phrase&nbsp;: l'IA ne peut plus la modifier. Le serveur le vérifie au retour, et une proposition qui la perd ne peut pas être acceptée.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Base de connaissances</div>
+        <div class="r-text">Études, guides sourcés, articles de la newsletter et 400 sujets. Pour chaque action, l'app choisit quelques extraits par mots-clés, en local, et les injecte dans l'appel.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Méthode modifiable</div>
+        <div class="r-text">Les skills, la charte et les références sont de simples fichiers Markdown, modifiables dans l'app avec historique. Une modification s'applique dès la génération suivante.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">La stack</h2>
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">App</div>
+        <div class="r-text">Next.js, React et Tiptap pour l'éditeur, en local pour moi seul. Un fichier JSON par projet, pas de base de données.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">IA</div>
+        <div class="r-text">Claude (Opus par défaut) pour l'écriture, un modèle différent possible pour la relecture. Un appel par action, réponses en JSON validé, contexte éditorial mis en cache pour réduire le coût.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Sans IA</div>
+        <div class="r-text">Un script Python mesure la durée au débit de ma voix, la longueur des phrases, les tics, les tirets, et contrôle les verrous.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Coût</div>
+        <div class="r-text">Chaque appel affiche les jetons consommés et un coût estimé. Un mode démo permet de tout tester sans dépense.</div>
+      </div>
+    </div>
+
+    <div class="r-callout">
+      <div class="r-label">Où j'en suis</div>
+      <div class="r-text">Je l'utilise pour les scripts de Vigo. Sur mes premiers tests, je juge les scripts plus profonds, plus intéressants et mieux construits que ceux que j'obtenais avec un assistant généraliste. C'est mon appréciation personnelle, pas une mesure&nbsp;: la comparaison à l'aveugle contre un prompt généraliste soigné reste à faire.</div>
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Liés</div>
+      <div class="r-links">
+        <a href="/ressources/apps/storyboard-montage" class="r-chip">Storyboarding et montage →</a>
+        <a href="/blog/video-pedagogique-deux-dollars" class="r-chip">Une vidéo pédagogique à deux dollars →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

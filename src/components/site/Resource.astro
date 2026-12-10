@@ -5,13 +5,26 @@ import { resourceGroups } from '../../data/resources';
 
 interface Props { title: string; description?: string }
 const { title, description } = Astro.props;
-const family = Astro.url.pathname.split('/').filter(Boolean)[1] ?? '';
-const group = resourceGroups.find((g) => g.id === family);
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const group = resourceGroups.find((g) => g.items.some((i) => i.href === path));
+// Mes apps et mes skills sont des fiches de Systèmes IA (URL conservées) : le fil d'Ariane y renvoie.
+const family = path.split('/').filter(Boolean)[1] ?? '';
+const own = family === 'apps' || family === 'skills';
+const ownLink = family === 'apps' ? { href: '/ai-systems/#applications', label: '/ Mes applications' } : { href: '/ai-systems/#skills', label: '/ Mes skills' };
 ---
-<Site title={title} description={description} active="Ressources">
+<Site title={title} description={description} active={own ? 'Systèmes IA' : 'Ressources'}>
   <div class="wrap crumbs">
-    <a class="back" href="/ressources/"><span aria-hidden="true">←</span> Ressources</a>
-    {group && <a class="muted fam" href={`/ressources/#${group.id}`}>/ {group.title}</a>}
+    {own ? (
+      <>
+        <a class="back" href="/ai-systems/"><span aria-hidden="true">←</span> Systèmes IA</a>
+        <a class="muted fam" href={ownLink.href}>{ownLink.label}</a>
+      </>
+    ) : (
+      <>
+        <a class="back" href="/ressources/"><span aria-hidden="true">←</span> Ressources</a>
+        {group && <a class="muted fam" href={`/ressources/#${group.id}`}>/ {group.title}</a>}
+      </>
+    )}
   </div>
   <article class="wrap r-page">
     <slot />

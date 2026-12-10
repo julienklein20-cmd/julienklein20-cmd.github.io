@@ -1,0 +1,66 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+---
+<Resource title="Content Ads Factory · Julien Klein" description="Content Ads Factory, mon studio de création publicitaire : je colle l'URL d'une marque, j'écris un brief, l'app produit des visuels statiques et des vidéos (motion design, clips générés, animation, UGC) dans tous les formats.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">App</span> <span class="tag">Création publicitaire</span></div>
+    <h1 class="r-title">Content Ads Factory</h1>
+    <p class="r-intro">Mon studio de création publicitaire. Je colle l'URL d'une marque, l'app en tire son identité. J'écris un brief, elle produit des visuels statiques et des vidéos dans tous les formats&nbsp;: motion design, clips générés, animation, UGC. Je valide ou je rejette, et mes rejets nourrissent les générations suivantes.</p>
+
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">D'où elle vient</div>
+        <div class="r-text">D'un MVP no-code fait pendant ma formation Product Builder IA à La Capsule, en Bubble et n8n. Je l'ai reconstruite en vraie app, avec des agents de code, pour ne plus dépendre d'une logique éparpillée entre huit outils.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Mon cadre</div>
+        <div class="r-text">Le coût est affiché avant chaque génération. En vidéo, je valide le script et le découpage plan par plan avant toute dépense. Un mode simulation permet de tout tester gratuitement.</div>
+      </div>
+    </div>
+
+    <h2 class="r-h2">Comment elle fonctionne</h2>
+    <div class="r-steps">
+      {[
+        "Marque : l'app lit le site et Claude en tire le positionnement, le ton, les couleurs et le style. Je corrige et j'ajoute le logo",
+        "Visuels statiques : brief, template (simple, témoignage, punchline), formats 1:1, 4:5 et 9:16. GPT Image écrit le texte dans l'image, le logo est posé par le code",
+        "Vidéo : Claude écrit le script et le découpe en plans, que je modifie avant de lancer",
+        "Quatre types de plans : motion design animé par le code, clips générés, animation stylisée, avatar UGC qui parle face caméra",
+        "Voix off, musique, sous-titres calés sur la voix, puis montage et export en 9:16, 4:5, 1:1 et 16:9",
+        "Galerie : je valide ou je rejette avec une raison, et ces raisons repartent dans les briefs suivants"
+      ].map((step, i) => (
+        <div class="r-step">
+          <span class="r-num">{String(i+1).padStart(2,'0')}</span>
+          <span class="r-step-text">{step}</span>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="r-h2">La stack</h2>
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">App</div>
+        <div class="r-text">Next.js en local, pour moi seul. Données et médias stockés sur le disque.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Texte et image</div>
+        <div class="r-text">Claude pour l'analyse de marque, les concepts et les scripts. GPT Image pour les visuels statiques.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Vidéo et son</div>
+        <div class="r-text">Kling, Veo et Seedance via fal.ai pour les clips, Kling AI Avatar pour l'UGC, ElevenLabs pour la voix, whisper.cpp pour les sous-titres.</div>
+      </div>
+      <div class="r-fact">
+        <div class="r-label">Motion et montage</div>
+        <div class="r-text">Gabarits HTML et GSAP rendus image par image dans Chrome, montage et export avec ffmpeg.</div>
+      </div>
+    </div>
+
+    <div class="r-related">
+      <div class="r-label">Liés</div>
+      <div class="r-links">
+        <a href="/blog/pourquoi-jai-quitte-le-no-code" class="r-chip">Pourquoi j'ai quitté le no-code →</a>
+        <a href="/ressources/mcp/higgsfield" class="r-chip">Higgsfield →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

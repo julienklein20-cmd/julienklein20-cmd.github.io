@@ -36,7 +36,10 @@ const brands = [
     <p class="mono crumb">Vigo /</p>
     <div class="grid">
       <div class="display-wrap"><h1 class="display"><span class="u">Vigo.</span></h1><p class="sub">Mon projet autour du chien</p></div>
-      <p class="intro">Mon projet entrepreneurial. J'y applique à mon compte ce que je fais pour mes clients : positionnement, acquisition, mesure.</p>
+      <div class="head-side">
+        <img class="head-photo" src="/vigo-mer.jpg" alt="Vigo, staffie bringé, debout au bord de la mer, langue sortie" width="720" height="720" />
+        <p class="intro">Mon projet entrepreneurial. J'y applique à mon compte ce que je fais pour mes clients : positionnement, acquisition, mesure.</p>
+      </div>
     </div>
   </section>
 
@@ -86,6 +89,14 @@ const brands = [
 </Site>
 
 <style>
+  .head-side { grid-column: 9 / span 4; align-self: end; display: flex; flex-direction: column; gap: 20px; }
+  .head-side .intro { grid-column: auto; }
+  .head-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--ink); }
+  @media (max-width: 1024px) {
+    .head-side { grid-column: 1 / -1; margin-top: 24px; }
+    .head-side .intro { margin-top: 0; }
+    .head-photo { max-width: 420px; }
+  }
   .vigo { background: var(--acid); padding: clamp(24px, 3vw, 40px); }
   .vigo-body { display: grid; grid-template-columns: 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; margin: 8px 0 24px; }
   .vigo h2 { font-size: clamp(88px, 13vw, 200px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.85; }

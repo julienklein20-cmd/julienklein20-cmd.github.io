@@ -1,7 +1,8 @@
 ---
 // Accueil (brief-refonte du 7 décembre 2026).
 import Site from '../../layouts/Site.astro';
-import { portrait, contact, coaching } from '../../data/site';
+import { portrait, contact } from '../../data/site';
+import { offers, mentoring } from '../../data/services';
 import { posts } from '../../data/writing';
 import { missions } from '../../data/work';
 const selectedWork = missions.slice(0, 3);
@@ -10,8 +11,8 @@ import { systems } from '../../data/systems';
 const latestWriting = [...posts].sort((a, b) => b.iso.localeCompare(a.iso)).slice(0, 3);
 const featuredSystems = systems.filter((s) => s.status === 'En production').slice(0, 2);
 const activities = [
-  { label: 'Growth consulting', desc: 'Accompagner la croissance.', href: '/usecases/' },
-  { label: 'Coaching', desc: 'Transmettre et rendre autonome.', href: '/coaching/' },
+  { label: 'Services', desc: 'Consulting, partenariat et mentoring.', href: '/services/' },
+  { label: 'Portfolio', desc: 'Les missions et leurs résultats.', href: '/usecases/' },
   { label: 'Systèmes IA', desc: 'Construire mes propres outils de travail.', href: '/ai-systems/' },
   { label: 'Entrepreneuriat', desc: 'Développer mes propres business.', href: '/ventures/' },
 ];
@@ -21,10 +22,6 @@ const quotes = [
   { name: 'Marie', context: 'Karnidog', source: 'Malt', quote: 'Résultats en deux mois de collaboration : j’ai plus que doublé mon CA mensuel, trafic à la hausse, réseaux sociaux et communauté réactivés, ventes du produit évènementiel à la hauteur nos attentes.' },
   { name: 'Johanne Bidet', context: 'Collaboration chez Chance', source: 'Malt', quote: 'C’est un véritable expert growth, qui gère avec une main de maître l’opérationnel mais fait aussi preuve d’une excellente vision business. […]' },
   { name: 'Juliette', context: 'Hungry and Foolish', source: 'Malt', quote: 'Super formateur, plein de conseils et d’outils, c’est génial de pouvoir compter sur lui pour permettre à nos équipes de grandir sur ces sujets média et performance qu’il maîtrise à la perfection !' },
-];
-const formats = [
-  { title: 'Débloquer.', kind: 'Coaching ponctuel', text: 'Une problématique précise, un regard extérieur.', rhythm: 'Une session individuelle' },
-  { title: 'Construire.', kind: 'Accompagnement régulier', text: 'Structurer ton marketing et développer ton entreprise, pas à pas.', rhythm: 'Plusieurs sessions par mois' },
 ];
 ---
 <Site>
@@ -86,7 +83,7 @@ const formats = [
   <section class="wrap section" aria-labelledby="work-title">
     <div class="section-head">
       <h2 id="work-title"><span class="num">02 /</span>Études de cas</h2>
-      <a class="link" href="/usecases/">Growth consulting <span class="arrow">↗</span></a>
+      <a class="link" href="/usecases/">Portfolio <span class="arrow">↗</span></a>
     </div>
     <div class="work">
       {selectedWork.map((w, i) => (
@@ -112,32 +109,24 @@ const formats = [
     </div>
   </section>
 
-  <!-- 03 COACHING -->
-  <section class="wrap section" aria-labelledby="coach-title">
+  <!-- 03 SERVICES -->
+  <section class="wrap section" aria-labelledby="services-title">
     <div class="section-head">
-      <h2 id="coach-title"><span class="num">03 /</span>Coaching</h2>
-      <a class="link" href="/coaching/">Découvrir le coaching <span class="arrow">↗</span></a>
+      <h2 id="services-title"><span class="num">03 /</span>Services</h2>
+      <a class="link" href="/services/">Comparer les trois offres <span class="arrow">↗</span></a>
     </div>
-    <div class="coach grid">
-      <div class="coach-text">
-        <p class="coach-title">Faire grandir ton business. <span class="hl">Et tes compétences.</span></p>
-        <p class="coach-lead">Mon ambition n’est pas de devenir indispensable à ton entreprise, mais de te permettre de gagner en autonomie, en compétences et en confiance dans tes décisions.</p>
-        <div class="ctas">
-          <a class="btn" href={coaching.bookingUrl} target="_blank" rel="noopener">Échangeons sur ton projet <span class="arrow">↗</span></a>
-        </div>
-        <p class="mono muted offer">Premier échange de 30 minutes offert.</p>
-      </div>
-      <ul class="formats">
-        {formats.map((f, i) => (
-          <li class:list={['format', { alt: i === 1 }]}>
-            <p class="mono">Format {String(i + 1).padStart(2, '0')} / {f.kind}</p>
-            <p class="f-title">{f.title}</p>
-            <p class="f-text">{f.text}</p>
-            <p class="mono f-rhythm">{f.rhythm}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul class="formats">
+      {offers.map((o, i) => (
+        <li class:list={['format', { alt: i === 1 }]}>
+          <a href={o.href} data-track="offer" data-offer={o.id}>
+            <p class="mono">{o.audience}</p>
+            <p class="f-title">{o.name}</p>
+            <p class="f-text">{o.promise}</p>
+            <span class="link f-more">Découvrir <span class="arrow">↗</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <!-- 04 SYSTÈMES IA -->
@@ -215,20 +204,20 @@ const formats = [
       <div class="c-paths">
         <div class="c-path">
           <p class="mono">Une mission /</p>
-          <p class="c-name">Growth consulting</p>
-          <p class="c-text">Acquisition, mesure, conversion : un sujet de croissance à traiter dans ton entreprise.</p>
+          <p class="c-name">Growth Consulting</p>
+          <p class="c-text">Acquisition, mesure, conversion : un sujet de croissance à traiter dans votre entreprise.</p>
           <div class="c-ctas">
             <a class="btn btn-inv" href={`mailto:${contact.email}`}>M’écrire <span class="arrow">↗</span></a>
-            <a class="link" href="/usecases/">En savoir plus <span class="arrow">↗</span></a>
+            <a class="link" href="/services/consulting/">En savoir plus <span class="arrow">↗</span></a>
           </div>
         </div>
         <div class="c-path">
           <p class="mono">Un accompagnement /</p>
-          <p class="c-name">Coaching</p>
-          <p class="c-text">Monter en compétences et gagner en autonomie sur ton marketing. Premier échange de 30 minutes offert.</p>
+          <p class="c-name">Growth Mentoring</p>
+          <p class="c-text">Monter en compétences et gagner en autonomie sur votre marketing. Premier échange de 30 minutes offert.</p>
           <div class="c-ctas">
-            <a class="btn btn-inv" href={coaching.bookingUrl} target="_blank" rel="noopener">Réserver un échange <span class="arrow">↗</span></a>
-            <a class="link" href="/coaching/">En savoir plus <span class="arrow">↗</span></a>
+            <a class="btn btn-inv" href={mentoring.bookingUrl} target="_blank" rel="noopener">Réserver un échange <span class="arrow">↗</span></a>
+            <a class="link" href="/services/mentoring/">En savoir plus <span class="arrow">↗</span></a>
           </div>
         </div>
       </div>
@@ -240,7 +229,7 @@ const formats = [
   <section class="wrap section" aria-labelledby="reco-title">
     <div class="section-head">
       <h2 id="reco-title"><span class="num">06 /</span>Ils ont travaillé avec moi</h2>
-      <a class="link" href="/coaching/#t-title">Toutes les recommandations <span class="arrow">↗</span></a>
+      <a class="link" href="/services/mentoring/#t-title">Toutes les recommandations <span class="arrow">↗</span></a>
     </div>
     <ul class="quotes">
       {quotes.map((q) => (
@@ -350,19 +339,14 @@ const formats = [
   .work-card:hover .more { border-color: var(--acid); }
 
   /* COACHING */
-  .coach { align-items: stretch; }
-  .coach-text { grid-column: 1 / span 5; }
-  .coach-title { font-family: var(--f-title); font-weight: 900; font-size: clamp(34px, 3.6vw, 56px); letter-spacing: -0.045em; line-height: 1; }
-  .coach-lead { font-size: clamp(16px, 1.3vw, 18px); margin-top: 22px; max-width: 30em; }
-  .coach .ctas { margin-top: 28px; }
-  .offer { margin-top: 14px; }
-  .formats { grid-column: 7 / span 6; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
-  .format { background: var(--grey); padding: clamp(20px, 2.4vw, 32px); display: flex; flex-direction: column; }
+  .formats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .format { background: var(--grey); display: flex; }
   .format.alt { background: var(--acid); }
-  .f-title { font-family: var(--f-title); font-weight: 900; font-size: clamp(32px, 3vw, 46px); letter-spacing: -0.045em; line-height: 1; margin: 28px 0 14px; }
-  .f-text { font-size: 15px; }
-  .f-rhythm { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--ink); }
-  .format .f-text { margin-bottom: 24px; }
+  .format a { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: clamp(20px, 2.4vw, 32px); }
+  .format a:hover .link { border-color: var(--ink); }
+  .f-title { font-family: var(--f-title); font-weight: 900; font-size: clamp(30px, 2.7vw, 42px); letter-spacing: -0.045em; line-height: 1; margin: 28px 0 14px; }
+  .f-text { font-size: 17px; flex: 1; }
+  .f-more { margin-top: 24px; }
 
   /* UNIVERSE */
   .universe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
@@ -398,6 +382,9 @@ const formats = [
   .post-arrow { grid-area: arrow; font-size: 24px; }
 
   /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .formats { grid-template-columns: 1fr; }
+  }
   @media (max-width: 1024px) {
     .hero-text { grid-column: 1 / -1; }
     .hero-visual { grid-column: 3 / -1; margin-top: 48px; }
@@ -405,9 +392,7 @@ const formats = [
     .universe { grid-template-columns: 1fr 1fr; }
     .universe li:nth-child(3) { border-left: 0; }
     .universe li:nth-child(n+3) { border-top: 1px solid var(--ink); }
-    .coach-text, .formats { grid-column: 1 / -1; }
     .quotes { grid-template-columns: 1fr 1fr; }
-    .formats { margin-top: 32px; }
     .vigo { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 640px) {

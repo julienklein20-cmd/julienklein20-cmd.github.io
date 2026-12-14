@@ -1,0 +1,157 @@
+---
+import Site from '../../layouts/Site.astro';
+import '../../styles/services.css';
+import Proofs from '../../components/services/Proofs.astro';
+import Quotes from '../../components/services/Quotes.astro';
+import AllTestimonials from '../../components/services/AllTestimonials.astro';
+import { links, territories } from '../../data/services';
+
+const problems = [
+  'Vos coûts d’acquisition augmentent.',
+  'Vos campagnes ne parviennent plus à scaler.',
+  'Votre stratégie créative manque de structure.',
+  'Votre funnel convertit insuffisamment.',
+  'Votre CRM est sous-exploité.',
+  'Vos équipes travaillent en silos.',
+  'Vous manquez de visibilité sur vos performances.',
+  'Vous avez besoin d’un leadership Growth sans recruter tout de suite en CDI.',
+];
+const steps = [
+  { title: 'Diagnostiquer', text: 'Identifier les vrais freins à la croissance.' },
+  { title: 'Prioriser', text: 'Choisir les actions qui auront le plus d’effet.' },
+  { title: 'Exécuter', text: 'Mettre en œuvre les changements, côté stratégie comme côté opérations.' },
+  { title: 'Mesurer', text: 'Lire les résultats et ajuster en continu.' },
+];
+const formats = [
+  { title: 'Fractional Head of Growth', text: 'Une direction Growth externalisée, à temps partagé.' },
+  { title: 'Expertise spécialisée', text: 'Une intervention ciblée : Paid Media, Creative Strategy, Funnel, CRM ou Growth Systems.' },
+  { title: 'Audit & mission projet', text: 'Diagnostic, recommandations et accompagnement opérationnel sur un périmètre défini.' },
+];
+---
+<Site
+  title="Growth Consulting · Head of Growth à temps partagé · Julien Klein"
+  description="Un Head of Growth à temps partagé pour structurer, piloter et accélérer votre croissance : acquisition, créa, conversion, rétention, data et IA."
+  active="Services"
+>
+  <section class="wrap svc-hero">
+    <p class="mono crumb"><a href="/services/">Services</a> / Growth Consulting / Fractional Head of Growth</p>
+    <div class="grid">
+      <div class="main">
+        <h1>De la stratégie <br /><span class="hl">à la performance.</span></h1>
+        <p class="sub">Un Head of Growth à temps partagé pour structurer, piloter et accélérer votre croissance.</p>
+        <p class="lead">J’interviens sur l’ensemble de votre funnel, de la stratégie de marque et de l’acquisition à la conversion et à la rétention, avec une approche qui mêle stratégie, exécution, data et intelligence artificielle.</p>
+        <div class="ctas">
+          <a class="btn" href={links.consulting} data-track="cta-primary" data-offer="consulting">Parlons de votre croissance <span class="arrow">↗</span></a>
+          <a class="link" href="#resultats">Découvrir mes réalisations <span class="arrow">↘</span></a>
+        </div>
+      </div>
+      <dl class="spec figures">
+        <div><dt>Expérience</dt><dd>12 ans</dd></div>
+        <div><dt>Franklin · budget média mensuel</dt><dd>60K → 200K€</dd></div>
+        <div><dt>Masteur · volume de leads</dt><dd>+80 %</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="pb-title">
+    <div class="grid">
+      <div class="b-title">
+        <h2 id="pb-title"><span class="num">01 /</span>Votre croissance ne dépend pas d’un seul levier.</h2>
+        <p class="note">Ces problèmes se lisent ensemble. Cela ne veut pas dire qu’il faut tout traiter à la fois.</p>
+      </div>
+      <ul class="ruled two problems b-body">{problems.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="ter-title">
+    <div class="grid">
+      <h2 id="ter-title" class="b-title"><span class="num">02 /</span>Quatre territoires d’intervention</h2>
+      <ol class="terr b-body">
+        {territories.map((t, i) => (
+          <li>
+            <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{t.title}</h3>
+              <p class="t-lead">{t.lead}</p>
+              <ul class="chips">{t.items.map((x) => <li>{x}</li>)}</ul>
+              {t.link && <p class="note"><a class="link" href={t.link.href}>{t.link.label} <span class="arrow">↗</span></a></p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="way-title">
+    <div class="grid">
+      <h2 id="way-title" class="b-title"><span class="num">03 /</span>Comprendre avant d’accélérer.</h2>
+      <ol class="steps b-body">
+        {steps.map((s, i) => (<li><span class="mono muted">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.text}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="f-title">
+    <div class="grid">
+      <h2 id="f-title" class="b-title"><span class="num">04 /</span>Trois formats d’intervention</h2>
+      <div class="b-body">
+        <ul class="cells">{formats.map((f) => (<li><h3>{f.title}</h3><p>{f.text}</p></li>))}</ul>
+        <p class="note">Les collaborations récurrentes s’organisent généralement autour de 1 à 3 jours par semaine, selon vos besoins et mes disponibilités. La tarification dépend du périmètre.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="resultats" aria-labelledby="res-title">
+    <div class="grid">
+      <h2 id="res-title" class="b-title"><span class="num">05 /</span>Résultats et études de cas</h2>
+      <div class="b-body">
+        <Proofs picks={[
+          ['franklin', 'Faire grandir l’investissement média en faisant baisser le CAC, une fois la mesure fiabilisée.'],
+          ['masteur', 'Acquisition, landing pages, quiz et SEO travaillés ensemble, pour une EdTech par abonnement.'],
+          ['les-sherpas', 'Structurer la data avant d’optimiser le funnel et les campagnes.'],
+          ['chance', 'Relier le CRM à la publicité sur un cycle de décision de plusieurs semaines.'],
+          ['karnidog', 'Accompagner la fondatrice d’une marque DTC : site, CRM, marque et IA.'],
+        ]} />
+        <p class="note"><a class="link" href="/usecases/" data-track="portfolio">Tout le portfolio <span class="arrow">↗</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="rec-title">
+    <div class="grid">
+      <h2 id="rec-title" class="b-title"><span class="num">06 /</span>Ce qu’en disent les clients</h2>
+      <div class="b-body">
+        <Quotes names={['Andrea', 'Marie (M 79)', 'Johanne Bidet']} />
+        <p class="note">Extraits de recommandations publiées sur Malt.</p>
+        <AllTestimonials />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="book">
+      <div>
+        <p class="mono">Growth Consulting /</p>
+        <h2>Parlons de votre prochaine étape de croissance.</h2>
+        <p class="txt">Échangeons sur votre contexte, vos objectifs et les leviers qui pourraient avoir le plus d’effet sur votre activité.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn" href={links.consulting} data-track="cta-primary" data-offer="consulting">Planifier un échange <span class="arrow">↗</span></a>
+        <a class="link" href={links.linkedin} target="_blank" rel="noopener" data-track="linkedin">LinkedIn <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .figures dd { font-size: clamp(28px, 2.6vw, 40px); font-weight: 900; letter-spacing: -0.045em; white-space: nowrap; }
+  .problems { align-content: start; }
+  .problems li { font-family: var(--f-title); font-weight: 800; font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -0.025em; line-height: 1.25; padding: 16px 0; }
+  .terr { list-style: none; margin: 0; padding: 0; }
+  .terr > li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 0 0 28px; }
+  .terr > li + li { border-top: 1px solid var(--ink); padding-top: 24px; }
+  .terr h3 { font-size: clamp(28px, 3vw, 44px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; }
+  .t-lead { font-size: 17px; font-weight: 500; margin: 8px 0 14px; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { border: 1px solid var(--ink); padding: 5px 10px; font-size: 14px; }
+</style>

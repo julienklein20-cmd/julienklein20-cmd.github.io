@@ -12,7 +12,7 @@ const family = path.split('/').filter(Boolean)[1] ?? '';
 const own = family === 'apps' || family === 'skills';
 const ownLink = family === 'apps' ? { href: '/ai-systems/#applications', label: '/ Mes applications' } : { href: '/ai-systems/#skills', label: '/ Mes skills' };
 ---
-<Site title={title} description={description} active={own ? 'Systèmes IA' : 'Ressources'}>
+<Site title={title} description={description} active={own ? 'Systèmes IA' : 'Ressources IA'}>
   <div class="wrap crumbs">
     {own ? (
       <>

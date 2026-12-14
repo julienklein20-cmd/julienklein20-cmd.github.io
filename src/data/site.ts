@@ -1,13 +1,19 @@
 // Données de la homepage. Uniquement des informations déjà publiées sur le site
 // ou fournies par Julien. Tout ce qui manque est marqué « à fournir ».
 
-export const nav = [
-  { label: 'Growth consulting', href: '/usecases/' },
-  { label: 'Coaching', href: '/coaching/' },
+export const nav: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
+  {
+    label: 'Services', href: '/services/',
+    children: [
+      { label: 'Growth Consulting', href: '/services/consulting/' },
+      { label: 'Growth Partners', href: '/services/partners/' },
+      { label: 'Growth Mentoring', href: '/services/mentoring/' },
+    ],
+  },
+  { label: 'Portfolio', href: '/usecases/' },
   { label: 'Systèmes IA', href: '/ai-systems/' },
-  { label: 'Side project', href: '/ventures/' },
-  { label: 'Ressources', href: '/ressources/' },
-  { label: 'Articles', href: '/blog/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Ressources IA', href: '/ressources/' },
   { label: 'À propos', href: '/about/' },
 ];
 
@@ -18,7 +24,7 @@ export const portrait = {
   alt: 'Portrait de Julien Klein',
 };
 
-// Coaching : lien de l'événement Calendly (appel découverte) et textes de l'encadré.
+// Mentoring (ex-coaching) : lien de l'événement Calendly (appel découverte) et textes de l'encadré.
 // Les 3 questions se posent dans l'événement Calendly.
 export const coaching = {
   bookingUrl: 'https://calendly.com/julienklein/appel-de-decouverte-coaching',
@@ -32,7 +38,7 @@ export const contact = {
 };
 
 export const universe = [
-  { num: '01', label: 'Growth consulting', href: '/usecases/', desc: 'Mon approche, mes convictions et mes études de cas.' },
+  { num: '01', label: 'Portfolio', href: '/usecases/', desc: 'Mon approche, mes convictions et mes études de cas.' },
   { num: '02', label: 'Articles', href: '/blog/', desc: 'Articles et retours terrain.' },
   { num: '03', label: 'Ressources', href: '/ressources/', desc: 'Les outils externes que j’utilise au quotidien.' },
   { num: '04', label: 'Systèmes IA', href: '/ai-systems/', desc: 'DASH OS : les applications et les systèmes que je construis.' },

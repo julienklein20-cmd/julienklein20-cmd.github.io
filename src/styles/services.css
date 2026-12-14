@@ -1,0 +1,68 @@
+/* Grammaire commune aux pages Services (DA04 : filets, grille 12 colonnes, acide). */
+.svc-hero { padding-top: clamp(40px, 6vw, 80px); }
+.svc-hero .crumb { margin-bottom: 20px; }
+.svc-hero h1 { font-size: clamp(46px, 7vw, 112px); font-weight: 900; letter-spacing: -0.05em; line-height: 1.1; max-width: 13.5em; }
+.svc-hero .main { grid-column: 1 / span 8; }
+.svc-hero .sub { font-family: var(--f-title); font-weight: 700; font-size: clamp(20px, 1.9vw, 28px); letter-spacing: -0.02em; line-height: 1.3; margin-top: 28px; max-width: 26em; }
+.svc-hero .lead { font-size: 17px; max-width: 36em; margin-top: 18px; }
+.ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; }
+.spec { margin: 0; border-top: 2px solid var(--ink); }
+.spec div { border-bottom: 1px solid var(--ink); padding: 11px 0; display: grid; gap: 2px; }
+.spec dt { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.spec dd { margin: 0; font-family: var(--f-title); font-weight: 800; font-size: 19px; letter-spacing: -0.025em; line-height: 1.25; }
+.svc-hero .spec { grid-column: 10 / span 3; align-self: end; }
+
+.ruled, .proofs, .q3, .cells, .steps, .rows-t { list-style: none; margin: 0; padding: 0; }
+.ruled { border-top: 1px solid var(--ink); }
+.ruled li { padding: 11px 0; border-bottom: 1px solid var(--ink); font-size: 16px; }
+.ruled li::before { content: '→'; margin-right: 10px; }
+.ruled.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+
+.cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.cells.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cells.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cells > li { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 18px 20px 20px; }
+.cells h3 { font-size: 22px; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 8px; }
+.cells p { font-size: 15px; }
+
+.proofs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.proofs li { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.proofs a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px 22px 22px; transition: background var(--ease); }
+.proofs a:hover { background: var(--acid); }
+.p-figure { font-family: var(--f-title); font-weight: 900; font-size: clamp(34px, 3.4vw, 52px); letter-spacing: -0.045em; line-height: 1; margin-top: 8px; }
+.p-label { font-size: 14px; }
+.p-angle { font-size: 16px; line-height: 1.5; margin-top: 12px; flex: 1; }
+.p-more { align-self: flex-start; margin-top: 12px; }
+
+.q3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.q3 li { border-top: 1px solid var(--ink); padding-top: 14px; }
+.q3 figure { margin: 0; display: flex; flex-direction: column; height: 100%; gap: 14px; }
+.q3 blockquote { margin: 0; flex: 1; font-size: 16px; line-height: 1.55; }
+.q3 figcaption { display: grid; gap: 2px; }
+.q3 strong { font-family: var(--f-title); font-weight: 800; }
+.note { font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--gap); }
+.steps li { border-top: 2px solid var(--ink); padding: 14px 0 6px; }
+.steps h3 { font-size: 24px; margin: 8px 0; }
+.steps p { font-size: 15px; }
+
+.book { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; background: var(--acid); padding: clamp(24px, 3.4vw, 48px); }
+.book > div:first-child { max-width: 46em; }
+.book h2 { font-size: clamp(30px, 3.6vw, 56px); font-weight: 900; letter-spacing: -0.045em; line-height: 1; margin-top: 10px; }
+.book p.txt { font-size: 17px; max-width: 36em; margin-top: 16px; }
+.book .ctas { margin-top: 0; }
+.book .btn:hover { background: var(--bg); }
+.book .link:hover { border-color: var(--ink); }
+.book .alt { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 22px; font-size: 15px; }
+
+@media (max-width: 1024px) {
+  .svc-hero .main, .svc-hero .spec { grid-column: 1 / -1; }
+  .svc-hero .spec { margin-top: 40px; max-width: 34em; }
+  .cells.four, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .cells, .cells.four, .cells.two, .proofs, .q3, .steps, .ruled.two { grid-template-columns: minmax(0, 1fr); }
+  .q3 { gap: 28px; }
+  .svc-hero h1 { font-size: clamp(40px, 12vw, 56px); }
+}

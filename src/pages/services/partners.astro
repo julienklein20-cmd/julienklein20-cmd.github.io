@@ -1,0 +1,215 @@
+---
+import Site from '../../layouts/Site.astro';
+import '../../styles/services.css';
+import Proofs from '../../components/services/Proofs.astro';
+import Quotes from '../../components/services/Quotes.astro';
+import AllTestimonials from '../../components/services/AllTestimonials.astro';
+import { links, territories } from '../../data/services';
+
+const models = [
+  {
+    id: 'agences', name: 'Agences', claim: 'Une expertise senior en renfort de vos équipes.',
+    text: 'J’accompagne les agences qui souhaitent renforcer leur capacité d’intervention sur des comptes stratégiques ou développer des expertises complémentaires.',
+    scope: ['Pilotage et optimisation de comptes Paid Media', 'Creative Strategy', 'Audits et restructurations', 'Accompagnement des équipes', 'Direction Growth externalisée', 'Intégration de la data et de l’IA', 'Intervention en marque blanche lorsque c’est pertinent'],
+    gain: 'Accéder à une expertise senior sans recrutement permanent.',
+  },
+  {
+    id: 'collectifs', name: 'Collectifs', claim: 'Un profil transversal capable de piloter des missions complexes.',
+    text: 'J’interviens au sein de collectifs pour prendre en charge une stratégie Growth globale ou apporter une expertise ciblée.',
+    scope: ['Fractional Head of Growth', 'Growth Strategy', 'Coordination des différents experts', 'Gestion de projets full-funnel', 'Paid Media, Creative Strategy et Lifecycle', 'Collaboration avec des équipes pluridisciplinaires'],
+    gain: 'Disposer d’un profil autonome capable de relier stratégie et exécution.',
+  },
+  {
+    id: 'recruteurs', name: 'Recruteurs & Head Hunters', claim: 'Une réponse flexible aux besoins Growth de vos clients.',
+    text: 'J’interviens sur des missions freelance et de direction Growth externalisée, notamment lorsqu’une entreprise a besoin d’une expertise senior sans attendre un recrutement permanent. En complément d’un recrutement, pas à sa place.',
+    scope: ['Head of Growth freelance', 'Responsable Acquisition senior', 'Management de transition', 'Direction Growth à temps partagé', 'Structuration marketing avant recrutement', 'Missions de transformation Growth'],
+    gain: 'Proposer une alternative flexible aux clients dont le besoin ne correspond pas à un CDI classique.',
+  },
+];
+const scenarios = [
+  { who: 'Recruteurs', text: 'Un client cherche un Head of Growth à temps partagé.' },
+  { who: 'Agences', text: 'Une agence a besoin d’un expert Paid Media senior sur un compte stratégique.' },
+  { who: 'Agences', text: 'Une entreprise ne parvient plus à scaler ses campagnes.' },
+  { who: 'Collectifs', text: 'Un collectif doit coordonner plusieurs expertises Growth.' },
+  { who: 'Collectifs', text: 'Une équipe marketing doit être structurée ou accompagnée.' },
+  { who: 'Recruteurs', text: 'Un recrutement Head of Growth est en cours et l’entreprise a besoin d’une solution intermédiaire.' },
+  { who: 'Agences', text: 'Un client souhaite structurer sa production créative.' },
+  { who: 'Collectifs', text: 'Une organisation souhaite intégrer l’IA dans ses opérations Growth.' },
+];
+const strengths = [
+  { title: 'Autonomie', text: 'Prendre rapidement en main des problématiques complexes.' },
+  { title: 'Vision business', text: 'Comprendre les objectifs économiques au-delà des KPI marketing.' },
+  { title: 'Stratégie et exécution', text: 'Définir une approche et intervenir directement.' },
+  { title: 'Collaboration', text: 'M’intégrer dans une équipe existante et travailler avec d’autres spécialistes.' },
+  { title: 'Flexibilité', text: 'Intervenir à temps partagé, en renfort ou sur un projet défini.' },
+  { title: 'Innovation opérationnelle', text: 'Utiliser la data, l’automatisation et l’IA pour améliorer les méthodes de travail.' },
+];
+const terms = [
+  ['Statut', 'Freelance'],
+  ['Formats', 'Consulting, fractional, missions projet'],
+  ['Intervention', 'Généralement 1 à 3 jours par semaine'],
+  ['Localisation', 'Paris / Remote'],
+  ['Collaboration', 'Directe ou en marque blanche selon le contexte'],
+  ['Durée', 'Selon les besoins de la mission'],
+  ['Tarification', 'Définie selon le périmètre'],
+];
+---
+<Site
+  title="Growth Partners · Head of Growth freelance pour agences, collectifs et recruteurs · Julien Klein"
+  description="Head of Growth freelance, 12 ans d’expérience. Un partenaire senior pour les agences, les collectifs et les cabinets de recrutement : stratégie et exécution, à temps partagé, Paris ou remote."
+  active="Services"
+>
+  <section class="wrap svc-hero">
+    <p class="mono crumb"><a href="/services/">Services</a> / Growth Partners / Strategy &amp; Execution</p>
+    <div class="grid">
+      <div class="main">
+        <h1>Votre partenaire <br /><span class="hl">Growth senior.</span></h1>
+        <p class="sub">Une expertise stratégique et opérationnelle pour renforcer vos équipes, enrichir vos offres et accompagner vos clients.</p>
+        <p class="lead">Head of Growth freelance avec 12 ans d’expérience, j’interviens auprès d’<a class="u-link" href="#agences">agences</a>, de <a class="u-link" href="#collectifs">collectifs</a> et de <a class="u-link" href="#recruteurs">cabinets de recrutement</a> sur des missions Growth complexes, récurrentes ou ponctuelles.</p>
+        <div class="ctas">
+          <a class="btn" href={links.partners} data-track="cta-primary" data-offer="partners">Échangeons sur une collaboration <span class="arrow">↗</span></a>
+          <a class="link" href="/usecases/" data-track="portfolio">Consulter mes réalisations <span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Expérience</dt><dd>12 ans en growth &amp; acquisition</dd></div>
+        <div><dt>Budgets médias pilotés</dt><dd>Jusqu’à 200 à 250K€ par mois</dd></div>
+        <div><dt>Format</dt><dd>À temps partagé ou en renfort</dd></div>
+        <div><dt>Localisation</dt><dd>Paris / Remote</dd></div>
+        <div><dt>Disponibilité</dt><dd><span class="hl">Ouvert à de nouvelles collaborations</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="m-title">
+    <div class="grid">
+      <h2 id="m-title" class="b-title"><span class="num">01 /</span>Trois façons de collaborer.</h2>
+      <ul class="models b-body">
+        {models.map((m) => (
+          <li id={m.id}>
+            <p class="mono muted">{m.name}</p>
+            <h3>{m.claim}</h3>
+            <p class="m-text">{m.text}</p>
+            <ul class="ruled two">{m.scope.map((s) => <li>{s}</li>)}</ul>
+            <p class="gain"><span class="mono">Pour vous /</span> <span class="hl">{m.gain}</span></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="s-title">
+    <div class="grid">
+      <div class="b-title">
+        <h2 id="s-title"><span class="num">02 /</span>Quand penser à moi ?</h2>
+        <p class="note">Huit situations où mon profil devient utile à vos clients ou à vos équipes.</p>
+      </div>
+      <ol class="scenarios b-body">
+        {scenarios.map((s, i) => (
+          <li>
+            <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
+            <p>{s.text}</p>
+            <span class="tag">{s.who}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="e-title">
+    <div class="grid">
+      <h2 id="e-title" class="b-title"><span class="num">03 /</span>Mon périmètre d’expertise</h2>
+      <div class="b-body">
+        <ul class="cells two">
+          {territories.map((t) => (<li><h3>{t.title}</h3><p>{t.short}</p></li>))}
+        </ul>
+        <p class="note"><a class="link" href="/services/consulting/">Le détail des leviers, sur la page Growth Consulting <span class="arrow">↗</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="c-title">
+    <div class="grid">
+      <h2 id="c-title" class="b-title"><span class="num">04 /</span>Senior dans l’expertise. Simple dans la collaboration.</h2>
+      <ul class="cells b-body">
+        {strengths.map((s) => (<li><h3>{s.title}</h3><p>{s.text}</p></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="p-title">
+    <div class="grid">
+      <h2 id="p-title" class="b-title"><span class="num">05 /</span>Ce que j’ai déjà pris en charge</h2>
+      <div class="b-body">
+        <Proofs picks={[
+          ['franklin', 'Scaling paid media : un compte existant repris, la mesure fiabilisée, puis le budget monté par paliers.'],
+          ['masteur', 'Rentabilité et full-funnel : publicité, landing pages, quiz, SEO et qualification travaillés comme un seul parcours.'],
+          ['chance', 'Data et systèmes Growth : les ventes du CRM renvoyées à Meta pour optimiser sur les vrais acheteurs.'],
+          ['les-sherpas', 'Fondations : stack data reconstruite avant de toucher au funnel et aux budgets.'],
+        ]} />
+        <p class="note"><a class="link" href="/usecases/">Toutes les études de cas <span class="arrow">↗</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="r-title">
+    <div class="grid">
+      <h2 id="r-title" class="b-title"><span class="num">06 /</span>Ce qu’on dit du travail avec moi</h2>
+      <div class="b-body">
+        <Quotes names={['Juliette', 'Johanne Bidet', 'Sebastien']} />
+        <p class="note">Extraits de recommandations publiées sur Malt.</p>
+        <AllTestimonials />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="t-title2">
+    <div class="grid">
+      <h2 id="t-title2" class="b-title"><span class="num">07 /</span>Modalités de collaboration</h2>
+      <dl class="spec sheet b-body">
+        {terms.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="book">
+      <div>
+        <p class="mono">Agences, collectifs, recruteurs /</p>
+        <h2>Construisons notre prochaine collaboration.</h2>
+        <p class="txt">Vous recherchez un profil Growth senior pour accompagner vos clients, renforcer vos équipes ou répondre à un nouveau besoin ? Échangeons pour identifier les complémentarités possibles.</p>
+        <p class="alt">
+          <a class="link" href="/usecases/" data-track="portfolio">Portfolio <span class="arrow">↗</span></a>
+          <a class="link" href={links.linkedin} target="_blank" rel="noopener" data-track="linkedin">Mon profil LinkedIn <span class="arrow">↗</span></a>
+        </p>
+      </div>
+      <div class="ctas">
+        <a class="btn" href={links.partners} data-track="cta-primary" data-offer="partners">Planifier un échange de 20 minutes <span class="arrow">↗</span></a>
+        <a class="link" href={links.email} data-track="email">Me contacter par email <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .u-link { border-bottom: 2px solid var(--acid); }
+  .u-link:hover { background: var(--acid); }
+  .models { list-style: none; margin: 0; padding: 0; }
+  .models > li { scroll-margin-top: 24px; padding-bottom: clamp(36px, 4vw, 56px); }
+  .models > li + li { border-top: 2px solid var(--ink); padding-top: 24px; }
+  .models > li:last-child { padding-bottom: 0; }
+  .models h3 { font-size: clamp(28px, 3vw, 46px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.04; margin: 10px 0 16px; max-width: 16em; }
+  .m-text { font-size: 17px; max-width: 36em; margin-bottom: 20px; }
+  .gain { margin-top: 18px; font-family: var(--f-title); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; line-height: 1.45; }
+  .gain .mono { display: block; margin-bottom: 4px; }
+  .scenarios { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .scenarios li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 8px 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--ink); transition: background var(--ease); }
+  .scenarios li:hover { background: var(--acid); }
+  .scenarios p { font-family: var(--f-title); font-weight: 800; font-size: clamp(19px, 1.9vw, 28px); letter-spacing: -0.03em; line-height: 1.2; }
+  .sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-content: start; }
+  @media (max-width: 640px) {
+    .scenarios li { grid-template-columns: 32px minmax(0, 1fr); }
+    .scenarios .tag { grid-column: 2; justify-self: start; }
+    .sheet { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

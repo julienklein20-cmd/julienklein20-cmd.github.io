@@ -12,10 +12,22 @@ const { active } = Astro.props;
     <nav id="nav" aria-label="Navigation principale">
       <ul>
         {nav.map((item) => (
-          <li>
-            <a href={item.href} class:list={[{ on: active === item.label }]} aria-current={active === item.label ? 'page' : undefined}>
+          <li class:list={[{ has: item.children }]}>
+            <a href={item.href} class:list={[{ on: active === item.label }]} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>
               {item.label}
             </a>
+            {item.children && (
+              <>
+                <button class="sub-toggle" aria-expanded="false" aria-controls="sub-services" aria-label={`Ouvrir le sous-menu ${item.label}`}>
+                  <span aria-hidden="true">▾</span>
+                </button>
+                <ul class="sub" id="sub-services">
+                  {item.children.map((c) => (
+                    <li><a href={c.href} aria-current={Astro.url.pathname === c.href ? 'page' : undefined}>{c.label}</a></li>
+                  ))}
+                </ul>
+              </>
+            )}
           </li>
         ))}
       </ul>
@@ -33,6 +45,22 @@ const { active } = Astro.props;
   ul { display: flex; gap: clamp(10px, 1.8vw, 30px); list-style: none; margin: 0; padding: 0; }
   nav a { font-size: 15px; font-weight: 500; padding: 4px 6px; white-space: nowrap; transition: background var(--ease); }
   nav a:hover, nav a.on { background: var(--acid); }
+  .has { position: relative; }
+  .sub-toggle { background: none; border: 0; padding: 4px 6px; cursor: pointer; font-size: 12px; color: var(--ink); }
+  .sub-toggle:hover, .sub-toggle[aria-expanded='true'] { background: var(--acid); }
+  .sub { display: none; }
+  @media (min-width: 1161px) {
+    /* zone tampon transparente : le menu reste ouvert entre l'entrée et la liste */
+    .has::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }
+    .sub {
+      position: absolute; top: calc(100% + 12px); left: 0; z-index: 20; min-width: 250px; margin: 0; padding: 0;
+      flex-direction: column; gap: 0; background: var(--bg); border: 2px solid var(--ink);
+    }
+    .sub li + li { border-top: 1px solid var(--ink); }
+    .sub a { display: block; padding: 11px 16px; }
+    .has:hover .sub, .has:focus-within .sub, .has.open .sub { display: flex; }
+    .has.shut .sub { display: none; }
+  }
   .toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
   .toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; }
 
@@ -42,6 +70,10 @@ const { active } = Astro.props;
     nav { display: none; width: 100%; }
     nav.open { display: block; }
     ul { flex-direction: column; gap: 0; padding-top: 12px; }
+    .has { display: grid; grid-template-columns: 1fr auto; }
+    .sub-toggle { display: none; }
+    .sub { grid-column: 1 / -1; display: flex; padding: 0 0 8px 20px; }
+    .sub a { font-size: 19px; }
     nav a { display: block; white-space: normal; font-family: var(--f-title); font-weight: 800; font-size: 26px; letter-spacing: -0.03em; padding: 8px 0; border-top: 1px solid var(--grey); }
   }
 </style>
@@ -53,4 +85,19 @@ const { active } = Astro.props;
     const open = nav?.classList.toggle('open');
     btn.setAttribute('aria-expanded', String(!!open));
   });
+
+  // Sous-menu Services : survol et focus en CSS, bouton pour le tactile, Échap pour fermer.
+  const item = document.querySelector<HTMLElement>('.has');
+  const sub = item?.querySelector<HTMLButtonElement>('.sub-toggle');
+  const set = (open: boolean) => {
+    item?.classList.toggle('open', open);
+    item?.classList.toggle('shut', !open);
+    sub?.setAttribute('aria-expanded', String(open));
+  };
+  const rearm = () => { item?.classList.remove('open', 'shut'); sub?.setAttribute('aria-expanded', 'false'); };
+  sub?.addEventListener('click', () => set(!item?.classList.contains('open')));
+  item?.addEventListener('keydown', (e) => { if (e.key === 'Escape') { sub?.focus(); set(false); } });
+  item?.addEventListener('mouseleave', rearm);
+  item?.addEventListener('focusout', (e) => { if (!item.contains(e.relatedTarget as Node)) rearm(); });
+  document.addEventListener('click', (e) => { if (!item?.contains(e.target as Node)) rearm(); });
 </script>

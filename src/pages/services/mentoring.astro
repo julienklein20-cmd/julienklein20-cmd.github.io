@@ -1,0 +1,160 @@
+---
+import Site from '../../layouts/Site.astro';
+import '../../styles/services.css';
+import Quotes from '../../components/services/Quotes.astro';
+import AllTestimonials from '../../components/services/AllTestimonials.astro';
+import { mentoring } from '../../data/services';
+
+const problems = [
+  'Vous manquez de recul sur votre stratégie.',
+  'Vous devez prendre des décisions complexes.',
+  'Vous ne savez pas quelles actions prioriser.',
+  'Vous souhaitez progresser sur un domaine Growth.',
+  'Vous avez besoin de challenger vos résultats.',
+  'Vous souhaitez développer votre autonomie.',
+  'Vous êtes seul à gérer le marketing de votre entreprise.',
+];
+const subjects = ['Growth Strategy', 'Acquisition', 'Paid Media', 'Creative Strategy', 'Funnel et conversion', 'CRM et Lifecycle', 'Data et tracking', 'Intelligence artificielle', 'Priorisation', 'Organisation des opérations Growth'];
+const steps = [
+  { title: 'Premier échange', text: 'On comprend votre contexte. Trente minutes, offertes.' },
+  { title: 'Objectifs', text: 'On identifie les problématiques et ce que vous voulez atteindre.' },
+  { title: 'Sessions', text: 'Des rendez-vous réguliers, centrés sur les besoins du moment.' },
+  { title: 'Priorités', text: 'Vous repartez avec les prochaines actions dans l’ordre.' },
+];
+const compare = [
+  { title: 'Growth Mentoring', note: 'Vous décidez et vous exécutez.', items: ['Conseil', 'Challenge', 'Transmission', 'Prise de recul', 'Développement de l’autonomie'], href: '' },
+  { title: 'Growth Consulting', note: 'Je prends en charge un périmètre.', items: ['Pilotage', 'Gestion de projets', 'Exécution opérationnelle', 'Mise en œuvre des recommandations', 'Responsabilité sur un périmètre Growth'], href: '/services/consulting/' },
+];
+---
+<Site
+  title="Growth Mentoring · Un regard senior sur vos décisions Growth · Julien Klein"
+  description="Un accompagnement individuel et régulier pour challenger votre stratégie Growth, prioriser et monter en compétences. Premier échange de 30 minutes offert."
+  active="Services"
+>
+  <section class="wrap svc-hero">
+    <p class="mono crumb"><a href="/services/">Services</a> / Growth Mentoring / Expert Guidance</p>
+    <div class="grid">
+      <div class="main">
+        <h1>Un regard senior <br />sur vos <span class="hl">décisions Growth.</span></h1>
+        <p class="sub">Prenez du recul, challengez votre stratégie et développez vos compétences avec un accompagnement régulier.</p>
+        <p class="lead">Bénéficiez de 12 ans d’expérience Growth pour mieux comprendre vos performances, identifier vos priorités et prendre des décisions plus éclairées.</p>
+        <div class="ctas">
+          <a class="btn" href="#offre">Découvrir l’accompagnement <span class="arrow">↘</span></a>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Pour qui</dt><dd>Growth Managers, responsables acquisition et marketing, fondateurs, entrepreneurs</dd></div>
+        <div><dt>Format</dt><dd>Individuel, en visio, chaque mois</dd></div>
+        <div><dt>Premier échange</dt><dd>30 minutes offertes</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="pb-title">
+    <div class="grid">
+      <h2 id="pb-title" class="b-title"><span class="num">01 /</span>Vous n’avez pas toujours besoin d’un consultant. Parfois, d’un regard extérieur.</h2>
+      <ul class="ruled problems b-body">{problems.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="sub-title">
+    <div class="grid">
+      <div class="b-title">
+        <h2 id="sub-title"><span class="num">02 /</span>Les sujets qu’on peut aborder</h2>
+        <p class="note">Selon vos besoins du moment. Ce n’est pas un programme figé.</p>
+      </div>
+      <ul class="chips b-body">{subjects.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="wrap block" id="offre" aria-labelledby="o-title">
+    <div class="grid">
+      <h2 id="o-title" class="b-title"><span class="num">03 /</span>L’offre mensuelle</h2>
+      <div class="b-body">
+        <div class="offer">
+          <div>
+            <p class="mono">{mentoring.name}</p>
+            <p class="price">{mentoring.price}</p>
+            <p class="mono">{mentoring.period}</p>
+            <a class="btn" href={mentoring.bookingUrl} target="_blank" rel="noopener" data-track="calendly" data-offer="mentoring">Échanger sur le mentoring <span class="arrow">↗</span></a>
+          </div>
+          <ul class="ruled">{mentoring.items.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <p class="note">{mentoring.oneOff}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="h-title">
+    <div class="grid">
+      <h2 id="h-title" class="b-title"><span class="num">04 /</span>Comment ça se passe</h2>
+      <ol class="steps b-body">
+        {steps.map((s, i) => (<li><span class="mono muted">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.text}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="vs-title">
+    <div class="grid">
+      <h2 id="vs-title" class="b-title"><span class="num">05 /</span>Mentoring ou Consulting ?</h2>
+      <ul class="cells two b-body">
+        {compare.map((c) => (
+          <li>
+            <h3>{c.title}</h3>
+            <p class="vs-note"><span class:list={[{ hl: !c.href }]}>{c.note}</span></p>
+            <ul class="ruled">{c.items.map((x) => <li>{x}</li>)}</ul>
+            {c.href && <p class="note"><a class="link" href={c.href}>Voir Growth Consulting <span class="arrow">↗</span></a></p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="why-title">
+    <div class="grid">
+      <h2 id="why-title" class="b-title"><span class="num">06 /</span>Pourquoi j’aime transmettre</h2>
+      <div class="b-body why">
+        <p>Depuis plus de 12 ans, je travaille sur des problématiques de croissance, d’acquisition et de développement d’entreprise. Au fil de mes missions, j’ai découvert que je prenais autant de plaisir à transmettre mes connaissances qu’à les mettre en pratique.</p>
+        <p class="why-end">Mon ambition n’est pas de devenir indispensable à votre entreprise, mais de vous permettre de gagner en autonomie, en compétences et en confiance dans vos décisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="r-title">
+    <div class="grid">
+      <h2 id="r-title" class="b-title"><span class="num">07 /</span>Ils en parlent</h2>
+      <div class="b-body">
+        <Quotes names={['Juliette', 'Marie (M 79)', 'Johanne Bidet']} />
+        <AllTestimonials />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="book">
+      <div>
+        <p class="mono">Premier échange de 30 minutes offert /</p>
+        <h2>Et si vous n’étiez plus seul face à vos décisions Growth ?</h2>
+        <p class="txt">Échangeons sur vos problématiques, vos objectifs et la manière dont un accompagnement régulier pourrait vous aider à progresser.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn" href={mentoring.bookingUrl} target="_blank" rel="noopener" data-track="calendly" data-offer="mentoring">Réserver un premier échange <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .problems li { font-family: var(--f-title); font-weight: 800; font-size: clamp(19px, 1.9vw, 28px); letter-spacing: -0.03em; line-height: 1.2; padding: 15px 0; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; align-content: start; }
+  .chips li { border: 1px solid var(--ink); padding: 8px 14px; font-size: 16px; }
+  .offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); background: var(--acid); border: 2px solid var(--ink); padding: clamp(22px, 3vw, 40px); }
+  .price { font-family: var(--f-title); font-weight: 900; font-size: clamp(48px, 5vw, 80px); letter-spacing: -0.055em; line-height: 1; margin: 16px 0 4px; white-space: nowrap; }
+  .offer .btn { margin-top: 28px; }
+  .offer .btn:hover { background: var(--bg); }
+  .vs-note { margin-bottom: 16px; font-weight: 500; }
+  .why p { font-size: 17px; max-width: 36em; margin-bottom: 0.9em; }
+  .why .why-end { font-family: var(--f-title); font-weight: 800; font-size: clamp(20px, 1.9vw, 26px); letter-spacing: -0.025em; line-height: 1.3; border-top: 1px solid var(--ink); padding-top: 18px; margin-top: 24px; }
+  :global(.all-t) { margin-top: clamp(32px, 4vw, 48px); }
+  @media (max-width: 760px) { .offer { grid-template-columns: minmax(0, 1fr); } }
+</style>

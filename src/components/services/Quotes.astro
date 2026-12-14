@@ -1,0 +1,15 @@
+---
+import { quotes } from '../../data/services';
+interface Props { names: string[] }
+const items = quotes(Astro.props.names);
+---
+<ul class="q3">
+  {items.map((t) => (
+    <li>
+      <figure>
+        <blockquote><p>«&nbsp;{t.excerpt}&nbsp;»</p></blockquote>
+        <figcaption><strong>{t.name}</strong> <span class="mono muted">{t.context} · {t.source}</span></figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>

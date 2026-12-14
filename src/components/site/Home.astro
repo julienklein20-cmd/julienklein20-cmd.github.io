@@ -118,7 +118,7 @@ const quotes = [
     <ul class="formats">
       {offers.map((o, i) => (
         <li class:list={['format', { alt: i === 1 }]}>
-          <a href={o.href} data-track="offer" data-offer={o.id}>
+          <a href={o.href} data-offer={o.id}>
             <p class="mono">{o.audience}</p>
             <p class="f-title">{o.name}</p>
             <p class="f-text">{o.promise}</p>

@@ -1,10 +1,14 @@
 ---
 import { testimonials } from '../../data/testimonials';
+// `exclude` : recommandations déjà citées en entier plus haut dans la page.
+interface Props { exclude?: string[] }
+const { exclude = [] } = Astro.props;
+const list = testimonials.filter((t) => !exclude.includes(t.name));
 ---
       <details class="all-t" id="t-title">
-          <summary><span class="t-open">Lire les {testimonials.length} recommandations</span><span class="t-close">Masquer les recommandations</span></summary>
+          <summary><span class="t-open">Lire les {list.length} {exclude.length ? 'autres recommandations' : 'recommandations'}</span><span class="t-close">Masquer les recommandations</span></summary>
       <ul class="t-list">
-        {testimonials.map((t) => (
+        {list.map((t) => (
           <li class="t-item">
             <p class="t-who">
               <strong>{t.name}</strong>

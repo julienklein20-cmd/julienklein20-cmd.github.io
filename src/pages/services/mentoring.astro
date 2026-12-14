@@ -30,8 +30,9 @@ const compare = [
   title="Growth Mentoring · Un regard senior sur vos décisions Growth · Julien Klein"
   description="Un accompagnement individuel et régulier pour challenger votre stratégie Growth, prioriser et monter en compétences. Premier échange de 30 minutes offert."
   active="Services"
+  service="mentoring"
 >
-  <section class="wrap svc-hero">
+  <section class="wrap svc-hero compact" data-loc="hero">
     <p class="mono crumb"><a href="/services/">Services</a> / Growth Mentoring / Expert Guidance</p>
     <div class="grid">
       <div class="main">
@@ -67,7 +68,7 @@ const compare = [
     </div>
   </section>
 
-  <section class="wrap block" id="offre" aria-labelledby="o-title">
+  <section class="wrap block" id="offre" aria-labelledby="o-title" data-loc="offre">
     <div class="grid">
       <h2 id="o-title" class="b-title"><span class="num">03 /</span>L’offre mensuelle</h2>
       <div class="b-body">
@@ -76,9 +77,19 @@ const compare = [
             <p class="mono">{mentoring.name}</p>
             <p class="price">{mentoring.price}</p>
             <p class="mono">{mentoring.period}</p>
-            <a class="btn" href={mentoring.bookingUrl} target="_blank" rel="noopener" data-track="calendly" data-offer="mentoring">Échanger sur le mentoring <span class="arrow">↗</span></a>
+            <a class="btn" href={mentoring.bookingUrl} target="_blank" rel="noopener" data-offer="mentoring">Réserver un échange de 30 minutes <span class="arrow">↗</span></a>
           </div>
           <ul class="ruled">{mentoring.items.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="frame">
+          <div>
+            <h3>Entre les sessions</h3>
+            <p>{mentoring.async}</p>
+          </div>
+          <div>
+            <h3>Ce que le mentoring n’inclut pas</h3>
+            <ul>{mentoring.excluded.map((x) => <li>{x}</li>)}</ul>
+          </div>
         </div>
         <p class="note">{mentoring.oneOff}</p>
       </div>
@@ -130,15 +141,15 @@ const compare = [
     </div>
   </section>
 
-  <section class="wrap section">
+  <section class="wrap section" data-loc="cta-final">
     <div class="book">
       <div>
         <p class="mono">Premier échange de 30 minutes offert /</p>
-        <h2>Et si vous n’étiez plus seul face à vos décisions Growth ?</h2>
+        <h2>Et si vous n’étiez plus seul face à vos décisions Growth&nbsp;?</h2>
         <p class="txt">Échangeons sur vos problématiques, vos objectifs et la manière dont un accompagnement régulier pourrait vous aider à progresser.</p>
       </div>
       <div class="ctas">
-        <a class="btn" href={mentoring.bookingUrl} target="_blank" rel="noopener" data-track="calendly" data-offer="mentoring">Réserver un premier échange <span class="arrow">↗</span></a>
+        <a class="btn" href={mentoring.bookingUrl} target="_blank" rel="noopener" data-offer="mentoring">Réserver un premier échange <span class="arrow">↗</span></a>
       </div>
     </div>
   </section>
@@ -152,9 +163,14 @@ const compare = [
   .price { font-family: var(--f-title); font-weight: 900; font-size: clamp(48px, 5vw, 80px); letter-spacing: -0.055em; line-height: 1; margin: 16px 0 4px; white-space: nowrap; }
   .offer .btn { margin-top: 28px; }
   .offer .btn:hover { background: var(--bg); }
+  .frame { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); margin-top: 24px; }
+  .frame > div { border-top: 1px solid var(--ink); padding-top: 14px; }
+  .frame h3 { font-size: 20px; margin-bottom: 8px; }
+  .frame p, .frame li { font-size: 15px; }
+  .frame ul { margin: 0; padding-left: 18px; }
   .vs-note { margin-bottom: 16px; font-weight: 500; }
   .why p { font-size: 17px; max-width: 36em; margin-bottom: 0.9em; }
   .why .why-end { font-family: var(--f-title); font-weight: 800; font-size: clamp(20px, 1.9vw, 26px); letter-spacing: -0.025em; line-height: 1.3; border-top: 1px solid var(--ink); padding-top: 18px; margin-top: 24px; }
   :global(.all-t) { margin-top: clamp(32px, 4vw, 48px); }
-  @media (max-width: 760px) { .offer { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .frame, .offer { grid-template-columns: minmax(0, 1fr); } }
 </style>

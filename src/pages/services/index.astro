@@ -1,7 +1,8 @@
 ---
 import Site from '../../layouts/Site.astro';
 import '../../styles/services.css';
-import { offers, links } from '../../data/services';
+import Cta from '../../components/services/Cta.astro';
+import { offers } from '../../data/services';
 
 const base = [
   { title: '12 ans', text: 'd’expérience en growth et acquisition.' },
@@ -14,6 +15,7 @@ const base = [
   title="Services · Growth Consulting, Partners et Mentoring · Julien Klein"
   description="Trois façons de travailler avec Julien Klein, Head of Growth freelance : consulting pour les entreprises, partenariat pour les agences et recruteurs, mentoring individuel."
   active="Services"
+  service="services"
 >
   <section class="wrap svc-hero">
     <p class="mono crumb">Services / Growth</p>
@@ -40,7 +42,7 @@ const base = [
           </div>
           <div class="o-side">
             <ul class="ruled">{o.situations.map((s) => <li>{s}</li>)}</ul>
-            <a class="btn" href={o.href} data-track="offer" data-offer={o.id}>Découvrir {o.name} <span class="arrow">↗</span></a>
+            <a class="btn" href={o.href} data-offer={o.id}>Découvrir {o.name} <span class="arrow">↗</span></a>
           </div>
         </li>
       ))}
@@ -52,7 +54,7 @@ const base = [
       <h2 id="base-title" class="b-title"><span class="num">04 /</span>Ce qui relie les trois</h2>
       <div class="b-body">
         <ul class="cells four">{base.map((b) => (<li><h3>{b.title}</h3><p>{b.text}</p></li>))}</ul>
-        <p class="note">Références : Franklin, Les Sherpas, Chance, Karnidog, Masteur. <a class="link" href="/usecases/" data-track="portfolio">Voir les résultats dans le portfolio <span class="arrow">↗</span></a></p>
+        <p class="note">Références : Franklin, Les Sherpas, Chance, Karnidog, Masteur. <a class="link" href="/usecases/">Voir les résultats dans le portfolio <span class="arrow">↗</span></a></p>
       </div>
     </div>
   </section>
@@ -65,7 +67,7 @@ const base = [
         <p class="txt">Échangeons sur votre contexte, vos objectifs et vos problématiques afin d’identifier le format le plus adapté.</p>
       </div>
       <div class="ctas">
-        <a class="btn" href={links.services} data-track="cta-primary" data-offer="services">Échanger ensemble <span class="arrow">↗</span></a>
+        <Cta offer="services" label="Échanger ensemble" />
       </div>
     </div>
   </section>

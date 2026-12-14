@@ -66,3 +66,16 @@
   .q3 { gap: 28px; }
   .svc-hero h1 { font-size: clamp(40px, 12vw, 56px); }
 }
+
+/* Heros des trois pages d'offre : plus bas, pour montrer la proposition et le bouton plus tôt. */
+.svc-hero.compact { padding-top: clamp(24px, 3vw, 40px); }
+.svc-hero.compact .crumb { margin-bottom: 14px; }
+.svc-hero.compact h1 { font-size: clamp(40px, 5.3vw, 80px); max-width: none; }
+.svc-hero.compact .sub { margin-top: 16px; font-size: clamp(19px, 1.7vw, 24px); }
+.svc-hero.compact .lead { margin-top: 10px; }
+.svc-hero.compact .ctas { margin-top: 22px; }
+.svc-hero.compact .spec { align-self: start; }
+.svc-hero.compact .spec div { padding: 8px 0; }
+.svc-hero.compact .spec dd { font-size: 17px; }
+@media (max-width: 1024px) { .svc-hero.compact .spec { margin-top: 32px; } }
+@media (max-width: 640px) { .svc-hero.compact h1 { font-size: clamp(34px, 10.4vw, 48px); } }

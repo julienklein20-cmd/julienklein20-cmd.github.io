@@ -2,16 +2,19 @@
 import '../styles/site.css';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
+import { analytics } from '../data/analytics';
 
 interface Props {
   title?: string;
   description?: string;
   active?: string;
+  service?: 'services' | 'consulting' | 'partners' | 'mentoring';
 }
 const {
   title = "Julien Klein · Consultant growth et entrepreneur",
   description = "Julien Klein, Head of Growth freelance. J'aide les entreprises à accélérer leur croissance, je conçois des systèmes IA et je construis mes propres projets.",
   active,
+  service,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -37,13 +40,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
     />
+    {analytics.websiteId && (
+      <script is:inline defer src={analytics.scriptUrl} data-website-id={analytics.websiteId} data-domains={analytics.domain} data-auto-pageview="false"></script>
+    )}
   </head>
-  <body>
+  <body data-service={service}>
     <a class="skip" href="#main">Aller au contenu</a>
     <Header active={active} />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/track';
+    </script>
   </body>
 </html>

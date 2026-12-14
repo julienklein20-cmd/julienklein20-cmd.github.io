@@ -1,0 +1,47 @@
+---
+// Décrit les traitements réellement en place. À mettre à jour AVANT d'activer la mesure d'audience
+// (src/data/analytics.ts) ou d'ajouter un outil tiers, un formulaire ou un lien de réservation.
+import Site from '../layouts/Site.astro';
+import { contact } from '../data/site';
+---
+<Site title="Confidentialité · Julien Klein" description="Les données traitées lorsque vous consultez ce site ou me contactez.">
+  <section class="wrap legal">
+    <p class="mono">Confidentialité /</p>
+    <h1>Vos données sur ce site.</h1>
+    <p class="intro">Ce site est celui de Julien Klein, consultant freelance, responsable des traitements décrits ici. Pour toute question : <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+
+    <h2>Pendant votre visite</h2>
+    <p>Ce site ne dépose pas de cookie, ne contient pas de formulaire et n’utilise pas de traceur publicitaire. Aucun outil de mesure d’audience n’est actif à ce jour.</p>
+    <p>Si vous arrivez par un lien de campagne, les paramètres présents dans son adresse (utm_source, utm_medium, utm_campaign, utm_content) sont conservés dans la mémoire de session de votre navigateur. Ils indiquent l’origine du lien, pas votre identité, et sont effacés à la fermeture de l’onglet. Ils sont ajoutés au lien de réservation si vous l’ouvrez.</p>
+
+    <h2>Services tiers</h2>
+    <ul>
+      <li><strong>Hébergement (GitHub Pages).</strong> GitHub reçoit l’adresse IP des visiteurs et la journalise à des fins de sécurité. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Politique de GitHub</a>.</li>
+      <li><strong>Polices de caractères (Google Fonts).</strong> Votre navigateur les télécharge depuis les serveurs de Google, qui reçoivent à cette occasion votre adresse IP. <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">Politique de Google</a>.</li>
+    </ul>
+
+    <h2>Quand vous me contactez</h2>
+    <ul>
+      <li><strong>Par email.</strong> J’utilise votre adresse et le contenu de votre message pour vous répondre et, le cas échéant, préparer une collaboration. Ma messagerie est Gmail (Google).</li>
+      <li><strong>Par une réservation.</strong> La prise de rendez-vous se fait sur Calendly, qui recueille les informations que vous y saisissez. <a href="https://calendly.com/legal/privacy-notice" target="_blank" rel="noopener">Politique de Calendly</a>.</li>
+      <li><strong>Newsletter Vigo en Ville.</strong> L’inscription se demande par email. La newsletter est publiée sur Substack, soumise à sa propre politique.</li>
+    </ul>
+    <p>Ces traitements répondent à votre demande ou à mon intérêt légitime à y donner suite. Ces prestataires peuvent traiter des données hors de l’Union européenne.</p>
+
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, limiter leur traitement ou vous y opposer, en écrivant à <a href={`mailto:${contact.email}`}>{contact.email}</a>. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a>.</p>
+    <p class="mono muted">Mise à jour : 14 décembre 2026</p>
+  </section>
+</Site>
+
+<style>
+  .legal { padding-top: clamp(32px, 5vw, 64px); max-width: none; }
+  .legal > * { max-width: 68ch; }
+  h1 { font-family: var(--f-title); font-weight: 900; font-size: clamp(34px, 5vw, 64px); letter-spacing: -0.045em; line-height: 1.02; margin: 14px 0 24px; }
+  h2 { font-family: var(--f-title); font-size: 22px; border-top: 1px solid var(--ink); padding-top: 18px; margin: 36px 0 12px; }
+  p, ul { margin: 0 0 12px; line-height: 1.6; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 10px; }
+  p a, li a { text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { background: var(--acid); }
+</style>

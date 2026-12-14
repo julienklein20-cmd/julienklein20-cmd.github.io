@@ -1,0 +1,45 @@
+---
+import { proofs } from '../../data/services';
+interface Props { title: string; picks: Parameters<typeof proofs>[0] }
+const items = proofs(Astro.props.picks);
+---
+<section class="wrap strip" id="resultats" aria-labelledby="proof-title" data-loc="preuves">
+  <div class="head">
+    <h2 id="proof-title" class="mono">{Astro.props.title}</h2>
+    <a class="link" href="/usecases/">Tout le portfolio <span class="arrow">↗</span></a>
+  </div>
+  <ul>
+    {items.map((m) => (
+      <li>
+        <a href={m.href}>
+          <span class="logo"><img src={m.logo} alt={m.client} /></span>
+          <span class="mono">{m.angle}</span>
+          <span class="figure">{m.result}</span>
+          <span class="label">{m.resultLabel}</span>
+          <span class="mono muted">{m.secondary}</span>
+          <span class="link more">Étude de cas <span class="arrow">↗</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .strip { margin-top: clamp(32px, 4vw, 52px); scroll-margin-top: 16px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 14px; margin-bottom: 14px; }
+  .head h2 { font-family: var(--f-mono); letter-spacing: 0.06em; line-height: 1.4; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+  li { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  li a { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; height: 100%; padding: 14px 16px 16px; transition: background var(--ease); }
+  li a:hover { background: var(--acid); }
+  .logo { display: flex; align-items: center; height: 30px; margin-bottom: 6px; }
+  .logo img { height: 30px; width: auto; max-width: 120px; object-fit: contain; object-position: left center; mix-blend-mode: multiply; }
+  .figure { font-family: var(--f-title); font-weight: 900; font-size: clamp(26px, 2.7vw, 42px); letter-spacing: -0.045em; line-height: 1; }
+  .label { font-size: 14px; line-height: 1.4; }
+  .more { margin-top: auto; padding-top: 6px; font-size: 14px; }
+  @media (max-width: 900px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    li a { padding: 12px; }
+    .figure { font-size: clamp(19px, 5.6vw, 24px); white-space: nowrap; }
+  }
+</style>

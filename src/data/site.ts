@@ -12,6 +12,7 @@ export const nav: { label: string; href: string; children?: { label: string; hre
   },
   { label: 'Portfolio', href: '/usecases/' },
   { label: 'Systèmes IA', href: '/ai-systems/' },
+  { label: 'Side Projects', href: '/ventures/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'Ressources IA', href: '/ressources/' },
   { label: 'À propos', href: '/about/' },
@@ -24,10 +25,17 @@ export const portrait = {
   alt: 'Portrait de Julien Klein',
 };
 
+// Liens de réservation. Renseigner `collaboration` avec le Calendly « 20 minutes » :
+// tous les boutons Consulting, Partners, Services et Contact basculent alors de l'email vers la réservation.
+export const booking = {
+  collaboration: '',
+  mentoring: 'https://calendly.com/julienklein/appel-de-decouverte-coaching',
+};
+
 // Mentoring (ex-coaching) : lien de l'événement Calendly (appel découverte) et textes de l'encadré.
 // Les 3 questions se posent dans l'événement Calendly.
 export const coaching = {
-  bookingUrl: 'https://calendly.com/julienklein/appel-de-decouverte-coaching',
+  bookingUrl: booking.mentoring,
   discovery: '30 min offertes, en visio individuelle.',
   after: "On choisit ensemble le format : une session ponctuelle ou un accompagnement régulier, avec sa durée et son tarif. Tu décides ensuite, sans engagement.",
 };

@@ -1,0 +1,6 @@
+---
+import { collaboration } from '../../data/services';
+interface Props { offer: Parameters<typeof collaboration>[0]; label: string }
+const c = collaboration(Astro.props.offer, Astro.props.label);
+---
+<a class="btn" href={c.href} data-offer={Astro.props.offer} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>{c.label} <span class="arrow">↗</span></a>

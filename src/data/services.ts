@@ -1,6 +1,6 @@
 // Offres commerciales et contenus communs aux pages /services/.
 // Aucun chiffre ni témoignage inventé : les preuves viennent de work.ts et testimonials.ts.
-import { contact, coaching } from './site';
+import { contact, booking } from './site';
 import { missions } from './work';
 import { testimonials } from './testimonials';
 
@@ -41,25 +41,32 @@ export const mentoring = {
   period: 'par mois',
   items: [
     'Deux sessions individuelles de 60 minutes par mois',
-    'Analyse des problématiques et des performances',
+    'Analyse de vos problématiques Growth',
     'Challenge stratégique',
     'Aide à la priorisation',
-    'Suivi asynchrone limité entre les sessions',
+    'Développement de votre autonomie',
+    'Suivi asynchrone limité',
   ],
+  async: 'Entre les sessions, un suivi asynchrone permet de clarifier les points abordés et de répondre à des questions ponctuelles liées à l’accompagnement.',
+  excluded: ['L’exécution opérationnelle des campagnes', 'La gestion quotidienne des comptes publicitaires', 'La production de livrables complexes', 'Une disponibilité illimitée'],
   oneOff: 'Un besoin ponctuel ? Une session unique reste possible, on en parle lors du premier échange.',
-  bookingUrl: coaching.bookingUrl,
+  bookingUrl: booking.mentoring,
 };
 
 const mailto = (subject: string) => `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
 
-// Pas de lien de réservation hors mentoring : ces contacts passent par l'email.
 export const links = {
-  consulting: mailto('Growth Consulting : planifier un échange'),
-  partners: mailto('Growth Partners : échange de 20 minutes'),
-  services: mailto('Quel accompagnement Growth choisir ?'),
   email: `mailto:${contact.email}`,
   linkedin: contact.linkedin,
 };
+
+/** Bouton de prise de contact : réservation si le lien existe, sinon email avec un libellé qui le dit. */
+export function collaboration(offer: 'services' | 'consulting' | 'partners', label: string) {
+  const subject = { services: 'Quel accompagnement Growth choisir ?', consulting: 'Growth Consulting : parlons de ma croissance', partners: 'Growth Partners : une collaboration' }[offer];
+  return booking.collaboration
+    ? { href: booking.collaboration, label: 'Planifier un échange de 20 minutes', external: true }
+    : { href: mailto(subject), label, external: false };
+}
 
 export const territories = [
   {
@@ -69,10 +76,10 @@ export const territories = [
     items: ['Audit et diagnostic', 'Stratégie Growth', 'Roadmap et priorisation', 'Pilotage des budgets et des KPI', 'Coordination des équipes, agences et freelances', 'Organisation des opérations Growth'],
   },
   {
-    title: 'Paid Media & Creative Strategy',
-    lead: 'Développer une acquisition performante et rentable.',
-    short: 'Meta, Google, TikTok Ads, stratégie créative, messaging et creative testing.',
-    items: ['Meta Ads, Google Ads, TikTok Ads', 'Architecture des comptes', 'Stratégie de marque et compréhension client', 'Angles marketing et messaging', 'Stratégie créative et creative testing', 'Scaling et rentabilité', 'Collaboration avec les équipes créatives'],
+    title: 'Brand, Creative Strategy & Paid Media',
+    lead: 'Comprendre l’audience, trouver le bon message, le tester puis le diffuser.',
+    short: 'Audiences, proposition de valeur, positionnement, messaging et angles, traduits en publicités, testés puis diffusés sur Meta, Google et TikTok.',
+    items: ['Compréhension des audiences et des problématiques clients', 'Proposition de valeur et positionnement de marque', 'Messaging et angles marketing', 'Stratégie créative et production publicitaire', 'Creative testing', 'Meta Ads, Google Ads, TikTok Ads', 'Architecture des comptes', 'Scaling et rentabilité', 'Collaboration avec les équipes créatives'],
   },
   {
     title: 'Funnel & Lifecycle',
@@ -89,7 +96,7 @@ export const territories = [
   },
 ];
 
-/** Sélectionne des études de cas existantes et leur ajoute la mise en contexte propre à la page. */
+/** Sélectionne des études de cas existantes, avec l'angle qu'elles démontrent pour la page. */
 export const proofs = (picks: [slug: string, angle: string][]) =>
   picks.map(([slug, angle]) => ({ ...missions.find((m) => m.slug === slug)!, angle }));
 

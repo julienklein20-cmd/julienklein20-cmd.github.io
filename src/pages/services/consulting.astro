@@ -1,7 +1,8 @@
 ---
 import Site from '../../layouts/Site.astro';
 import '../../styles/services.css';
-import Proofs from '../../components/services/Proofs.astro';
+import ProofStrip from '../../components/services/ProofStrip.astro';
+import Cta from '../../components/services/Cta.astro';
 import Quotes from '../../components/services/Quotes.astro';
 import AllTestimonials from '../../components/services/AllTestimonials.astro';
 import { links, territories } from '../../data/services';
@@ -32,8 +33,9 @@ const formats = [
   title="Growth Consulting · Head of Growth à temps partagé · Julien Klein"
   description="Un Head of Growth à temps partagé pour structurer, piloter et accélérer votre croissance : acquisition, créa, conversion, rétention, data et IA."
   active="Services"
+  service="consulting"
 >
-  <section class="wrap svc-hero">
+  <section class="wrap svc-hero compact" data-loc="hero">
     <p class="mono crumb"><a href="/services/">Services</a> / Growth Consulting / Fractional Head of Growth</p>
     <div class="grid">
       <div class="main">
@@ -41,17 +43,19 @@ const formats = [
         <p class="sub">Un Head of Growth à temps partagé pour structurer, piloter et accélérer votre croissance.</p>
         <p class="lead">J’interviens sur l’ensemble de votre funnel, de la stratégie de marque et de l’acquisition à la conversion et à la rétention, avec une approche qui mêle stratégie, exécution, data et intelligence artificielle.</p>
         <div class="ctas">
-          <a class="btn" href={links.consulting} data-track="cta-primary" data-offer="consulting">Parlons de votre croissance <span class="arrow">↗</span></a>
+          <Cta offer="consulting" label="Parlons de votre croissance" />
           <a class="link" href="#resultats">Découvrir mes réalisations <span class="arrow">↘</span></a>
         </div>
       </div>
-      <dl class="spec figures">
-        <div><dt>Expérience</dt><dd>12 ans</dd></div>
-        <div><dt>Franklin · budget média mensuel</dt><dd>60K → 200K€</dd></div>
-        <div><dt>Masteur · volume de leads</dt><dd>+80 %</dd></div>
-      </dl>
     </div>
   </section>
+
+  <ProofStrip title="Résultats clients" picks={[
+    ['franklin', 'Scaling et CAC'],
+    ['masteur', 'Leads et CAC'],
+    ['les-sherpas', 'Conversion'],
+    ['karnidog', 'Marque DTC'],
+  ]} />
 
   <section class="wrap block" aria-labelledby="pb-title">
     <div class="grid">
@@ -101,25 +105,9 @@ const formats = [
     </div>
   </section>
 
-  <section class="wrap block" id="resultats" aria-labelledby="res-title">
-    <div class="grid">
-      <h2 id="res-title" class="b-title"><span class="num">05 /</span>Résultats et études de cas</h2>
-      <div class="b-body">
-        <Proofs picks={[
-          ['franklin', 'Faire grandir l’investissement média en faisant baisser le CAC, une fois la mesure fiabilisée.'],
-          ['masteur', 'Acquisition, landing pages, quiz et SEO travaillés ensemble, pour une EdTech par abonnement.'],
-          ['les-sherpas', 'Structurer la data avant d’optimiser le funnel et les campagnes.'],
-          ['chance', 'Relier le CRM à la publicité sur un cycle de décision de plusieurs semaines.'],
-          ['karnidog', 'Accompagner la fondatrice d’une marque DTC : site, CRM, marque et IA.'],
-        ]} />
-        <p class="note"><a class="link" href="/usecases/" data-track="portfolio">Tout le portfolio <span class="arrow">↗</span></a></p>
-      </div>
-    </div>
-  </section>
-
   <section class="wrap block" aria-labelledby="rec-title">
     <div class="grid">
-      <h2 id="rec-title" class="b-title"><span class="num">06 /</span>Ce qu’en disent les clients</h2>
+      <h2 id="rec-title" class="b-title"><span class="num">05 /</span>Ce qu’en disent les clients</h2>
       <div class="b-body">
         <Quotes names={['Andrea', 'Marie (M 79)', 'Johanne Bidet']} />
         <p class="note">Extraits de recommandations publiées sur Malt.</p>
@@ -128,7 +116,7 @@ const formats = [
     </div>
   </section>
 
-  <section class="wrap section">
+  <section class="wrap section" data-loc="cta-final">
     <div class="book">
       <div>
         <p class="mono">Growth Consulting /</p>
@@ -136,15 +124,14 @@ const formats = [
         <p class="txt">Échangeons sur votre contexte, vos objectifs et les leviers qui pourraient avoir le plus d’effet sur votre activité.</p>
       </div>
       <div class="ctas">
-        <a class="btn" href={links.consulting} data-track="cta-primary" data-offer="consulting">Planifier un échange <span class="arrow">↗</span></a>
-        <a class="link" href={links.linkedin} target="_blank" rel="noopener" data-track="linkedin">LinkedIn <span class="arrow">↗</span></a>
+        <Cta offer="consulting" label="Parlons de votre croissance" />
+        <a class="link" href={links.linkedin} target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
       </div>
     </div>
   </section>
 </Site>
 
 <style>
-  .figures dd { font-size: clamp(28px, 2.6vw, 40px); font-weight: 900; letter-spacing: -0.045em; white-space: nowrap; }
   .problems { align-content: start; }
   .problems li { font-family: var(--f-title); font-weight: 800; font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -0.025em; line-height: 1.25; padding: 16px 0; }
   .terr { list-style: none; margin: 0; padding: 0; }

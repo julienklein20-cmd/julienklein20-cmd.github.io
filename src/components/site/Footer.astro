@@ -7,19 +7,20 @@ import { nav, contact } from '../../data/site';
     <div class="cols">
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li><a href="/ventures/">Side project</a></li>
+        <li><a href="/contact/">Contact</a></li>
       </ul>
       <ul>
         {nav.flatMap((item) => item.children ?? []).map((c) => <li><a href={c.href}>{c.label}</a></li>)}
       </ul>
       <ul>
-        <li><a data-track="email" href={`mailto:${contact.email}`}>{contact.email}</a></li>
-        <li><a data-track="linkedin" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a></li>
+        <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        <li><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a></li>
       </ul>
     </div>
   </div>
   <div class="bottom mono muted">
     <span>Julien Klein · {new Date().getFullYear()}</span>
+    <a href="/confidentialite/">Confidentialité</a>
     <span>Acquisition / Mesure / IA</span>
   </div>
 </footer>

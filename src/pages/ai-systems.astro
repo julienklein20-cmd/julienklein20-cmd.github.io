@@ -253,7 +253,7 @@ const systemById = (id: string) => systems.find((s) => s.id === id)!;
   <!-- 04b SYSTÈMES DOCUMENTÉS -->
   <section class="wrap section" id="systemes" aria-labelledby="t-systems">
     <div class="section-head">
-      <h2 id="t-systems"><span class="num">04 /</span>Systèmes documentés en détail</h2>
+      <h2 id="t-systems"><span class="num">05 /</span>Systèmes documentés en détail</h2>
       <p class="mono muted">Sans interface dédiée, mais au cœur de mon travail</p>
     </div>
 
@@ -265,7 +265,7 @@ const systemById = (id: string) => systems.find((s) => s.id === id)!;
     <nav class="index" aria-label="Systèmes">
       <ol>
         {systems.map((s, i) => (
-          <li><a href={`#${s.id}`}><span class="mono muted">04.{i + 1}</span> {s.name} <span class:list={['mono', 'status', { building: s.status === 'En construction' }]}>{s.status}</span></a></li>
+          <li><a href={`#${s.id}`}><span class="mono muted">05.{i + 1}</span> {s.name} <span class:list={['mono', 'status', { building: s.status === 'En construction' }]}>{s.status}</span></a></li>
         ))}
       </ol>
     </nav>
@@ -275,7 +275,7 @@ const systemById = (id: string) => systems.find((s) => s.id === id)!;
     <section class="wrap block" id={s.id} aria-labelledby={`t-${s.id}`}>
       <div class="grid">
         <div class="b-title">
-          <h2 id={`t-${s.id}`}><span class="num">04.{i + 1} /</span>{s.name}</h2>
+          <h2 id={`t-${s.id}`}><span class="num">05.{i + 1} /</span>{s.name}</h2>
           <p class:list={['mono', 'status', { building: s.status === 'En construction' }]}>{s.status}</p>
         </div>
         <div class="b-body">
@@ -344,7 +344,7 @@ const systemById = (id: string) => systems.find((s) => s.id === id)!;
   <section class="wrap block" id="skills" aria-labelledby="t-skills">
     <div class="grid">
       <div class="b-title">
-        <h2 id="t-skills"><span class="num">04.{systems.length + 1} /</span>Mes skills</h2>
+        <h2 id="t-skills"><span class="num">05.{systems.length + 1} /</span>Mes skills</h2>
         <p class="mono muted sk-sub">Les workflows écrits que réutilisent mes systèmes</p>
       </div>
       <div class="b-body">
@@ -363,7 +363,7 @@ const systemById = (id: string) => systems.find((s) => s.id === id)!;
   <section class="wrap block" id="philosophie" aria-labelledby="t-philo">
     <div class="grid">
       <div class="b-title">
-        <p class="mono kicker">05 / Ma philosophie de conception</p>
+        <p class="mono kicker">06 / Ma philosophie de conception</p>
         <h2 id="t-philo">Des outils construits à partir de vrais problèmes métiers.</h2>
       </div>
       <div class="b-body">
@@ -383,7 +383,7 @@ const systemById = (id: string) => systems.find((s) => s.id === id)!;
   <!-- 06 COLLABORER -->
   <section class="wrap hero-wrap" id="collaborer" aria-labelledby="t-collab">
     <div class="collab">
-      <p class="mono c-kicker">06 / Travailler ensemble</p>
+      <p class="mono c-kicker">07 / Travailler ensemble</p>
       <h2 id="t-collab">De l’expertise Growth à la conception de systèmes métiers.</h2>
       <p class="c-lede">Ces systèmes illustrent ma manière d’aborder les opérations Growth : comprendre les enjeux business, intervenir opérationnellement et concevoir les outils nécessaires pour améliorer les méthodes de travail.</p>
       <div class="c-actions">

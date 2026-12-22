@@ -1,36 +1,41 @@
 ---
 import Site from '../layouts/Site.astro';
+import Cta from '../components/services/Cta.astro';
 import { systems } from '../data/systems';
-import { principles, bricks, apps, smallApps, skills, method, concepts, growthDomains } from '../data/dash';
+import { universes, apps, foundations, philosophy, smallApps, skills, maturityScale, maturityLabel } from '../data/dash';
 
 const toc = [
   { id: 'dash-os', label: 'DASH OS' },
-  { id: 'vision', label: 'Ma vision' },
-  { id: 'applications', label: 'Mes applications' },
-  { id: 'systemes', label: 'Mes systèmes' },
-  { id: 'methode', label: 'Ma méthode' },
-  { id: 'evolution', label: 'En évolution' },
-  { id: 'growth', label: 'Et le growth' },
+  { id: 'cartographie', label: 'Cartographie' },
+  { id: 'applications', label: 'Les trois univers' },
+  { id: 'fondations', label: 'Fondations' },
+  { id: 'philosophie', label: 'Ma philosophie' },
+  { id: 'collaborer', label: 'Collaborer' },
 ];
+const appsOf = (u: string) => apps.filter((a) => a.universe === u);
+const solid = (m: string) => m === 'production' || m === 'interne';
+// Systèmes documentés (sans interface propre) rattachés à un univers.
+const related: Record<string, string[]> = { acquisition: ['agent-ads'], creative: ['animation-vigo'] };
+const systemById = (id: string) => systems.find((s) => s.id === id)!;
 ---
 <Site
   title="Systèmes IA · DASH OS · Julien Klein"
-  description="DASH OS, l'environnement de travail de Julien Klein : des applications et des systèmes IA spécialisés, construits autour de son expertise growth et éprouvés dans son travail quotidien."
+  description="DASH OS, l'écosystème de travail Growth de Julien Klein : des applications et des systèmes construits à partir de vrais problèmes métiers, en acquisition, création, CRM et développement commercial."
   active="Systèmes IA"
 >
-  <!-- 01 DASH OS -->
+  <!-- 01 HERO -->
   <section class="wrap hero-wrap" id="dash-os" aria-labelledby="dash-title">
     <div class="hero">
       <div class="hero-top mono">
-        <span>Systèmes IA / 01</span>
-        <span>Personal operating system</span>
+        <span>Growth Systems / AI &amp; Automation</span>
+        <span>Systèmes IA</span>
       </div>
-      <h1 id="dash-title" class="dash-mark">DASH<span class="slash">/</span>OS</h1>
+      <h1 id="dash-title" class="dash-mark">DASH OS<span class="acid">.</span></h1>
       <div class="hero-foot">
-        <p class="signature">Human Expertise. <span class="acid">Engineered.</span></p>
+        <p class="signature">Mon environnement de travail Growth, <span class="acid">augmenté par l’IA.</span></p>
         <div class="hero-text">
-          <p class="hero-lede">Je transforme les besoins récurrents de mon activité en applications et en systèmes spécialisés. Des outils conçus autour de mon expertise, enrichis par l'intelligence artificielle et éprouvés dans mon travail quotidien.</p>
-          <p class="hero-note">DASH OS n'est ni un logiciel commercialisé ni un système d'exploitation au sens informatique. C'est le nom que je donne à mon environnement de travail.</p>
+          <p class="hero-lede">Après 12 ans à travailler sur les problématiques de croissance des entreprises, je développe mes propres applications et systèmes métiers pour améliorer la manière dont je travaille, de la stratégie créative à l’acquisition, en passant par le CRM et les opérations commerciales.</p>
+          <p class="hero-note">DASH OS n’est pas un logiciel unique : c’est un écosystème de systèmes complémentaires, construits pour mon usage. Aucun n’est commercialisé aujourd’hui.</p>
         </div>
       </div>
     </div>
@@ -44,123 +49,175 @@ const toc = [
     </ol>
   </nav>
 
-  <!-- 02 VISION -->
-  <section class="wrap block" id="vision" aria-labelledby="t-vision">
-    <div class="grid">
-      <div class="b-title">
-        <p class="mono kicker">02 / Ma vision du travail augmenté</p>
-        <h2 id="t-vision">Transformer mes besoins en systèmes.</h2>
-      </div>
-      <div class="b-body">
-        <p class="lead">Quand un besoin revient régulièrement dans mon activité, je cesse de le traiter dans une conversation avec une IA généraliste. J'en fais un système spécialisé, qui garde ce que je sais déjà : mon métier, mes méthodes, mes références, les particularités de chaque projet. Le but n'est pas seulement d'automatiser. C'est de mieux produire, de structurer mon expertise et de développer mes propres capacités.</p>
-        <ol class="principles">
-          {principles.map((p) => (
-            <li>
-              <span class="mono muted">{p.num}</span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+  <!-- 02 CARTOGRAPHIE -->
+  <section class="wrap section" id="cartographie" aria-labelledby="t-carte">
+    <div class="section-head">
+      <h2 id="t-carte"><span class="num">02 /</span>L’écosystème d’un coup d’œil</h2>
+      <p class="mono muted">Trois univers métiers, des fondations communes</p>
     </div>
-
-    <div class="bricks-wrap">
-      <div class="bricks-head">
-        <p class="mono">Les briques de DASH OS</p>
-        <p class="mono muted">Une philosophie commune, pas une plateforme unique</p>
+    <div class="atlas" role="group" aria-label="Cartographie de DASH OS">
+      <div class="atlas-root">
+        <p class="atlas-mark">DASH OS</p>
+        <p class="atlas-sub">Des systèmes qui partagent des méthodes, pas une architecture.</p>
       </div>
-      <ol class="bricks">
-        {bricks.map((b, i) => (
-          <li class:list={['brick', { first: i === 0, last: i === bricks.length - 1 }]}>
-            <span class="mono b-num">{b.num}</span>
-            <p class="b-name">{b.name}</p>
-            <p class="mono b-fr">{b.fr}</p>
-            <p class="b-text">{b.text}</p>
+      <ol class="atlas-cols">
+        {universes.map((u) => (
+          <li class="atlas-col">
+            <p class="mono a-num">Univers {u.num}</p>
+            <h3 class="a-title"><a href={`#u-${u.id}`}>{u.name}</a></h3>
+            <p class="a-tag">{u.tagline}</p>
+            <ul class="a-apps">
+              {appsOf(u.id).map((a) => (
+                <li>
+                  <a href={`#${a.id}`}>
+                    <span class="a-name">{a.name}</span>
+                    <span class:list={['mono', 'status', { building: !solid(a.maturity) }]}>{maturityLabel(a.maturity)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ol>
-      <p class="bricks-loop mono"><span class="loop-arrow" aria-hidden="true">↺</span> 06 nourrit 01 : mon retour sur chaque livrable affine la méthode suivante.</p>
-      <p class="bricks-note">Chaque application et chaque système assemble ces briques à sa façon. Ils ne partagent pas une architecture centralisée : ils partagent une manière de concevoir.</p>
+      <div class="atlas-found">
+        <p class="mono">Fondations transversales</p>
+        <ul>
+          <li>Data</li>
+          <li>Intelligence artificielle</li>
+          <li>Automatisation</li>
+          <li>Knowledge Management</li>
+        </ul>
+      </div>
     </div>
+    <p class="atlas-note">Les applications ne communiquent pas toutes entre elles. Elles partagent des principes de conception, des méthodes et parfois des technologies, mais chacune fonctionne seule.</p>
   </section>
 
-  <!-- 03 APPLICATIONS -->
+  <!-- 03 LES TROIS UNIVERS -->
   <section class="wrap section" id="applications" aria-labelledby="t-apps">
     <div class="section-head">
-      <h2 id="t-apps"><span class="num">03 /</span>Mes applications</h2>
-      <p class="mono muted">Des logiciels spécialisés, avec leur propre interface</p>
+      <h2 id="t-apps"><span class="num">03 /</span>Les trois univers métiers</h2>
+      <p class="mono muted">Du problème à l’outil, dans l’ordre d’un parcours Growth</p>
     </div>
 
-    {apps.map((a, ai) => (
-      <article class="app" id={a.id} aria-labelledby={`t-${a.id}`}>
-        <header class="app-head">
-          <p class="mono app-idx">App {String(ai + 1).padStart(2, '0')}</p>
-          <h3 id={`t-${a.id}`} class="app-code">{a.code.split(' / ')[0]}<span class="slash">/</span><wbr />{a.code.split(' / ')[1]}</h3>
-          <dl class="app-meta mono">
-            <div><dt>Territoire</dt><dd>{a.territory}</dd></div>
-            <div><dt>Statut</dt><dd><span class="status">{a.status}</span></dd></div>
-            <div><dt>Nom d'usage</dt><dd>{a.product}</dd></div>
-          </dl>
+    <details class="scale">
+      <summary><span class="mono">Comment lire les niveaux de maturité</span> <span class="chev" aria-hidden="true">↓</span></summary>
+      <dl>
+        {maturityScale.map((m) => (
+          <div><dt><span class:list={['mono', 'status', { building: !solid(m.key) }]}>{m.label}</span></dt><dd>{m.text}</dd></div>
+        ))}
+      </dl>
+    </details>
+
+    {universes.map((u) => (
+      <div class="universe" id={`u-${u.id}`}>
+        <header class="u-head">
+          <p class="mono u-num">Univers {u.num}</p>
+          <h3 class="u-title">{u.name}</h3>
         </header>
-
-        <div class="app-intro">
-          <div class="app-text">
-            <p class="app-lede">{a.lede}</p>
-            <p class="mono label">Le besoin initial</p>
-            <p>{a.need}</p>
-          </div>
-          <figure class="shot main">
-            <img src={a.shots[0].src} alt={a.shots[0].alt} width="1600" height="1000" loading="lazy" />
-            <figcaption class="mono">{a.shots[0].caption}</figcaption>
-          </figure>
+        <div class="u-intro">
+          <p class="u-problem"><span class="mono label">La problématique</span>{u.problem}</p>
+          {u.note && (
+            <div class="u-note">
+              <p class="mono label">{u.note.label}</p>
+              <p>{u.note.text}</p>
+            </div>
+          )}
         </div>
 
-        <div class="app-cols">
-          <div>
-            <p class="mono label">Comment elle fonctionne</p>
-            <ol class="how">
-              {a.how.map((h, i) => (
-                <li><span class="mono h-n">{String(i + 1).padStart(2, '0')}</span><span>{h}</span></li>
-              ))}
-            </ol>
-          </div>
-          <div>
-            <p class="mono label">Ce qui est disponible aujourd'hui</p>
-            <dl class="features">
-              {a.features.map((f) => <div><dt>{f.name}</dt><dd>{f.text}</dd></div>)}
+        {appsOf(u.id).map((a) => (
+          <article class="app" id={a.id} aria-labelledby={`t-${a.id}`}>
+            <header class="app-head">
+              <p class="mono app-idx">Application {String(apps.indexOf(a) + 1).padStart(2, '0')} / {a.name}</p>
+              <h4 id={`t-${a.id}`} class="app-code">{a.code.split(' / ')[0]}<span class="slash">/</span><wbr />{a.code.split(' / ')[1]}</h4>
+              <dl class="app-meta mono">
+                <div><dt>Territoire</dt><dd>{a.territory}</dd></div>
+                <div><dt>Maturité</dt><dd><span class:list={['status', { building: !solid(a.maturity) }]}>{maturityLabel(a.maturity)}</span></dd></div>
+                <div><dt>Nom d'usage</dt><dd>{a.product}</dd></div>
+              </dl>
+              {a.statusNote && <p class="app-status-note">{a.statusNote}</p>}
+            </header>
+
+            <div class="app-intro">
+              <div class="app-text">
+                <p class="app-lede">{a.lede}</p>
+                <p class="mono label">Le besoin initial</p>
+                <p>{a.need}</p>
+              </div>
+              <figure class="shot main">
+                <img src={a.shots[0].src} alt={a.shots[0].alt} width="1600" height="1000" loading="lazy" />
+                <figcaption class="mono">{a.shots[0].caption}</figcaption>
+              </figure>
+            </div>
+
+            <div class="app-cols">
+              <div>
+                <p class="mono label">Comment elle fonctionne</p>
+                <ol class="how">
+                  {a.how.map((h, i) => (
+                    <li><span class="mono h-n">{String(i + 1).padStart(2, '0')}</span><span>{h}</span></li>
+                  ))}
+                </ol>
+              </div>
+              <div>
+                <p class="mono label">Ce qui existe aujourd'hui</p>
+                <dl class="features">
+                  {a.features.map((f) => <div><dt>{f.name}</dt><dd>{f.text}</dd></div>)}
+                </dl>
+                <figure class="shot second">
+                  <img src={a.shots[1].src} alt={a.shots[1].alt} width="1600" height="1000" loading="lazy" />
+                  <figcaption class="mono">{a.shots[1].caption}</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <dl class="spec">
+              <div class="spec-example"><dt class="mono">{a.example.label}</dt><dd>{a.example.text}</dd></div>
+              <div><dt class="mono">Le rôle de l’IA</dt><dd>{a.ai}</dd></div>
+              <div><dt class="mono">Entrée</dt><dd><ul>{a.inputs.map((x) => <li>{x}</li>)}</ul></dd></div>
+              <div><dt class="mono">Sortie</dt><dd><ul>{a.outputs.map((x) => <li>{x}</li>)}</ul></dd></div>
+              <div><dt class="mono">Technologies</dt><dd>{a.stack.join(' · ')}</dd></div>
             </dl>
-            <figure class="shot second">
-              <img src={a.shots[1].src} alt={a.shots[1].alt} width="1600" height="1000" loading="lazy" />
-              <figcaption class="mono">{a.shots[1].caption}</figcaption>
-            </figure>
-          </div>
-        </div>
 
-        <div class="app-facts">
-          <div>
-            <p class="mono label">Dans mon travail</p>
-            <p>{a.work}</p>
-          </div>
-          <div>
-            <p class="mono label">Ce que j'en attends</p>
-            <ul>{a.benefits.map((b) => <li>{b}</li>)}</ul>
-          </div>
-          <div class="hand">
-            <p class="mono label">Où je garde la main</p>
-            <ul>{a.human.map((h) => <li>{h}</li>)}</ul>
-          </div>
-        </div>
+            <div class="app-facts">
+              <div>
+                <p class="mono label">Dans mon travail</p>
+                <p>{a.work}</p>
+              </div>
+              <div>
+                <p class="mono label">Ce que j'en attends</p>
+                <ul>{a.benefits.map((b) => <li>{b}</li>)}</ul>
+              </div>
+              <div class="hand">
+                <p class="mono label">Où je garde la main</p>
+                <ul>{a.human.map((h) => <li>{h}</li>)}</ul>
+              </div>
+            </div>
 
-        {a.note && (
-          <div class="app-note">
-            <p class="mono label">{a.note.label}</p>
-            <p>{a.note.text}</p>
+            {a.note && (
+              <div class="app-note">
+                <p class="mono label">{a.note.label}</p>
+                <p>{a.note.text}</p>
+              </div>
+            )}
+
+            {a.href && <a class="link app-link" href={a.href}>La fiche complète de {a.product} <span class="arrow">↗</span></a>}
+          </article>
+        ))}
+
+        {(related[u.id] || []).length > 0 && (
+          <div class="related">
+            <p class="mono label">{u.id === 'creative' ? 'Réalisation concrète' : 'Travail distinct, à ne pas confondre'}</p>
+            <ul>
+              {related[u.id].map((id) => {
+                const s = systemById(id);
+                return (
+                  <li><a href={`#${s.id}`}><span class="r-name">{s.name}</span><span class="r-text">{s.problem}</span><span class="arrow" aria-hidden="true">↓</span></a></li>
+                );
+              })}
+            </ul>
           </div>
         )}
-
-        <a class="link app-link" href={a.href}>La fiche complète de {a.product} <span class="arrow">↗</span></a>
-      </article>
+      </div>
     ))}
 
     <div class="small-apps">
@@ -173,10 +230,30 @@ const toc = [
     </div>
   </section>
 
-  <!-- 04 SYSTÈMES -->
+  <!-- 04 FONDATIONS -->
+  <section class="wrap section" id="fondations" aria-labelledby="t-found">
+    <div class="section-head">
+      <h2 id="t-found"><span class="num">04 /</span>Les fondations</h2>
+      <p class="mono muted">Des principes qui traversent toutes les applications</p>
+    </div>
+    <p class="found-lede">Ce ne sont pas des applications. Ce sont les méthodes sur lesquelles reposent les trois univers.</p>
+    <div class="found-grid">
+      {foundations.map((f) => (
+        <article class="found" id={`f-${f.id}`}>
+          <p class="mono f-num">{f.num} / {f.sub}</p>
+          <h3>{f.name}</h3>
+          <p class="f-text">{f.text}</p>
+          <ul class="f-points mono">{f.points.map((x) => <li>{x}</li>)}</ul>
+          <a class="link" href={f.href}>{f.cta} <span class="arrow">↗</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 04b SYSTÈMES DOCUMENTÉS -->
   <section class="wrap section" id="systemes" aria-labelledby="t-systems">
     <div class="section-head">
-      <h2 id="t-systems"><span class="num">04 /</span>Mes systèmes et workflows</h2>
+      <h2 id="t-systems"><span class="num">04 /</span>Systèmes documentés en détail</h2>
       <p class="mono muted">Sans interface dédiée, mais au cœur de mon travail</p>
     </div>
 
@@ -188,7 +265,7 @@ const toc = [
     <nav class="index" aria-label="Systèmes">
       <ol>
         {systems.map((s, i) => (
-          <li><a href={`#${s.id}`}><span class="mono muted">04.{i + 1}</span> {s.name} <span class:list={['mono', 'status', { building: s.status !== 'En production' }]}>{s.status}</span></a></li>
+          <li><a href={`#${s.id}`}><span class="mono muted">04.{i + 1}</span> {s.name} <span class:list={['mono', 'status', { building: s.status === 'En construction' }]}>{s.status}</span></a></li>
         ))}
       </ol>
     </nav>
@@ -199,7 +276,7 @@ const toc = [
       <div class="grid">
         <div class="b-title">
           <h2 id={`t-${s.id}`}><span class="num">04.{i + 1} /</span>{s.name}</h2>
-          <p class:list={['mono', 'status', { building: s.status !== 'En production' }]}>{s.status}</p>
+          <p class:list={['mono', 'status', { building: s.status === 'En construction' }]}>{s.status}</p>
         </div>
         <div class="b-body">
           <p class="problem"><span class="mono">Le problème</span>{s.problem}</p>
@@ -281,54 +358,37 @@ const toc = [
     </div>
   </section>
 
-  <!-- 05 MÉTHODE -->
-  <section class="wrap section" id="methode" aria-labelledby="t-method">
-    <div class="section-head">
-      <h2 id="t-method"><span class="num">05 /</span>Ma méthode</h2>
-      <p class="mono muted">Utile, utilisé, justifié par un besoin réel</p>
-    </div>
-    <ol class="method">
-      {method.map((m) => (
-        <li>
-          <span class="mono m-num">{m.num}</span>
-          <p class="m-name">{m.name}</p>
-          <p class="mono m-fr">{m.fr}</p>
-          <p class="m-text">{m.text}</p>
-        </li>
-      ))}
-    </ol>
-    <p class="method-note">Je ne développe pas pour le plaisir de développer. Une application n'existe que si un besoin revient assez souvent pour la justifier, et elle ne reste que si je m'en sers vraiment.</p>
-  </section>
 
-  <!-- 06 ÉVOLUTION -->
-  <section class="wrap section" id="evolution" aria-labelledby="t-evo">
-    <div class="section-head">
-      <h2 id="t-evo"><span class="num">06 /</span>Un écosystème en évolution</h2>
-      <p class="mono muted">L'écosystème suit mes besoins</p>
-    </div>
-    <div class="evo">
-      <p class="evo-text">Deux pistes reviennent dans mon travail de consultant. Elles ne sont pas développées : ce sont des concepts, sans date.</p>
-      <ul class="concepts">
-        {concepts.map((c) => (
-          <li><span class="c-code">{c.code}</span><span class="mono c-terr">{c.territory}</span><span class="mono status building">Concept</span></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- 07 GROWTH -->
-  <section class="wrap block" id="growth" aria-labelledby="t-growth">
+  <!-- 05 PHILOSOPHIE -->
+  <section class="wrap block" id="philosophie" aria-labelledby="t-philo">
     <div class="grid">
       <div class="b-title">
-        <p class="mono kicker">07 / Le lien avec mon expertise</p>
-        <h2 id="t-growth">Un Head of Growth qui construit ses outils.</h2>
+        <p class="mono kicker">05 / Ma philosophie de conception</p>
+        <h2 id="t-philo">Des outils construits à partir de vrais problèmes métiers.</h2>
       </div>
       <div class="b-body">
-        <p class="lead">Mon métier reste le growth, sur tout le parcours. DASH OS est une nouvelle manière de mobiliser cette expertise : chaque application part d'un savoir-faire growth que je connais de l'intérieur, et c'est ce savoir-faire qui en fait la qualité. C'est le sens de mon évolution vers un profil de Head of Growth Engineer.</p>
-        <ul class="domains">
-          {growthDomains.map((d, i) => <li><span class="mono muted">{String(i + 1).padStart(2, '0')}</span>{d}</li>)}
-        </ul>
-        <a class="link" href="/usecases/">Mon approche du growth et mes études de cas <span class="arrow">↗</span></a>
+        <ol class="phil">
+          {philosophy.map((p) => (
+            <li>
+              <span class="mono muted">{p.num}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 COLLABORER -->
+  <section class="wrap hero-wrap" id="collaborer" aria-labelledby="t-collab">
+    <div class="collab">
+      <p class="mono c-kicker">06 / Travailler ensemble</p>
+      <h2 id="t-collab">De l’expertise Growth à la conception de systèmes métiers.</h2>
+      <p class="c-lede">Ces systèmes illustrent ma manière d’aborder les opérations Growth : comprendre les enjeux business, intervenir opérationnellement et concevoir les outils nécessaires pour améliorer les méthodes de travail.</p>
+      <div class="c-actions">
+        <a class="btn" href="/services/consulting/">Découvrir Growth Consulting <span class="arrow">↗</span></a>
+        <span class="c-alt"><Cta offer="services" label="Échangeons sur une collaboration" /></span>
       </div>
     </div>
   </section>
@@ -416,7 +476,7 @@ const toc = [
   .hero-wrap { padding-top: clamp(28px, 4vw, 56px); }
   .hero { background: var(--ink); color: var(--bg); padding: clamp(22px, 3vw, 40px) clamp(22px, 3.4vw, 48px) clamp(28px, 3.6vw, 52px); }
   .hero-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: #A3A39B; border-bottom: 1px solid #3A3A36; padding-bottom: 14px; }
-  .dash-mark { font-family: var(--f-title); font-weight: 900; font-size: clamp(54px, 15vw, 236px); letter-spacing: -0.06em; line-height: 0.82; margin: clamp(28px, 4vw, 56px) 0 clamp(24px, 3vw, 40px); }
+  .dash-mark { font-family: var(--f-title); font-weight: 900; font-size: clamp(54px, 13vw, 200px); letter-spacing: -0.06em; line-height: 0.82; margin: clamp(22px, 3vw, 40px) 0 clamp(20px, 2.4vw, 32px); }
   .slash { color: var(--acid); font-weight: 400; margin: 0 0.04em; }
   .hero-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); border-top: 1px solid #3A3A36; padding-top: 22px; }
   .signature { grid-column: 1 / span 5; font-family: var(--f-title); font-weight: 800; font-size: clamp(24px, 2.6vw, 38px); letter-spacing: -0.035em; line-height: 1.05; }
@@ -426,7 +486,7 @@ const toc = [
   .hero-note { font-size: 14px; color: #A3A39B; margin-top: 16px; }
 
   .toc { margin-top: clamp(24px, 3vw, 40px); }
-  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
   .toc li + li { border-left: 1px solid var(--ink); }
   .toc a { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; font-family: var(--f-title); font-weight: 800; font-size: 16px; letter-spacing: -0.02em; line-height: 1.1; height: 100%; transition: background var(--ease); }
   .toc a:hover { background: var(--acid); }
@@ -540,9 +600,9 @@ const toc = [
   .domains li { display: flex; gap: 10px; align-items: baseline; padding: 12px 14px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-family: var(--f-title); font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
 
   @media (max-width: 1180px) {
-    .toc ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .toc li:nth-child(5) { border-left: 0; }
-    .toc li:nth-child(n+5) { border-top: 1px solid var(--ink); }
+    .toc ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .toc li:nth-child(4) { border-left: 0; }
+    .toc li:nth-child(n+4) { border-top: 1px solid var(--ink); }
     .bricks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .brick:nth-child(3)::after { display: none; }
     .method { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -575,5 +635,104 @@ const toc = [
     .method { grid-template-columns: 1fr; }
     .domains { grid-template-columns: 1fr 1fr; }
     .concepts .status { margin-left: 0; }
+  }
+
+  /* ===== DASH OS v2 : cartographie, univers, fondations, philosophie, collaborer ===== */
+  .atlas { border: 1px solid var(--ink); }
+  .atlas-root { background: var(--ink); color: var(--bg); padding: clamp(18px, 2.2vw, 28px) clamp(18px, 2.4vw, 32px); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 28px; }
+  .atlas-mark { font-family: var(--f-title); font-weight: 900; font-size: clamp(30px, 4vw, 56px); letter-spacing: -0.05em; line-height: 1; }
+  .atlas-sub { color: #A3A39B; font-size: 15px; max-width: 28em; }
+  .atlas-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .atlas-col { position: relative; padding: 30px 20px 34px; display: flex; flex-direction: column; gap: 8px; }
+  .atlas-col + .atlas-col { border-left: 1px solid var(--ink); }
+  .atlas-col::before { content: ''; position: absolute; top: 0; left: 20px; width: 3px; height: 18px; background: var(--acid); }
+  .atlas-col::after { content: ''; position: absolute; bottom: 0; left: 20px; width: 3px; height: 18px; background: var(--ink); }
+  .a-title { font-size: clamp(22px, 2vw, 30px); font-weight: 900; letter-spacing: -0.04em; line-height: 1; margin-top: 6px; }
+  .a-title a:hover { background: var(--acid); }
+  .a-tag { font-size: 15px; color: var(--muted); min-height: 3em; }
+  .a-apps { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+  .a-apps li a { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--ink); transition: background var(--ease); }
+  .a-apps li a:hover { background: var(--acid); }
+  .a-name { font-family: var(--f-title); font-weight: 800; font-size: 20px; letter-spacing: -0.03em; line-height: 1.05; }
+  .atlas-found { border-top: 2px solid var(--ink); background: var(--acid); padding: 16px clamp(18px, 2.4vw, 32px) 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 36px; }
+  .atlas-found ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 0; font-family: var(--f-title); font-weight: 800; font-size: clamp(17px, 1.6vw, 22px); letter-spacing: -0.03em; }
+  .atlas-found li:not(:last-child)::after { content: '/'; font-family: var(--f-mono); font-weight: 400; font-size: 0.8em; opacity: 0.5; margin: 0 0.7em; }
+  .atlas-note { margin-top: 14px; font-size: 15px; color: var(--muted); max-width: 46em; }
+
+  .scale { margin: 0 0 clamp(36px, 4vw, 56px); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .scale summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+  .scale summary::-webkit-details-marker { display: none; }
+  .scale[open] .chev { transform: rotate(180deg); }
+  .scale dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .scale dl div { padding: 12px 16px 14px 0; display: grid; gap: 8px; align-content: start; }
+  .scale dd { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .universe { border-top: 3px solid var(--ink); padding-top: 18px; margin-bottom: clamp(64px, 8vw, 120px); scroll-margin-top: 20px; }
+  .u-head { display: grid; gap: 10px; }
+  .u-title { font-weight: 900; font-size: clamp(34px, 6vw, 92px); letter-spacing: -0.055em; line-height: 0.9; }
+  .u-intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 20px; margin: clamp(22px, 3vw, 36px) 0 clamp(36px, 4vw, 56px); }
+  .u-problem { grid-column: 1 / span 7; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; }
+  .u-problem .label { display: block; }
+  .u-note { grid-column: 9 / span 4; border-left: 3px solid var(--acid); padding-left: 16px; font-size: 15px; line-height: 1.5; align-self: start; }
+  .universe .app { margin-top: clamp(40px, 5vw, 64px); }
+  .app-status-note { grid-column: 1 / -1; margin-top: 12px; font-size: 15px; color: var(--muted); max-width: 46em; }
+
+  .spec { margin: clamp(32px, 4vw, 48px) 0 0; border-top: 2px solid var(--ink); }
+  .spec > div { display: grid; grid-template-columns: 220px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ink); }
+  .spec dd { margin: 0; font-size: 15px; line-height: 1.5; max-width: 52em; }
+  .spec ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+  .spec-example { background: var(--acid); padding-left: 14px; padding-right: 14px; }
+
+
+  .related { margin-top: 28px; }
+  .related ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .related a { display: grid; grid-template-columns: 280px 1fr auto; gap: 8px 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--ink); transition: background var(--ease); }
+  .related a:hover { background: var(--acid); }
+  .r-name { font-family: var(--f-title); font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+  .r-text { font-size: 15px; color: var(--muted); }
+
+  .found-lede { font-size: 17px; max-width: 40em; margin: -8px 0 clamp(24px, 3vw, 36px); }
+  .found-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-left: 1px solid var(--ink); }
+  .found { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 12px; }
+  .found h3 { font-size: clamp(22px, 2vw, 30px); letter-spacing: -0.04em; line-height: 1; }
+  .f-text { font-size: 15px; line-height: 1.55; }
+  .f-points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; text-transform: none; letter-spacing: 0; font-size: 12px; }
+  .f-points li:not(:last-child)::after { content: '/'; opacity: 0.45; margin: 0 0.6em; }
+  .found .link { margin-top: auto; align-self: flex-start; }
+
+  .phil { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+  .phil li { padding: 18px 22px 22px 0; border-bottom: 1px solid var(--ink); display: grid; gap: 8px; align-content: start; }
+  .phil li:nth-child(even) { padding-left: 22px; border-left: 1px solid var(--ink); padding-right: 0; }
+  .phil h3 { font-size: 21px; letter-spacing: -0.03em; line-height: 1.1; }
+  .phil p { font-size: 15px; line-height: 1.5; }
+
+  .collab { background: var(--ink); color: var(--bg); padding: clamp(28px, 4vw, 56px) clamp(22px, 3.4vw, 48px); }
+  .c-kicker { color: #A3A39B; }
+  .collab h2 { font-family: var(--f-title); font-weight: 900; font-size: clamp(32px, 5.4vw, 80px); letter-spacing: -0.05em; line-height: 0.95; margin: 22px 0; max-width: 16em; }
+  .c-lede { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; max-width: 40em; color: #D8D8D0; }
+  .c-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .collab .btn { background: var(--acid); color: var(--ink); border-color: var(--acid); }
+  .collab .btn:hover { background: var(--bg); border-color: var(--bg); }
+  .c-alt :global(.btn) { background: transparent; color: var(--bg); border-color: var(--bg); }
+  .c-alt :global(.btn):hover { background: var(--bg); color: var(--ink); }
+
+  @media (max-width: 1180px) {
+    .scale dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .found-grid { grid-template-columns: 1fr; }
+    .u-problem { grid-column: 1 / -1; }
+    .u-note { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .atlas-cols { grid-template-columns: 1fr; }
+    .atlas-col + .atlas-col { border-left: 0; border-top: 1px solid var(--ink); }
+    .a-tag { min-height: 0; }
+    .scale dl { grid-template-columns: 1fr; }
+    .spec > div { grid-template-columns: 1fr; gap: 4px; }
+    .related a { grid-template-columns: 1fr auto; }
+    .r-text { grid-column: 1 / 2; }
+    .phil { grid-template-columns: 1fr; }
+    .phil li:nth-child(even) { padding-left: 0; border-left: 0; }
+    .c-actions { flex-direction: column; align-items: stretch; }
+    .c-actions .btn, .c-alt :global(.btn) { width: 100%; justify-content: space-between; }
   }
 </style>

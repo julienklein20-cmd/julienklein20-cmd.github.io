@@ -1,13 +1,17 @@
 ---
 import Resource from '../../../components/site/Resource.astro';
 ---
-<Resource title="Content Ads Factory · Julien Klein" description="Content Ads Factory, mon studio de création publicitaire : je colle l'URL d'une marque, j'écris un brief, l'app produit des visuels statiques et des vidéos (motion design, clips générés, animation, UGC) dans tous les formats.">
+<Resource title="Content Ads Factory · Julien Klein" description="Content Ads Factory, mon studio de création publicitaire : je colle l'URL d'une marque, j'écris un brief, l'app produit des visuels statiques et des scripts vidéo. La production vidéo est en développement.">
   <div class="res">
     <div class="r-tags"><span class="tag r-type">App</span> <span class="tag">Création publicitaire</span></div>
     <h1 class="r-title">Content Ads Factory</h1>
-    <p class="r-intro">Mon studio de création publicitaire. Je colle l'URL d'une marque, l'app en tire son identité. J'écris un brief, elle produit des visuels statiques et des vidéos dans tous les formats&nbsp;: motion design, clips générés, animation, UGC. Je valide ou je rejette, et mes rejets nourrissent les générations suivantes.</p>
+    <p class="r-intro">Mon studio de création publicitaire. Je colle l'URL d'une marque, l'app en tire son identité. J'écris un brief, elle produit des visuels statiques, des photos de produit et des scripts vidéo. La production vidéo (motion design, clips générés, UGC) est en développement et n'est pas encore ouverte. Je valide ou je rejette, et mes rejets nourrissent les générations suivantes.</p>
 
     <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">État</div>
+        <div class="r-text">Utilisé en interne. Une version en ligne existe en bêta privée, sur invitation, avec un plafond de dépense. Elle n'est pas ouverte au public. La partie vidéo est en développement.</div>
+      </div>
       <div class="r-fact">
         <div class="r-label">D'où elle vient</div>
         <div class="r-text">D'un MVP no-code fait pendant ma formation Product Builder IA à La Capsule, en Bubble et n8n. Je l'ai reconstruite en vraie app, avec des agents de code, pour ne plus dépendre d'une logique éparpillée entre huit outils.</div>
@@ -23,9 +27,7 @@ import Resource from '../../../components/site/Resource.astro';
       {[
         "Marque : l'app lit le site et Claude en tire le positionnement, le ton, les couleurs et le style. Je corrige et j'ajoute le logo",
         "Visuels statiques : brief, template (simple, témoignage, punchline), formats 1:1, 4:5 et 9:16. GPT Image écrit le texte dans l'image, le logo est posé par le code",
-        "Vidéo : Claude écrit le script et le découpe en plans, que je modifie avant de lancer",
-        "Quatre types de plans : motion design animé par le code, clips générés, animation stylisée, avatar UGC qui parle face caméra",
-        "Voix off, musique, sous-titres calés sur la voix, puis montage et export en 9:16, 4:5, 1:1 et 16:9",
+        "Scripts vidéo : Claude écrit le script et le découpe en plans, que je modifie. La génération des vidéos elle-même est en développement",
         "Galerie : je valide ou je rejette avec une raison, et ces raisons repartent dans les briefs suivants"
       ].map((step, i) => (
         <div class="r-step">
@@ -39,18 +41,18 @@ import Resource from '../../../components/site/Resource.astro';
     <div class="r-facts">
       <div class="r-fact">
         <div class="r-label">App</div>
-        <div class="r-text">Next.js en local, pour moi seul. Données et médias stockés sur le disque.</div>
+        <div class="r-text">Next.js. Je l'utilise en local, et une version en ligne en bêta privée existe sur invitation. Données et médias stockés sur disque.</div>
       </div>
       <div class="r-fact">
         <div class="r-label">Texte et image</div>
         <div class="r-text">Claude pour l'analyse de marque, les concepts et les scripts. GPT Image pour les visuels statiques.</div>
       </div>
       <div class="r-fact">
-        <div class="r-label">Vidéo et son</div>
+        <div class="r-label">Vidéo et son (en développement)</div>
         <div class="r-text">Kling, Veo et Seedance via fal.ai pour les clips, Kling AI Avatar pour l'UGC, ElevenLabs pour la voix, whisper.cpp pour les sous-titres.</div>
       </div>
       <div class="r-fact">
-        <div class="r-label">Motion et montage</div>
+        <div class="r-label">Motion et montage (en développement)</div>
         <div class="r-text">Gabarits HTML et GSAP rendus image par image dans Chrome, montage et export avec ffmpeg.</div>
       </div>
     </div>

@@ -4,7 +4,7 @@
 export interface AISystem {
   id: string;
   name: string;
-  status: 'En production' | 'En construction';
+  status: 'Utilisé en interne' | 'En construction';
   problem: string;
   inputs: string[];
   does: string[];
@@ -23,7 +23,7 @@ export const systems: AISystem[] = [
   {
     id: 'second-brain',
     name: 'Second Brain',
-    status: 'En production',
+    status: 'Utilisé en interne',
     problem: "Je lis et je capte beaucoup. Sans système, ces sources restent dans des onglets et je ne les réutilise jamais.",
     inputs: ['Captures web (Obsidian Web Clipper)', 'Notes rapides et idées', 'Articles, vidéos, transcriptions'],
     does: [
@@ -77,7 +77,7 @@ export const systems: AISystem[] = [
   {
     id: 'animation-vigo',
     name: 'Studio d’animation Vigo en Forme',
-    status: 'En production',
+    status: 'Utilisé en interne',
     problem: "Produire des vidéos pédagogiques courtes sur la santé du chien, avec une vraie identité visuelle, sans studio ni budget de production.",
     inputs: ['Un sujet et un chiffre vérifié à la source', 'Mon script, réécrit avec mes mots', 'Ma voix, enregistrée en quelques prises'],
     does: [
@@ -133,54 +133,47 @@ export const systems: AISystem[] = [
   },
   {
     id: 'agent-ads',
-    name: 'Agent media buying',
-    status: 'En production',
+    name: 'Modèle d’agent media buying',
+    status: 'En construction',
     problem: "Piloter un compte publicitaire demande une attention constante : rythme de dépense, campagnes qui décrochent, budgets à réallouer, tests à lancer. Un media buyer y passe des heures, souvent à vérifier plutôt qu'à décider.",
-    inputs: ['Les comptes publicitaires, connectés par API', 'Les objectifs de l’entreprise : budget, coût d’acquisition ou ROAS cible, seuils d’alerte', 'Les questions de l’équipe, posées dans Slack'],
+    inputs: ['Un compte publicitaire Meta, en lecture seule', 'Les objectifs de l’entreprise dans un fichier de paramètres : budget, coût d’acquisition cible, seuils d’alerte', 'Des seuils remesurés sur le compte avant tout déploiement'],
     does: [
-      'Surveille le compte en continu : dépense, rythme, tracking, anomalies',
-      'Diagnostique ce qui progresse, ce qui décroche et pourquoi',
-      'Propose des arbitrages chiffrés : budgets, pauses, montée en charge, tests',
-      'Exécute ce qui a été validé et journalise chaque action',
+      'Lit le compte : rythme de dépense, mesure, anomalies',
+      'Diagnostique ce qui progresse et ce qui décroche',
+      'Propose des arbitrages et des actions, qu’un humain exécute',
+      'Écrit un briefing lisible par un dirigeant non spécialiste',
     ],
-    outputs: ['Des alertes et un point quotidien dans Slack', 'Des actions prêtes à valider', 'Un bilan hebdomadaire lisible par un dirigeant'],
-    human: "L'agent propose, je valide. Aucune action qui engage du budget ne part sans accord dans Slack. La stratégie, les objectifs et la création publicitaire restent humains.",
-    tools: ['Claude', 'Slack', 'API Meta Ads', 'API Google Ads'],
-    observed: 'Déployé une première fois pour un client. J’en fais un modèle réutilisable : la méthode se copie, les chiffres se remesurent pour chaque compte.',
+    outputs: ['Un briefing quotidien ou hebdomadaire, posté dans Slack', 'Des actions proposées, jamais exécutées par l’agent', 'Un journal des règles'],
+    human: "L'agent est en lecture seule : il ne modifie jamais le compte publicitaire. Les décisions, la stratégie, les objectifs et la création publicitaire restent humains, et les règles de l'agent sont relues par un humain.",
+    tools: ['Claude', 'Slack', 'API Meta Ads'],
+    observed: 'C’est aujourd’hui un modèle documenté, pas un déploiement que je revendique : la doctrine, le fichier de paramètres et la méthode de déploiement en quatre phases sont écrits. Il s’inspire d’un agent observé chez un client. La cadence de déploiement et l’hébergement du déclenchement restent à trancher. À ne pas confondre avec DASH Media Buying (MediaBuyer OS), une application distincte.',
+    next: 'La cadence (quotidienne, hebdomadaire ou les deux), l’hébergement du déclenchement et les arbres de décision restent à définir. Le périmètre de départ est Meta seul.',
     pipeline: [
       {
-        lane: 'Surveiller',
+        lane: 'Préparer',
         steps: [
-          { title: 'Cadrage', detail: 'Pour chaque entreprise, un fichier de paramètres fixe les objectifs, le budget, les seuils d’alerte et ce que l’agent a le droit de faire.', tools: ['Fichier de paramètres', 'Doctrine écrite'], human: true },
-          { title: 'Monitoring', detail: 'Plusieurs fois par jour : rythme de dépense face au budget, coût d’acquisition et ROAS par campagne, remontée des conversions, campagnes à l’arrêt, publicités refusées.', tools: ['API Meta Ads', 'API Google Ads'] },
-          { title: 'Alertes', detail: 'Une anomalie part tout de suite dans Slack, avec le chiffre, la cause probable et l’action proposée.', tools: ['Slack'] },
+          { title: 'Cadrage', detail: 'Une demi-journée avec l’entreprise pour renseigner le fichier de paramètres : objectifs, budget, seuils d’alerte et ce que l’agent a le droit de faire.', tools: ['Fichier de paramètres', 'Doctrine écrite'], human: true },
+          { title: 'Mesure', detail: 'Deux à trois jours pour remesurer les seuils sur le compte réel. Chaque valeur est notée avec sa source et sa date : ce qui est méthode se copie, ce qui est chiffre se remesure.', tools: ['API Meta Ads'] },
+          { title: 'Essai à blanc', detail: 'Deux jours pour faire tourner l’agent sans rien publier, et vérifier ses briefings avant de les montrer.', tools: ['Claude'], human: true },
         ],
       },
       {
-        lane: 'Décider',
+        lane: 'Surveiller et décider',
         steps: [
-          { title: 'Diagnostic', detail: 'Campagne par campagne : ce qui progresse, ce qui décroche, les publicités qui s’usent, les audiences qui saturent, le bon niveau de budget.', tools: ['Claude'] },
-          { title: 'Recommandations', detail: 'Des arbitrages chiffrés : réallouer, couper, monter en charge, tester une audience ou une stratégie d’enchères. Chaque proposition dit pourquoi et ce qu’elle risque.', tools: ['Claude', 'Slack'] },
-          { title: 'Validation', detail: 'Je valide, j’ajuste ou je refuse depuis Slack. Je peux aussi lui poser une question : pourquoi le coût d’acquisition a monté hier, quelle campagne mérite plus de budget.', tools: ['Slack'], human: true },
-        ],
-      },
-      {
-        lane: 'Agir et rendre compte',
-        steps: [
-          { title: 'Exécution', detail: 'L’agent applique sur le compte ce qui a été validé, et rien d’autre. Chaque action est inscrite dans un journal.', tools: ['API Meta Ads', 'API Google Ads', 'Journal des actions'] },
-          { title: 'Suivi', detail: 'Il mesure l’effet de chaque changement les jours suivants et le dit, y compris quand ça ne marche pas.', tools: ['Claude'] },
-          { title: 'Bilan', detail: 'Un point quotidien court dans Slack, et un bilan hebdomadaire écrit pour un dirigeant non spécialiste.', tools: ['Slack'] },
+          { title: 'Lecture du compte', detail: 'Rythme de dépense face au budget, coût par résultat, remontée de la mesure. Si le contrôle de mesure est en dérive, le briefing commence par là.', tools: ['API Meta Ads'] },
+          { title: 'Diagnostic', detail: 'Ce qui progresse, ce qui décroche, ce qui s’use. Quand une donnée manque, l’agent le dit et ne l’estime pas.', tools: ['Claude'] },
+          { title: 'Briefing', detail: 'Un briefing écrit pour des gens qui ne font pas de publicité en ligne, posté dans Slack. Sans action à proposer, il le dit en une ligne et s’arrête.', tools: ['Claude', 'Slack'] },
+          { title: 'Décision', detail: 'Je décide ce qui est fait et je l’exécute moi-même dans le compte. L’agent n’a aucun droit d’écriture.', tools: ['Ads Manager'], human: true },
         ],
       },
     ],
     stack: [
-      { name: 'Claude', role: 'Le raisonnement : diagnostic, arbitrages, rédaction des alertes et des bilans.' },
-      { name: 'Slack', role: 'L’interface : alertes, validation des actions, questions de l’équipe, points quotidiens.' },
-      { name: 'API Meta Ads', role: 'Lecture des performances et exécution des actions validées sur Facebook et Instagram.' },
-      { name: 'API Google Ads', role: 'Lecture des performances et exécution des actions validées sur Google.' },
+      { name: 'Claude', role: 'Le raisonnement : diagnostic, arbitrages proposés, rédaction du briefing.' },
+      { name: 'Slack', role: 'Le canal où le briefing est posté.' },
+      { name: 'API Meta Ads', role: 'Lecture seule des performances. Aucune écriture dans le compte.' },
       { name: 'Doctrine écrite', role: 'Le rôle de l’agent, sa frontière d’action, ses garde-fous et ses règles d’écriture. Identique d’une entreprise à l’autre.' },
       { name: 'Fichier de paramètres', role: 'Objectifs, budgets et seuils propres à chaque entreprise. La seule pièce qui change d’un compte à l’autre.' },
-      { name: 'Journal des actions', role: 'Chaque proposition, chaque validation et chaque changement, horodatés.' },
+      { name: 'Méthodologie de déploiement', role: 'Quatre phases : cadrage, mesure, essai à blanc, mise en service, puis entretien et duplication.' },
     ],
   },
 ];

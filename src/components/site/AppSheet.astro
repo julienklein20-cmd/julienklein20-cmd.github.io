@@ -1,0 +1,75 @@
+---
+// Le détail d'une application DASH (src/data/dash.ts) : tout ce qui n'est plus sur la page principale.
+// part = 'full' : fiche complète (nouvelles fiches). part = 'spec' : compléments ajoutés aux fiches existantes.
+import { apps, maturityLabel } from '../../data/dash';
+interface Props { id: string; part?: 'full' | 'spec' }
+const { id, part = 'full' } = Astro.props;
+const a = apps.find((x) => x.id === id)!;
+---
+{part === 'full' && (
+  <>
+    <div class="r-facts">
+      <div class="r-fact">
+        <div class="r-label">État</div>
+        <div class="r-text">{maturityLabel(a.maturity)}. {a.statusNote}</div>
+      </div>
+    </div>
+    <figure class="as-shot">
+      <img src={a.shots[0].src} alt={a.shots[0].alt} width="1600" height="1000" loading="lazy" />
+      <figcaption class="mono">{a.shots[0].caption}</figcaption>
+    </figure>
+    <h2 class="r-h2">Le besoin initial</h2>
+    <p class="as-p">{a.need}</p>
+    <h2 class="r-h2">Comment elle fonctionne</h2>
+    <ol class="as-how">
+      {a.how.map((h, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><span>{h}</span></li>)}
+    </ol>
+    <h2 class="r-h2">Ce qui existe aujourd'hui</h2>
+    <div class="r-facts">
+      {a.features.map((f) => <div class="r-fact"><div class="r-label">{f.name}</div><div class="r-text">{f.text}</div></div>)}
+    </div>
+    {a.shots[1] && (
+      <figure class="as-shot">
+        <img src={a.shots[1].src} alt={a.shots[1].alt} width="1600" height="1000" loading="lazy" />
+        <figcaption class="mono">{a.shots[1].caption}</figcaption>
+      </figure>
+    )}
+  </>
+)}
+
+<h2 class="r-h2">{part === 'full' ? 'En pratique' : 'En bref'}</h2>
+<div class="r-facts">
+  <div class="r-fact"><div class="r-label">{a.example.label}</div><div class="r-text">{a.example.text}</div></div>
+  <div class="r-fact"><div class="r-label">Le rôle de l’IA</div><div class="r-text">{a.ai}</div></div>
+  <div class="r-fact"><div class="r-label">Entrée</div><div class="r-text"><ul class="as-ul">{a.inputs.map((x) => <li>{x}</li>)}</ul></div></div>
+  <div class="r-fact"><div class="r-label">Sortie</div><div class="r-text"><ul class="as-ul">{a.outputs.map((x) => <li>{x}</li>)}</ul></div></div>
+  <div class="r-fact"><div class="r-label">Technologies</div><div class="r-text">{a.stack.join(' · ')}</div></div>
+</div>
+
+<h2 class="r-h2">Où je garde la main</h2>
+<ul class="as-ul as-hand">{a.human.map((h) => <li>{h}</li>)}</ul>
+
+{part === 'full' && (
+  <div class="r-facts">
+    <div class="r-fact"><div class="r-label">Dans mon travail</div><div class="r-text">{a.work}</div></div>
+    <div class="r-fact"><div class="r-label">Ce que j’en attends</div><div class="r-text"><ul class="as-ul">{a.benefits.map((b) => <li>{b}</li>)}</ul></div></div>
+  </div>
+)}
+
+{a.note && (
+  <div class="r-callout">
+    <div class="r-label">{a.note.label}</div>
+    <div class="r-text">{a.note.text}</div>
+  </div>
+)}
+
+<style>
+  .as-shot { margin: 28px 0 40px; border: 1px solid var(--ink); background: var(--grey); }
+  .as-shot img { display: block; width: 100%; height: auto; }
+  .as-shot figcaption { padding: 10px 14px; border-top: 1px solid var(--ink); background: var(--bg); font-size: 12px; }
+  .as-p { font-size: 16px; line-height: 1.55; max-width: 40em; margin: 0; }
+  .as-how { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .as-how li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--ink); font-size: 15px; line-height: 1.45; }
+  .as-ul { margin: 0; padding: 0 0 0 1.1em; display: grid; gap: 4px; }
+  .as-hand { font-size: 15px; line-height: 1.45; max-width: 40em; }
+</style>

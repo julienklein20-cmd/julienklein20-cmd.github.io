@@ -1,11 +1,11 @@
-// Ressources : uniquement des outils externes, que je n'ai pas développés, et dont l'usage est documenté sur le site.
-// Mes propres applications, systèmes et skills sont sur la page Systèmes IA (src/data/dash.ts).
+// Ressources : les outils externes que j'utilise, plus un dernier groupe pour mes propres skills et petites applications.
+// Mes applications principales sont sur la page Systèmes IA (src/data/dash.ts).
 // Chaque entrée renvoie vers sa fiche détaillée (pages src/pages/ressources/…) et vers son site officiel.
 
 export interface Resource {
   name: string;
   href: string;
-  type: 'Outil' | 'MCP';
+  type: 'Outil' | 'MCP' | 'Skill' | 'App';
   use: string;
   url?: string;
 }
@@ -67,6 +67,23 @@ export const resourceGroups: ResourceGroup[] = [
       { name: 'Obsidian', type: 'Outil', href: '/ressources/outils/obsidian/', url: 'https://obsidian.md/', use: 'Le socle de mon Second Brain : notes, Garden, projets, capture.' },
       { name: 'Granola', type: 'Outil', href: '/ressources/outils/granola/', url: 'https://www.granola.ai/', use: 'Prise de notes IA pendant les réunions.' },
       { name: 'Notion', type: 'MCP', href: '/ressources/mcp/notion/', url: 'https://www.notion.com/', use: 'Lecture et écriture dans mes bases Notion.' },
+    ],
+  },
+  {
+    id: 'miens',
+    title: 'Ce que j’ai construit',
+    desc: 'Mes skills Claude Code et mes petites applications, pour mon propre usage.',
+    items: [
+      { name: 'VoxFlow', type: 'App', href: '/ressources/apps/voxflow/', use: 'Dictée vocale sur le Mac, transcription en local.' },
+      { name: 'Storyboarding et montage', type: 'App', href: '/ressources/apps/storyboard-montage/', use: 'Validation plan par plan et commentaires posés sur le film.' },
+      { name: '/capture', type: 'Skill', href: '/ressources/skills/capture/', use: 'Range une idée au bon endroit, sans friction.' },
+      { name: '/ingest', type: 'Skill', href: '/ressources/skills/ingest/', use: 'Ingère une source dans le Second Brain.' },
+      { name: '/angle', type: 'Skill', href: '/ressources/skills/angle/', use: 'Trouve des angles en reliant des concepts du Garden.' },
+      { name: '/post-linkedin', type: 'Skill', href: '/ressources/skills/post-linkedin/', use: 'Écrit un post dans mon style à partir d’un angle.' },
+      { name: '/score-linkedin', type: 'Skill', href: '/ressources/skills/score-linkedin/', use: 'Un panel de 5 experts note le post. Seuil : 85/100.' },
+      { name: '/write', type: 'Skill', href: '/ressources/skills/write/', use: 'Mail, message ou pitch, puis filtre anti-slop.' },
+      { name: '/mktg:trend-scout', type: 'Skill', href: '/ressources/skills/mktg-trend-scout/', use: 'Repère les sujets qui montent sur HN, Reddit, Google Trends et X.' },
+      { name: '/writing:unslop', type: 'Skill', href: '/ressources/skills/writing-unslop/', use: 'Retire la signature IA d’un texte sans toucher aux idées.' },
     ],
   },
 ];

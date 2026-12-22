@@ -6,11 +6,10 @@ import { offers, mentoring } from '../../data/services';
 import { posts } from '../../data/writing';
 import { missions } from '../../data/work';
 const selectedWork = missions.slice(0, 3);
-import { apps, universes, maturityLabel } from '../../data/dash';
+import { apps } from '../../data/dash';
 
 const latestWriting = [...posts].sort((a, b) => b.iso.localeCompare(a.iso)).slice(0, 3);
 const featuredApps = ['mediabuying', 'adfactory'].map((id) => apps.find((a) => a.id === id)!);
-const universeApps = (id: string) => apps.filter((a) => a.universe === id);
 const activities = [
   { label: 'Services', desc: 'Consulting, partenariat et mentoring.', href: '/services/' },
   { label: 'Portfolio', desc: 'Les missions et leurs résultats.', href: '/usecases/' },
@@ -140,7 +139,7 @@ const quotes = [
     <div class="systems">
       {featuredApps.map((s, i) => (
         <a class="system" href={`/ai-systems/#${s.id}`}>
-          <p class="mono s-meta"><span>Système {String(i + 1).padStart(2, '0')} /</span><span class="s-status">{maturityLabel(s.maturity)}</span></p>
+          <p class="mono s-meta"><span>Système {String(i + 1).padStart(2, '0')} /</span><span class="s-status">{s.badge}</span></p>
           <h3>{s.name}<span class="hl">.</span></h3>
           <p class="s-problem">{s.lede}</p>
           <ol class="s-flow mono">
@@ -153,18 +152,17 @@ const quotes = [
         </a>
       ))}
     </div>
-    <ol class="s-universes" aria-label="Les trois univers de DASH OS">
-      {universes.map((u) => (
+    <ol class="s-universes" aria-label="Les applications DASH">
+      {apps.map((a) => (
         <li>
-          <a href={`/ai-systems/#u-${u.id}`}>
-            <span class="mono muted">{u.num}</span>
-            <span class="su-name">{u.name}</span>
-            <span class="su-apps">{universeApps(u.id).map((a) => a.name).join(' · ')}</span>
+          <a href={`/ai-systems/#${a.id}`}>
+            <span class="su-name">{a.name}</span>
+            <span class="su-apps">{a.field}</span>
           </a>
         </li>
       ))}
     </ol>
-    <p class="s-more">Aussi dans DASH OS : <a class="link" href="/ai-systems/#second-brain">Second Brain</a> et le <a class="link" href="/ai-systems/#animation-vigo">studio d’animation Vigo</a>. <a class="link" href="/ai-systems/">La page complète <span class="arrow">↗</span></a></p>
+    <p class="s-more">Aussi dans DASH OS : <a class="link" href="/ai-systems/#second-brain">Second Brain</a>. <a class="link" href="/ai-systems/">La page complète <span class="arrow">↗</span></a></p>
   </section>
 
   <!-- VIGO -->
@@ -307,7 +305,7 @@ const quotes = [
   .s-tools { margin-top: auto; padding-top: 24px; color: inherit; opacity: 0.7; }
   .system .more { margin-top: 16px; align-self: flex-start; border-color: currentColor; }
 
-  .s-universes { list-style: none; margin: clamp(20px, 2.4vw, 32px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .s-universes { list-style: none; margin: clamp(20px, 2.4vw, 32px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
   .s-universes li + li { border-left: 1px solid var(--ink); }
   .s-universes a { display: grid; gap: 6px; align-content: start; padding: 14px 16px 16px; height: 100%; transition: background var(--ease); }
   .s-universes li:first-child a { padding-left: 0; }
@@ -425,9 +423,10 @@ const quotes = [
     .stats { padding: 16px 20px; }
     .stats dt { font-size: 64px; }
     .systems { grid-template-columns: 1fr; }
-    .s-universes { grid-template-columns: 1fr; }
-    .s-universes li + li { border-left: 0; border-top: 1px solid var(--ink); }
-    .s-universes a { padding-left: 0; }
+    .s-universes { grid-template-columns: 1fr 1fr; }
+    .s-universes li:nth-child(3) { border-left: 0; }
+    .s-universes li:nth-child(n+3) { border-top: 1px solid var(--ink); }
+    .s-universes li:nth-child(odd) a { padding-left: 0; }
     .playgrounds { grid-template-columns: 1fr; }
     .quotes { grid-template-columns: 1fr; gap: 36px; }
     .s-flow li { grid-template-columns: 1fr; gap: 2px; }

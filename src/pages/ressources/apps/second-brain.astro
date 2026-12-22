@@ -1,0 +1,25 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+import SystemDoc from '../../../components/site/SystemDoc.astro';
+import { systems } from '../../../data/systems';
+const sb = systems.find((s) => s.id === 'second-brain')!;
+---
+<Resource title="Second Brain · Julien Klein" description="Second Brain : mon système de gestion des connaissances, pour capitaliser sur mes recherches, mes méthodes et mon expérience, puis les réutiliser dans mon travail quotidien.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">Système</span> <span class="tag">Knowledge Management</span></div>
+    <h1 class="r-title">Second Brain</h1>
+    <p class="r-intro">Mon système de gestion des connaissances, conçu pour capitaliser sur mes recherches, mes méthodes et mon expérience, puis les réutiliser dans mon travail quotidien.</p>
+
+    <SystemDoc system={sb} title="Comment il fonctionne" />
+
+    <div class="r-related">
+      <div class="r-label">Liés</div>
+      <div class="r-links">
+        <a href="/blog/second-brain-capter-digerer-reutiliser/" class="r-chip">L’article : capter, digérer, réutiliser →</a>
+        <a href="/ressources/outils/obsidian" class="r-chip">Obsidian →</a>
+        <a href="/ressources/skills/ingest" class="r-chip">/ingest →</a>
+        <a href="/ressources/skills/capture" class="r-chip">/capture →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

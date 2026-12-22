@@ -22,7 +22,7 @@ const options = resourceGroups.map((g) => ({ value: g.id, label: g.title, count:
   <section class="wrap" aria-label="Ressources">
     <Filters options={options} total={total} target="#res-list" label="Filtrer les ressources" />
 
-    <p class="split"><span class="mono">Ce que j'utilise / Ce que je construis</span> Ici, uniquement des outils externes. Les applications et les systèmes que je construis avec eux sont dans <a class="link" href="/ai-systems/">Systèmes IA, DASH OS <span class="arrow">↗</span></a></p>
+    <p class="split"><span class="mono">Ce que j'utilise / Ce que je construis</span> Ici, les outils externes, puis mes skills et mes petites applications. Mes applications principales sont dans <a class="link" href="/ai-systems/">Systèmes IA, DASH OS <span class="arrow">↗</span></a></p>
 
     <div id="res-list">
       {resourceGroups.map((g, gi) => (

@@ -1,5 +1,9 @@
 ---
 import Resource from '../../../components/site/Resource.astro';
+import AppSheet from '../../../components/site/AppSheet.astro';
+import SystemDoc from '../../../components/site/SystemDoc.astro';
+import { systems } from '../../../data/systems';
+const vigo = systems.find((s) => s.id === 'animation-vigo')!;
 ---
 <Resource title="Content Ads Factory · Julien Klein" description="Content Ads Factory, mon studio de création publicitaire : je colle l'URL d'une marque, j'écris un brief, l'app produit des visuels statiques et des scripts vidéo. La production vidéo est en développement.">
   <div class="res">
@@ -57,10 +61,19 @@ import Resource from '../../../components/site/Resource.astro';
       </div>
     </div>
 
+    <AppSheet id="adfactory" part="spec" />
+
+    <SystemDoc
+      system={vigo}
+      title="Workflow associé : le studio d’animation Vigo"
+      lede="Une réalisation complémentaire et un exemple de système de production créative : motion design, animation, vidéos pédagogiques. Ce workflow n’est pas intégré techniquement à AdFactory, dont le module vidéo reste en développement."
+    />
+
     <div class="r-related">
       <div class="r-label">Liés</div>
       <div class="r-links">
         <a href="/blog/pourquoi-jai-quitte-le-no-code" class="r-chip">Pourquoi j'ai quitté le no-code →</a>
+        <a href="/blog/video-pedagogique-deux-dollars" class="r-chip">Une vidéo pédagogique à deux dollars →</a>
         <a href="/ressources/mcp/higgsfield" class="r-chip">Higgsfield →</a>
       </div>
     </div>

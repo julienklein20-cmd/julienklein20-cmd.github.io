@@ -14,56 +14,8 @@ export const maturityScale = [
 
 export type Maturity = (typeof maturityScale)[number]['key'];
 
-export interface Universe {
-  id: string;
-  num: string;
-  name: string;
-  /** Une ligne, pour la cartographie. */
-  tagline: string;
-  /** La problématique métier, écrite pour un dirigeant ou un recruteur. */
-  problem: string;
-  /** Ce qui distingue ou relie les applications de l'univers, si besoin. */
-  note?: { label: string; text: string };
-}
-
-export const universes: Universe[] = [
-  {
-    id: 'acquisition',
-    num: '01',
-    name: 'Acquisition & Performance',
-    tagline: 'Piloter la performance payante.',
-    problem:
-      'Un compte publicitaire demande une attention constante. Une grande partie du temps part à vérifier des chiffres plutôt qu’à décider où va le budget. Je construis des outils qui font cette vérification et préparent la décision, sans jamais la prendre à ma place.',
-    note: {
-      label: 'MediaBuyer OS et le modèle d’agent : deux travaux distincts',
-      text: 'DASH Media Buying (MediaBuyer OS) est une application avec son interface, démontrée sur des données synthétiques. Le modèle d’agent media buying est autre chose : une doctrine écrite, un fichier de paramètres et une méthode de déploiement, pensés pour un agent qui poste des briefings dans Slack. Tous deux restent en lecture seule sur le compte publicitaire. Je ne les présente pas comme un seul système.',
-    },
-  },
-  {
-    id: 'creative',
-    num: '02',
-    name: 'Creative & Content',
-    tagline: 'Produire des créations et des contenus fidèles à une marque.',
-    problem:
-      'Deux besoins différents. Produire des publicités fidèles à une marque, pensées pour la performance. Produire des contenus éditoriaux, comme des scripts vidéo, pensés pour développer une audience. Dans les deux cas, repartir d’un prompt vide à chaque fois donne des résultats génériques.',
-    note: {
-      label: 'Deux applications, deux finalités',
-      text: 'DASH AdFactory est orientée performance publicitaire : un visuel doit convertir. DASH Studio est orientée production éditoriale : un script doit tenir un spectateur et construire une audience. Elles partagent des méthodes, comme les chartes de marque, les skills écrits et la validation humaine, mais elles répondent à des besoins différents et je ne les ai pas fusionnées.',
-    },
-  },
-  {
-    id: 'bizdev',
-    num: '03',
-    name: 'Business Development',
-    tagline: 'Structurer la prospection et le pilotage commercial.',
-    problem:
-      'Un freelance vend son expertise. Il lui faut repérer les bonnes cibles, tenir ses relances, garder la mémoire de chaque décision et de chaque argument. Sans outil, tout vit dans des onglets, des notes et des conversations avec une IA qu’on ne retrouve plus.',
-  },
-];
-
 export interface DashApp {
   id: string;
-  universe: string;
   code: string;
   /** Nom court affiché dans la cartographie et sur l'accueil. */
   name: string;
@@ -72,8 +24,14 @@ export interface DashApp {
   maturity: Maturity;
   /** Précision sur le statut, affichée sous le libellé. */
   statusNote?: string;
-  /** Fiche détaillée existante. Vide : la présentation complète est sur la page elle-même. */
-  href?: string;
+  /** Fiche détaillée. */
+  href: string;
+  /** Spécialisation métier, affichée sous le nom. */
+  field: string;
+  /** Deux ou trois lignes pour la page principale. */
+  blurb: string;
+  /** Statut affiché discrètement sur la page principale. */
+  badge: string;
   lede: string;
   need: string;
   how: string[];
@@ -95,7 +53,10 @@ export interface DashApp {
 export const apps: DashApp[] = [
   {
     id: 'mediabuying',
-    universe: 'acquisition',
+    field: 'Paid Media & Performance',
+    blurb: 'Un assistant d’analyse publicitaire qui identifie les anomalies, prépare des recommandations et facilite les décisions d’optimisation.',
+    badge: 'Prototype fonctionnel',
+    href: '/ressources/apps/dash-media-buying/',
     code: 'DASH / MEDIABUYING',
     name: 'DASH Media Buying',
     product: 'MediaBuyer OS',
@@ -151,7 +112,9 @@ export const apps: DashApp[] = [
   },
   {
     id: 'adfactory',
-    universe: 'creative',
+    field: 'Brand & Creative Strategy',
+    blurb: 'Un atelier de production publicitaire qui associe stratégie créative, identité de marque et génération de visuels.',
+    badge: 'Utilisé en interne · Bêta privée',
     code: 'DASH / ADFACTORY',
     name: 'DASH AdFactory',
     product: 'Content Ads Factory',
@@ -205,7 +168,9 @@ export const apps: DashApp[] = [
   },
   {
     id: 'scriptstudio',
-    universe: 'creative',
+    field: 'Content & Editorial',
+    blurb: 'Un environnement éditorial dédié à la conception, à l’écriture et à la révision de scripts vidéo.',
+    badge: 'Utilisé en interne',
     code: 'DASH / STUDIO',
     name: 'DASH Studio',
     product: 'Script Studio',
@@ -262,7 +227,10 @@ export const apps: DashApp[] = [
   },
   {
     id: 'sales',
-    universe: 'bizdev',
+    field: 'Sales & Revenue Operations',
+    blurb: 'Un CRM personnel qui centralise ma stratégie commerciale, ma prospection, mes opportunités et mes revenus.',
+    badge: 'Utilisé en interne',
+    href: '/ressources/apps/dash-sales/',
     code: 'DASH / SALES',
     name: 'DASH Sales',
     product: 'Personal Growth Revenue OS',
@@ -320,65 +288,11 @@ export const apps: DashApp[] = [
 ];
 
 /** Les fondations : des principes qui traversent les applications. Ce ne sont pas des applications. */
-export const foundations = [
-  {
-    id: 'knowledge',
-    num: '01',
-    name: 'Knowledge Management',
-    sub: 'Second Brain',
-    text: 'Je lis et je capte beaucoup. Second Brain est le système qui transforme ces sources en connaissances réutilisables : capturer, structurer, capitaliser, réutiliser. Avant tout travail de fond, l’IA lit l’index de mes connaissances et en réutilise les pages utiles.',
-    points: ['Capture', 'Structuration', 'Capitalisation', 'Réutilisation'],
-    href: '#second-brain',
-    cta: 'Voir le système Second Brain',
-  },
-  {
-    id: 'data',
-    num: '02',
-    name: 'Data & Analytics',
-    sub: 'La place de la donnée',
-    text: 'Chaque application décrit ses données une seule fois, et les chiffres sont calculés par du code dont les formules sont visibles, pas par un modèle de langage. Le tracking, l’analyse et l’activation sont le cœur de mon métier de consultant : je les documente dans mes études de cas plutôt que dans une application.',
-    points: ['Structurer', 'Tracker', 'Analyser', 'Mesurer', 'Activer'],
-    href: '/usecases/',
-    cta: 'Mes études de cas',
-  },
-  {
-    id: 'ai',
-    num: '03',
-    name: 'Intelligence artificielle & automatisation',
-    sub: 'Mon approche',
-    text: 'Je n’utilise pas un assistant unique pour tout. Je construis des assistants spécialisés, des skills écrits et des workflows, avec une validation humaine à chaque décision qui compte, un coût affiché avant toute dépense et un contrôle des résultats.',
-    points: ['Assistants spécialisés', 'Workflows', 'Skills', 'Automatisation', 'Outils métiers', 'Validation humaine', 'Contrôle des coûts et des résultats'],
-    href: '#skills',
-    cta: 'Mes skills',
-  },
-];
-
-/** Les principes de conception, chacun relié à une preuve réelle. */
+/** Trois principes. Le détail de chaque application est dans sa fiche. */
 export const philosophy = [
-  { num: '01', title: 'Partir d’un besoin opérationnel réel', text: 'Je ne développe pas pour le plaisir de développer. Une application n’existe que si un besoin revient assez souvent dans mon activité pour la justifier : DASH Sales répond à ma prospection, MediaBuyer OS à mon métier de media buyer, AdFactory à mes campagnes.' },
-  { num: '02', title: 'Comprendre le métier avant d’automatiser', text: 'Je formalise d’abord mon expertise, mes méthodes et mes critères de qualité. Les règles de calcul et les seuils sont écrits par quelqu’un qui a fait le métier : l’outil les applique, il ne les invente pas.' },
-  { num: '03', title: 'Construire des systèmes simples et réutilisables', text: 'Une base locale, un schéma unique, aucun service externe à l’exécution quand ce n’est pas nécessaire. Un nouveau champ ajouté au schéma de DASH Sales crée sa colonne au démarrage.' },
-  { num: '04', title: 'Garder l’humain dans la boucle', text: 'L’agent de MediaBuyer OS ne modifie jamais un compte publicitaire. AdFactory affiche le coût avant chaque génération. Les imports de DASH Sales passent par un aperçu.' },
-  { num: '05', title: 'Mesurer la valeur réellement produite', text: 'Je distingue ce qui est mesuré de ce qui est mon appréciation. Sur Script Studio, mon jugement est personnel, pas une performance. Je n’affiche aucun gain de productivité que je n’ai pas mesuré.' },
-  { num: '06', title: 'Améliorer progressivement les workflows', text: 'Je l’utilise en conditions réelles, pour de vrais livrables, puis j’améliore à partir des problèmes rencontrés et de la qualité des résultats. Chaque application affiche son niveau de maturité, et un outil ne reste que s’il me sert vraiment.' },
-];
-
-// Plus petites, construites pour mon propre usage. Fiches conservées à leurs adresses.
-export const smallApps = [
-  { name: 'VoxFlow', href: '/ressources/apps/voxflow/', text: 'Dictée vocale sur le Mac, transcription en local.' },
-  { name: 'Outil de storyboarding et de montage', href: '/ressources/apps/storyboard-montage/', text: 'Validation plan par plan et commentaires posés sur le film.' },
-];
-
-// Mes skills Claude Code : des workflows écrits, réutilisables. Fiches conservées à leurs adresses.
-export const skills = [
-  { name: '/capture', href: '/ressources/skills/capture/', text: 'Range une idée au bon endroit, sans friction.' },
-  { name: '/ingest', href: '/ressources/skills/ingest/', text: 'Ingère une source dans le Second Brain.' },
-  { name: '/angle', href: '/ressources/skills/angle/', text: 'Trouve des angles en reliant des concepts du Garden.' },
-  { name: '/post-linkedin', href: '/ressources/skills/post-linkedin/', text: 'Écrit un post dans mon style à partir d’un angle.' },
-  { name: '/score-linkedin', href: '/ressources/skills/score-linkedin/', text: 'Un panel de 5 experts note le post. Seuil : 85/100.' },
-  { name: '/write', href: '/ressources/skills/write/', text: 'Mail, message ou pitch, puis filtre anti-slop.' },
-  { name: '/mktg:trend-scout', href: '/ressources/skills/mktg-trend-scout/', text: 'Repère les sujets qui montent sur HN, Reddit, Google Trends et X.' },
-  { name: '/writing:unslop', href: '/ressources/skills/writing-unslop/', text: 'Retire la signature IA d’un texte sans toucher aux idées.' },
+  { title: 'Partir du métier', text: 'Identifier un problème opérationnel réel avant de construire une solution.' },
+  { title: 'Formaliser avant d’automatiser', text: 'Transformer mon expertise, mes méthodes et mes critères de qualité en systèmes réutilisables.' },
+  { title: 'Garder l’humain au centre', text: 'Utiliser l’intelligence artificielle pour assister les décisions, tout en conservant le contrôle des opérations.' },
 ];
 
 export const maturityLabel = (key: Maturity) => maturityScale.find((m) => m.key === key)!.label;

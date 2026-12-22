@@ -1,0 +1,31 @@
+---
+import Resource from '../../../components/site/Resource.astro';
+import AppSheet from '../../../components/site/AppSheet.astro';
+import SystemDoc from '../../../components/site/SystemDoc.astro';
+import { systems } from '../../../data/systems';
+const agent = systems.find((s) => s.id === 'agent-ads')!;
+---
+<Resource title="DASH Media Buying · Julien Klein" description="DASH Media Buying (MediaBuyer OS) : un assistant d'analyse publicitaire qui lit les chiffres, signale les anomalies et prépare des recommandations. Prototype fonctionnel, démontré sur des données synthétiques.">
+  <div class="res">
+    <div class="r-tags"><span class="tag r-type">App</span> <span class="tag">Paid Media & Performance</span></div>
+    <h1 class="r-title">DASH Media Buying</h1>
+    <p class="r-intro">Mon poste de pilotage du media buying sur Meta Ads, avec un agent d’analyse intégré. Il lit les chiffres, les calcule, diagnostique et recommande. Je décide. Nom d’usage de l’application : MediaBuyer OS.</p>
+
+    <AppSheet id="mediabuying" />
+
+    <SystemDoc
+      system={agent}
+      title="Le modèle d’agent media buying"
+      lede="Un travail distinct de MediaBuyer OS : ici, pas d’interface, mais une doctrine écrite, un fichier de paramètres et une méthode de déploiement pour un agent qui poste ses briefings dans Slack. MediaBuyer OS est l’application démontrée plus haut."
+    />
+
+    <div class="r-related">
+      <div class="r-label">Liés</div>
+      <div class="r-links">
+        <a href="/ressources/mcp/google-ads" class="r-chip">Google Ads (MCP) →</a>
+        <a href="/ressources/outils/meta-ads" class="r-chip">Meta Ads Manager →</a>
+        <a href="/ai-systems/" class="r-chip">Toutes les applications DASH →</a>
+      </div>
+    </div>
+  </div>
+</Resource>

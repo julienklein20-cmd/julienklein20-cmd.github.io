@@ -157,7 +157,7 @@ export const apps: DashApp[] = [
     product: 'Content Ads Factory',
     territory: 'Creative & Advertising',
     maturity: 'interne',
-    statusNote: 'Une version en ligne existe en bêta privée, sur invitation seulement. Elle n’est pas ouverte au public.',
+    statusNote: 'Utilisée pour produire des créations pour mes clients. Une version en ligne existe en bêta privée, sur invitation seulement, et n’est pas ouverte au public.',
     href: '/ressources/apps/content-ads-factory/',
     lede: 'Mon application de conception et de production publicitaire. Elle met au service de la création ce que je sais de l’acquisition, de la stratégie créative et du branding.',
     need: 'Produire des publicités fidèles à une marque, sans repartir d’un prompt vide à chaque visuel. Mon premier prototype, fait en no-code pendant ma formation Product Builder IA, éparpillait la logique entre huit outils. Je l’ai reconstruit en vraie application.',
